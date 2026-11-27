@@ -459,7 +459,7 @@
   .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);}
 
   /* Community chat */
-  #chatView{display:none;flex-direction:column;height:calc(100vh - 78px);position:relative;overflow:hidden;}
+  #chatView{display:none;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:78px;overflow:hidden;z-index:5;background:var(--bg);}
   #chatMsgPopup{display:none;position:absolute;z-index:20;min-width:120px;background:#2b2d31;border:1px solid #4a4d55;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.55);padding:6px 0;overflow:hidden;}
   #chatMsgPopup .cm-item{padding:11px 18px;font-size:14px;color:#f1f1f1;cursor:pointer;white-space:nowrap;}
   #chatMsgPopup .cm-item:active{background:rgba(255,255,255,0.1);}
@@ -808,7 +808,7 @@
   .tv-s{font-size:12.5px;color:var(--sub);line-height:1.6;max-width:280px;}
 
   /* AI assistant view */
-  #aiView{display:none;flex-direction:column;height:calc(100vh - 78px);position:relative;overflow:hidden;background:#120a2e;}
+  #aiView{display:none;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:78px;overflow:hidden;z-index:5;background:#120a2e;}
   #aiBg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
   #aiView>*:not(#aiBg){position:relative;z-index:1;}
   #aiView .chat-header{background:rgba(18,25,35,.55);border-bottom:1px solid rgba(147,160,181,.22);}
@@ -1145,7 +1145,7 @@
   /* ===== Darasa la Mumbi ===== */
   .acad-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d4756f,#46566e);flex:none;}
   .acad-soon{font-size:9px;font-weight:700;color:#d4756f;background:rgba(212,117,111,.14);border:1px solid rgba(212,117,111,.35);padding:3px 8px;border-radius:20px;white-space:nowrap;}
-  #academyView{display:none;flex-direction:column;height:calc(100vh - 78px);position:relative;overflow:hidden;background:#0a1b3d;}
+  #academyView{display:none;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:78px;overflow:hidden;z-index:5;background:#0a1b3d;}
   #acadBg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
   #academyView>*:not(#acadBg){position:relative;z-index:1;}
   #academyView .chat-header{background:rgba(10,27,61,.55);border-bottom:1px solid rgba(120,200,255,.2);}
@@ -1869,6 +1869,38 @@
 .tn-pod-r .n{width:22px;text-align:center;font-weight:800;color:var(--sub);} .tn-pod-r b{font-size:13px;}
 .tn-pod-share{width:100%;margin-top:12px;padding:11px;border:0;border-radius:12px;background:#25d366;color:#06260f;font:800 13px 'Baloo 2',sans-serif;}
 .mg-wa-card{margin-top:8px;width:100%;border:0;border-radius:10px;padding:8px;font-weight:800;font-size:13px;background:#25d366;color:#05260f;cursor:pointer}
+
+/* ===== MG16: header ya chat haipandi + gate mpya ===== */
+#chatView>.chat-header,#aiView>.chat-header,#academyView>.chat-header{flex:none;position:relative;}
+#chatView>#chatBody{flex:1;min-height:0;}
+#profileView>.chat-header,#settingsView>.chat-header,#tvView>.chat-header,#myDownloadsView>.chat-header,#tournamentView>.chat-header{position:sticky;top:0;z-index:30;background:var(--bg) !important;}
+#dukaView .dk-head{position:sticky;top:0;z-index:30;background:var(--bg) !important;}
+#nameGate.name-gate{flex:1;min-height:0;overflow-y:auto;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center;}
+#nameGate .ng-card{width:100%;max-width:360px;margin:0 auto;padding:30px 22px 24px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;}
+#nameGate .ng-ico{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,var(--lime),var(--grad2));box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 8px rgba(255,255,255,.07);animation:ngPulse 2.6s ease-in-out infinite;}
+@keyframes ngPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#nameGate h3{margin:20px 0 6px;font-size:23px;font-weight:800;color:#fff;font-family:'Baloo 2',sans-serif;}
+#nameGate p{margin:0 0 18px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.78);}
+#nameGate .ng-perks{width:100%;display:flex;flex-direction:column;gap:8px;margin:0 0 22px;text-align:left;}
+#nameGate .ng-perks div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-size:12.5px;color:#fff;font-weight:600;}
+#nameGate .ng-perks span{font-size:18px;}
+#nameGate button{width:100%;padding:15px 12px;border:0;border-radius:16px;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--lime),var(--grad2));box-shadow:0 10px 26px rgba(0,0,0,.35);font-family:'Baloo 2',sans-serif;}
+#nameGate button:active{transform:scale(.98);}
+
+/* ===== MG17: bango la kupakua app = muonekano wa kadi ya arifa + website ndogo kama app ===== */
+.mg-apkbar{left:10px !important;right:10px !important;top:calc(env(safe-area-inset-top,0px) + 10px) !important;max-width:none !important;margin:0 !important;padding:12px 14px !important;gap:11px !important;border-radius:16px !important;background:var(--panel) !important;border:1px solid var(--line) !important;box-shadow:0 10px 28px rgba(0,0,0,.45) !important;transform:translateY(-140%);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s !important;cursor:pointer;overflow:hidden;}
+.mg-apkbar.show{transform:translateY(0) !important;}
+.mg-apkbar .ab-ic{width:40px !important;height:40px !important;border-radius:11px !important;overflow:hidden;background:#000015 !important;flex:none;}
+.mg-apkbar .ab-ic img{width:40px !important;height:40px !important;border-radius:11px !important;}
+.mg-apkbar .ab-hd{display:flex;align-items:center;gap:7px;}
+.mg-apkbar .ab-t{font-size:12.5px !important;font-weight:800 !important;color:var(--text) !important;font-family:inherit !important;letter-spacing:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mg-apkbar .ab-tag{flex:none;font-size:8.5px;font-weight:800;letter-spacing:.5px;color:#fff;background:#e0342c;border-radius:20px;padding:1px 6px;animation:mgTagPulse 1.6s infinite;}
+.mg-apkbar .ab-s{font-size:10.5px !important;color:var(--sub) !important;margin-top:2px !important;}
+.mg-apkbar .ab-go{display:block !important;flex:none;background:#d4756f !important;color:#1a0100 !important;border:0 !important;border-radius:18px !important;padding:8px 16px !important;font-size:12.5px !important;font-weight:800 !important;font-family:inherit !important;box-shadow:none !important;}
+.mg-apkbar .ab-tag{display:none !important;}
+.mg-apkbar .ab-x{display:flex !important;width:24px !important;height:24px !important;align-items:center;justify-content:center;color:var(--sub) !important;font-size:12px !important;}
+.mg-apkbar .ab-bar{display:block !important;height:2px !important;background:rgba(212,117,111,.7) !important;}
+html.mg-web{zoom:.92;}
 </style>
 </head>
 <body>
@@ -1959,7 +1991,7 @@
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.11.19-a</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.11.27-c</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -2052,11 +2084,18 @@
   </div>
 
   <div id="nameGate" class="name-gate">
-    <div class="mark"></div>
-    <h3 id="ngTitle">Jiunge na Chati</h3>
-    <p id="ngSub">Ingia kwenye akaunti yako ili uchati. Jina la akaunti yako (username) ndilo litakalotumika kwenye chat.</p>
-    <input type="text" id="chatNameInput" style="display:none">
-    <button id="ngBtn" onclick="mgChatGoLogin()">Ingia / Jisajili</button>
+    <div class="ng-card">
+      <div class="ng-ico">💬</div>
+      <h3 id="ngTitle">Jiunge na Chati</h3>
+      <p id="ngSub">Ingia kwenye akaunti yako ili uchati. Jina la akaunti yako ndilo litakalotumika kwenye chat.</p>
+      <div class="ng-perks" id="ngPerks">
+        <div><span>🎮</span> Ongea na wachezaji wengine</div>
+        <div><span>🔥</span> Pata habari za games mpya kwanza</div>
+        <div><span>🏆</span> Jiunge na mashindano na zawadi</div>
+      </div>
+      <input type="text" id="chatNameInput" style="display:none">
+      <button id="ngBtn" onclick="mgChatGoLogin()">Ingia / Jisajili</button>
+    </div>
   </div>
 
   <div id="chatBody" style="display:none;flex-direction:column;flex:1;min-height:0;">
@@ -3516,45 +3555,16 @@ function renderPendingPayFlow(g, req){
       <div class="modal-actions"><button class="btn btn-ghost" style="width:100%;" onclick="closeModalAd()">Funga</button></div>`;
     return;
   }
-  // Stage: final wait elapsed -> auto-unlock
-  if(finalStartedAt && (now - finalStartedAt) >= PAY_WAIT_3){
-    autoApprovePayment(g, req);
-    el.innerHTML = `<div class="pay-status wait">⏳ Ninathibitisha muamala wako sasa hivi, subiri kidogo...</div>`;
-    return;
-  }
-  // Stage: waiting out the final 5 minutes
-  if(finalStartedAt){
-    const remain = PAY_WAIT_3 - (now - finalStartedAt);
-    el.innerHTML = `
-      <div class="pay-status wait">🤖 Asante! Ninathibitisha muamala wako. Subiri dakika chache zaidi — download itafunguka moja kwa moja hapa hapa bila wewe kufanya lolote zaidi.</div>
-      ${adminContactRow()}
-      <div class="modal-actions"><button class="btn btn-ghost" style="width:100%;" onclick="closeModalAd()">Funga</button></div>`;
-    payTimer = setTimeout(()=>{ if(currentModalGame===g) renderPendingPayFlow(g, req); }, Math.max(1000, remain));
-    return;
-  }
-  // Stage: 5 min of AI chat elapsed -> send final message once
-  if(chatStartedAt && (now - chatStartedAt) >= PAY_WAIT_2){
-    triggerAiFinalMessage(g, req);
-    el.innerHTML = `<div class="pay-status wait">🤖 Inaandaa jibu...</div>`;
-    return;
-  }
-  // Stage: AI chat is open (either mid-conversation or just unlocked)
-  if(chatStartedAt || (now - createdAt) >= PAY_WAIT_1){
-    const remain = chatStartedAt ? (PAY_WAIT_2 - (now - chatStartedAt)) : PAY_WAIT_2;
-    renderAiChatUI(g, req, remain);
-    return;
-  }
   // Stage: still within the first 5-minute human-verification wait
   const remain = PAY_WAIT_1 - (now - createdAt);
   el.innerHTML = `
-    <div class="pay-status wait">⏳ Subiri dakika 5 tunakagua malipo yako. Download itafunguka hapa moja kwa moja mara itakapothibitishwa.</div>
+    <div class="pay-status wait">⏳ Tunakagua malipo yako. Download itafunguka hapa moja kwa moja mara admin atakapothibitisha.</div>
     <div class="pay-card">
       <div class="pay-line"><span>Kiasi ulichotuma</span><b>${escapeHtml(mgPxBoth(req.price||g.price||'0'))}</b></div>
       <div class="pay-line"><span>Namba uliyotumia</span><b>${escapeHtml(req.phone||'-')}</b></div>
     </div>
     ${adminContactRow()}
     <div class="modal-actions"><button class="btn btn-ghost" style="width:100%;" onclick="closeModalAd()">Funga</button></div>`;
-  payTimer = setTimeout(()=>{ if(currentModalGame===g) renderPendingPayFlow(g, req); }, Math.max(1000, remain));
 }
 
 function renderAiChatUI(g, req, remainMs){
@@ -3613,6 +3623,7 @@ async function sendPayAiMessage(gameId){
 }
 
 async function triggerAiFinalMessage(g, req){
+  return; // AI imeondolewa
   if(!auth.currentUser) return;
   const uid = auth.currentUser.uid;
   const ref = db.collection('paymentRequests').doc(paymentDocId(uid, g.id));
@@ -3628,6 +3639,7 @@ async function triggerAiFinalMessage(g, req){
 }
 
 async function autoApprovePayment(g, req){
+  return; // AI imeondolewa: admin pekee ndiye anathibitisha malipo
   if(!req || req.status !== 'pending' || autoApproveInFlight) return;
   autoApproveInFlight = true;
   const uid = auth.currentUser.uid;
@@ -3728,6 +3740,7 @@ async function submitPaymentClaim(){
     await db.collection('paymentRequests').doc(paymentDocId(uid, g.id)).set({
       uid,
       userEmail: auth.currentUser.email || '',
+      userName: ((typeof chatName!=='undefined' && chatName) || auth.currentUser.displayName || ''),
       gameId: g.id,
       gameName: g.name,
       price: g.price || '0',
@@ -10825,13 +10838,14 @@ var MG_LOGO_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAAD
     return false;
   }
   window.__mgInApp = inApp();
+  if(!window.__mgInApp){ try{ document.documentElement.classList.add('mg-web'); }catch(e){} }
   if(window.__mgInApp) return;
   if(!/Android/i.test(navigator.userAgent || '')) return; /* APK ni ya Android tu */
   var bar = null, stopped = false;
   function build(){
     bar = document.createElement('div'); bar.className = 'mg-apkbar';
     bar.innerHTML = '<div class="ab-ic"><img alt="mumbigames" src="' + MG_LOGO_URI + '"></div>'
-      + '<div class="ab-tx"><div class="ab-t"></div><div class="ab-s"></div></div>'
+      + '<div class="ab-tx"><div class="ab-hd"><div class="ab-t"></div><span class="ab-tag"></span></div><div class="ab-s"></div></div>'
       + '<button class="ab-go" type="button"></button><div class="ab-x" aria-label="close">✕</div><div class="ab-bar"></div>';
     document.body.appendChild(bar);
     bar.querySelector('.ab-go').addEventListener('click', function(){
@@ -10845,14 +10859,16 @@ var MG_LOGO_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAAD
         setTimeout(function(){ try{ document.body.removeChild(a); }catch(e){} }, 1500);
       }catch(e){ location.href = 'https://apk.e-droid.net/apk/app4163882-ejdbc0.apk?v=1'; }
     });
-    bar.querySelector('.ab-x').addEventListener('click', function(){ hide(); });
+    bar.querySelector('.ab-x').addEventListener('click', function(ev){ ev.stopPropagation(); hide(); });
+    bar.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('.ab-x')) return; bar.querySelector('.ab-go').click(); });
   }
   function en(){ try{ return currentLang === 'en'; }catch(e){ return false; } }
   function show(){
     if(stopped) return;
     if(!bar) build();
-    bar.querySelector('.ab-t').textContent = 'Install Mumbigames App';
-    bar.querySelector('.ab-s').textContent = location.hostname || 'mumbigames';
+    bar.querySelector('.ab-t').textContent = en() ? 'Get the Mumbigames App' : 'Pakua App ya Mumbigames';
+    bar.querySelector('.ab-tag').textContent = en() ? 'FREE' : 'BURE';
+    bar.querySelector('.ab-s').textContent = en() ? 'Free — faster, smoother games' : 'Bure — games haraka na rahisi zaidi';
     bar.querySelector('.ab-go').textContent = 'Install';
     var pb = bar.querySelector('.ab-bar'); pb.style.animation = 'none'; void pb.offsetWidth; pb.style.animation = 'mgBarRun ' + (STAY_MS/1000) + 's linear forwards';
     requestAnimationFrame(function(){ bar.classList.add('show'); });
