@@ -1902,14 +1902,11 @@
 .mg-apkbar .ab-bar{display:block !important;height:2px !important;background:rgba(212,117,111,.7) !important;}
 html.mg-web{zoom:.92;}
 
-/* MG18: sehemu za matangazo (kadi nadhifu, zinaficha zenyewe zikiwa tupu) */
-.mg-adslot{grid-column:1/-1;width:100%;box-sizing:border-box;margin:8px 0 16px;padding:8px 10px 10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:none}
-.mg-adslot.on{display:block}
-.mg-adslot .ad-l{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:0 2px 6px;font-weight:700}
-.mg-adslot .ad-b{display:block;border-radius:12px;overflow:hidden;background:var(--panel-2);cursor:pointer;text-decoration:none;color:inherit}
-.mg-adslot .ad-b img{display:block;width:100%;max-height:190px;object-fit:cover}
-.mg-adslot .ad-t{padding:8px 10px;font-size:12.5px;font-weight:700;color:var(--text)}
-.mg-adslot iframe{display:block;width:100%;border:0;border-radius:12px;background:transparent}
+/* MG18: kitufe cha Top */
+#mgTop{position:fixed;right:16px;bottom:100px;width:50px;height:50px;border-radius:50%;border:0;z-index:60;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e08a84,#c4635d 55%,#46566e);color:#fff;box-shadow:0 8px 22px rgba(196,99,93,.45),0 0 0 3px rgba(255,255,255,.08);cursor:pointer;opacity:0;transform:translateY(18px) scale(.7);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+#mgTop.show{opacity:1;transform:none;pointer-events:auto;animation:mgTopPulse 2.6s ease-in-out infinite}
+#mgTop:active{transform:scale(.92)}
+@keyframes mgTopPulse{0%,100%{box-shadow:0 8px 22px rgba(196,99,93,.45),0 0 0 3px rgba(255,255,255,.08)}50%{box-shadow:0 8px 26px rgba(196,99,93,.65),0 0 0 8px rgba(196,99,93,.12)}}
 </style>
 </head>
 <body>
@@ -2000,7 +1997,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.11.30-b</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.11.30-d</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -2889,8 +2886,8 @@ html.mg-web{zoom:.92;}
 <div class="bottomnav">
   <div class="nav-item active" id="navHome" onclick="showHome()"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7.5L21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></div><span data-i18n="nav_home">Home</span></div>
   <div class="nav-item" id="navChat" onclick="showChat()"><div class="ic" style="position:relative;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span class="nav-badge" id="chatUnreadBadge">0</span></div><span data-i18n="nav_chat">Chat</span></div>
-  <div class="nav-item nav-center" id="navGames" onclick="showDuka()"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5c0-1.2.4-2.3 1-3.3l.6-1c.2-.3.5-.5.9-.5h10c.4 0 .7.2.9.5l.6 1c.6 1 1 2.1 1 3.3"/><path d="M4.5 9.5c1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0"/><path d="M5.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M9.5 14c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5"/></svg></div><span data-i18n="nav_duka">Duka</span></div>
-  <div class="nav-item" id="navTV" onclick="showTV()"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5l4 3 4-3"/><rect x="3" y="7" width="18" height="13" rx="4"/></svg><span class="nav-live" id="tvLiveBadge">LIVE</span></div><span data-i18n="nav_tv">TV</span></div>
+  <div class="nav-item nav-center" id="navGames" onclick="mgGoDuka()"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5c0-1.2.4-2.3 1-3.3l.6-1c.2-.3.5-.5.9-.5h10c.4 0 .7.2.9.5l.6 1c.6 1 1 2.1 1 3.3"/><path d="M4.5 9.5c1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0"/><path d="M5.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M9.5 14c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5"/></svg></div><span data-i18n="nav_duka">Duka</span></div>
+  <div class="nav-item" id="navTV" onclick="mgGoTV()"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5l4 3 4-3"/><rect x="3" y="7" width="18" height="13" rx="4"/></svg><span class="nav-live" id="tvLiveBadge">LIVE</span></div><span data-i18n="nav_tv">TV</span></div>
   <div class="nav-item" id="navMe" onclick="showProfile()"><div class="ic"><img id="navMeImg" class="nav-av" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><span class="nav-dot" id="navMeDot"></span></div><span data-i18n="nav_me">Me</span></div>
 </div>
 
@@ -3194,7 +3191,7 @@ function render(){
   const q = (document.getElementById('gameSearchInput')?.value || '').trim().toLowerCase();
   if(q) list = list.filter(g=>(g.name||'').toLowerCase().includes(q));
 
-  document.getElementById('gameList').innerHTML = list.length ? list.map((g,gi)=>(!q && gi===0 ? mgAdSlot('home',0) : '') + `
+  document.getElementById('gameList').innerHTML = list.length ? list.map((g,gi)=>`
     <div class="g-card" onclick='handleDownload(${JSON.stringify(g).replace(/'/g,"&#39;")})'>
       <div class="g-thumb"${g.image ? ` style="background:url('${escapeHtml(mgLow(g.image)).replace(/'/g,'%27')}') center/cover no-repeat"` : ''}>
         ${g.image ? `<img class="mgf" onload="this.classList.add('ok')" src="${escapeHtml(mgImg(g.image,1100))}" data-o="${escapeHtml(g.image)}" onerror="this.onerror=null;this.src=this.dataset.o" alt="${escapeHtml(g.name)}" loading="${gi<8?'eager':'lazy'}" ${gi<3?'fetchpriority="high" ':''}decoding="async">` : ''}
@@ -3217,8 +3214,7 @@ function render(){
           <button class="g-action share" onclick='event.stopPropagation();shareGame(${JSON.stringify(g.name).replace(/'/g,"&#39;")}, ${JSON.stringify(g.id).replace(/'/g,"&#39;")}, ${JSON.stringify(g.image||'').replace(/'/g,"&#39;")})'><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span>Share</span></button>
         </div>
       </div>
-    </div>`).join('') + (!q ? mgAdSlot('home',1) : '') : '<div class="empty">Hakuna games kwenye kundi hili bado</div>';
-  try{ mgFillAdSlots(); }catch(e){}
+    </div>`).join('') : '<div class="empty">Hakuna games kwenye kundi hili bado</div>';
 }
 
 function formatGameDate(ts){
@@ -4109,49 +4105,6 @@ function svReset(){
 }
 
 let sponsoredAdsCache = null;
-// ===== Sehemu za matangazo =====
-// Weka code ya Adsterra (Native Banner / Banner 300x250) kwenye kila sehemu hapa chini.
-// Ukiiacha tupu, sehemu hiyo itaonyesha tangazo lako la admin (sponsoredAds) au itajificha.
-const MG_AD_CODES = {
-  home: {code:'', h:260},
-  duka: {code:'', h:260},
-  tv:   {code:'', h:260}
-};
-const mgSlotPick = {};
-function mgAdSlot(name, idx){
-  return '<div class="mg-adslot" data-slot="'+name+'" data-i="'+idx+'"></div>';
-}
-function mgFillAdSlots(){
-  const els = document.querySelectorAll('.mg-adslot:not(.on)');
-  if(!els.length) return;
-  const apply = ()=>{
-    els.forEach(el=>{
-      const name = el.dataset.slot, key = name+el.dataset.i, cfg = MG_AD_CODES[name] || {};
-      if(cfg.code){
-        const doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><style>html,body{margin:0;padding:0;background:transparent}body{display:flex;justify-content:center}</style></head><body>'+cfg.code+'</body></html>';
-        const fr = document.createElement('iframe');
-        fr.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin');
-        fr.style.height = (cfg.h||250)+'px'; fr.srcdoc = doc;
-        el.innerHTML = '<div class="ad-l">'+tvT('Tangazo','Ad')+'</div>'; el.appendChild(fr); el.classList.add('on'); return;
-      }
-      const list = sponsoredAdsCache || [];
-      if(!list.length) return;
-      if(!mgSlotPick[key]) mgSlotPick[key] = pickRandomAd(list);
-      const d = mgSlotPick[key]; if(!d || (d.adType==='video')) return;
-      const a = document.createElement('a'); a.className='ad-b'; a.href = mgAdHref(d); a.target='_blank'; a.rel='noopener sponsored';
-      a.innerHTML = (d.image?'<img loading="lazy" alt="" src="'+escapeHtml(d.image)+'">':'')+(d.title?'<div class="ad-t">'+escapeHtml(d.title)+'</div>':'');
-      el.innerHTML = '<div class="ad-l">'+tvT('Tangazo','Ad')+'</div>'; el.appendChild(a); el.classList.add('on');
-    });
-  };
-  if(sponsoredAdsCache){ apply(); return; }
-  try{
-    db.collection('sponsoredAds').where('enabled','==',true).get().then(snap=>{
-      sponsoredAdsCache = snap.docs.map(d=>d.data()).filter(a=>(a.linkUrl||a.waPhone) && ((a.adType==='video' && a.videoUrl) || (a.adType!=='video' && a.image)));
-      apply();
-    }).catch(()=>{});
-  }catch(e){}
-}
-
 function renderSponsoredAd(){
   const box = document.getElementById('sponsoredAdBox');
   if(!box) return;
@@ -8338,15 +8291,14 @@ function tvRender(){
   if(!items.length){ list.style.display = 'none'; soon.style.display = 'flex'; sub.textContent = ''; const lb0 = document.getElementById('tvLiveBadge'); if(lb0) lb0.style.display = 'none'; return; }
   soon.style.display = 'none'; list.style.display = 'flex';
   sub.textContent = (liveN ? '🔴 ' + liveN + tvT(' live sasa · ',' live now · ') : '') + items.length + tvT(' channel',' channels');
-  list.innerHTML = items.map((c,ci)=>{
+  list.innerHTML = items.map(c=>{
     const col = TV_CAT_COLORS[c.cat] || TV_CAT_COLORS.Nyingine;
     const logo = (c.logo && /^https?:/i.test(c.logo)) ? '<img src="'+escapeHtml(mgImg(c.logo,160))+'" alt="">' : '<span>📺</span>';
     return '<div class="tvc" style="--c1:'+col[0]+';--c2:'+col[1]+'" onclick="openTvChannel(\''+c.id+'\')">'
       + '<div class="tvc-screen"><div class="tvc-live'+(isLive(c)?'':' off')+'"><i></i>LIVE</div><div class="tvc-cat">'+escapeHtml(c.cat||'')+'</div><div class="tvc-logo">'+logo+'</div></div>'
       + '<div class="tvc-body"><div class="tvc-t"><div class="tvc-n">'+escapeHtml(c.name||'')+'</div>'+(c.desc?'<div class="tvc-d">'+escapeHtml(c.desc)+'</div>':'')+'</div><div class="tvc-go">▶</div></div>'
       + '</div>';
-  }).join('') + mgAdSlot('tv',1);
-  try{ mgFillAdSlots(); }catch(e){}
+  }).join('');
 }
 function loadTvChannels(){
   if(tvListening) return;
@@ -8809,13 +8761,13 @@ function renderDukaList(){
   let list=Object.values(dukaListingsCache);
   if(dukaCat!=='all') list=list.filter(l=>(l.category||'other')===dukaCat);
   if(q) list=list.filter(l=>((l.title||'')+' '+(l.brand||'')+' '+(l.tags||[]).join(' ')).toLowerCase().indexOf(q)>=0);
-  box.innerHTML = list.length ? list.map((l,li)=>{
+  box.innerHTML = list.length ? list.map(l=>{
     const stockNum=(l.stock===undefined||l.stock===null||l.stock==='')?null:parseInt(l.stock,10);
     const outOfStock=stockNum!==null&&stockNum<=0;
     const pn=parseFloat(String(l.price).replace(/[^\d.]/g,'')), wn=parseFloat(String(l.wasPrice||'').replace(/[^\d.]/g,''));
     const off=(wn>pn&&pn>0)?Math.round((1-pn/wn)*100):0;
     const fav=favs.indexOf(l.id)>=0;
-    return ((!q && li===0) ? mgAdSlot('duka',0) : '') + `
+    return `
       <div class="d-gcard" onclick="openListingDetail('${l.id}')">
         <div class="d-gthumb"${l.image ? ` style="background:url('${escapeHtml(mgLow(l.image)).replace(/'/g,'%27')}') center/cover no-repeat"` : ''}>
           ${l.image ? `<img class="mgf" onload="this.classList.add('ok')" src="${escapeHtml(mgImg(l.image,1000))}" data-o="${escapeHtml(l.image)}" onerror="this.onerror=null;this.src=this.dataset.o" alt="${escapeHtml(l.title)}" decoding="async">` : ''}
@@ -8831,8 +8783,7 @@ function renderDukaList(){
           ${outOfStock ? '' : `<button type="button" class="mg-wa-card" onclick="event.stopPropagation();buyListing('${l.id}')">💬 WhatsApp</button>`}
         </div>
       </div>`;
-  }).join('') + (!q ? mgAdSlot('duka',1) : '') : '<div class="empty">'+tvT('Hakuna bidhaa inayolingana. 🛍️','No matching items. 🛍️')+'</div>';
-  try{ mgFillAdSlots(); }catch(e){}
+  }).join('') : '<div class="empty">'+tvT('Hakuna bidhaa inayolingana. 🛍️','No matching items. 🛍️')+'</div>';
 }
 function loadListings(){
   db.collection('listings').where('status','==','approved').onSnapshot(snap=>{
@@ -11942,6 +11893,84 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
   setInterval(function(){ if(net.classList.contains('show')) check(); }, 4000);
   setInterval(function(){ if(!document.hidden) check(); }, 30000);
   txt(); check();
+})();
+</script>
+
+<script>
+// ===== Matangazo ya Adsterra: (1) ukikaa sekunde 30 bila kugusa, (2) kuingia Duka, (3) kuingia TV =====
+(function(){
+  var IDLE_MS = 30000, GATE_GAP = 60000;
+  var link = function(){ return (typeof AD_GATE_DIRECT_LINK !== 'undefined') ? AD_GATE_DIRECT_LINK : ''; };
+  var idleTimer = null, idleReady = false, away = false, pendingGo = null, goTimer = null;
+  function lsGet(k){ try{ return parseInt(localStorage.getItem(k)||'0',10)||0; }catch(e){ return 0; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
+  function openAd(){
+    var u = link(); if(!u) return false;
+    try{ if(typeof logAdImpression==='function') logAdImpression(); }catch(e){}
+    if(typeof isAndroidUA==='function' && isAndroidUA()){ escapeToExternalBrowser(u); return true; }
+    var w = null; try{ w = window.open(u,'_blank','noopener'); }catch(e){}
+    return !!w;
+  }
+  // ---- Kuingia Duka / TV: tangazo moja, back, kisha ukurasa unafunguka ----
+  function gate(go, tvFlag){
+    if(Date.now() - lsGet('mg-gate-last') < GATE_GAP){ go(); return; }
+    var ok = openAd();
+    if(!ok){ go(); return; }
+    lsSet('mg-gate-last', Date.now());
+    if(tvFlag) lsSet('mg-tv-lastad', Date.now());
+    pendingGo = go; away = false; clearTimeout(goTimer);
+    // ikiwa tangazo halikufungua (popup imezuiwa), fungua ukurasa baada ya sekunde 4
+    goTimer = setTimeout(function(){ if(pendingGo && !document.hidden && !away) runPending(); }, 4000);
+  }
+  function runPending(){ var g = pendingGo; pendingGo = null; clearTimeout(goTimer); if(g){ try{ g(); }catch(e){} } }
+  window.mgGoDuka = function(){ gate(function(){ showDuka(); }, false); };
+  window.mgGoTV   = function(){ gate(function(){ showTV(); }, true); };
+  // ---- Ukikaa sekunde 30 bila kugusa ----
+  function blocked(){
+    if(document.hidden || pendingGo) return true;
+    try{ if(document.fullscreenElement) return true; }catch(e){}
+    try{ if(typeof tvCurId !== 'undefined' && tvCurId) return true; }catch(e){} // anaangalia TV
+    return false;
+  }
+  function restart(){
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function(){ if(!blocked()) idleReady = true; else restart(); }, IDLE_MS);
+  }
+  function onTouch(){ restart(); }              // kila mguso unaanzisha hesabu upya
+  function onGesture(){                           // mguso wa kwanza baada ya sekunde 30 = tangazo moja
+    if(!idleReady || blocked()) return;
+    if(openAd()){ idleReady = false; away = false; lsSet('mg-gate-last', Date.now()); }
+  }
+  ['touchstart','mousedown','keydown','wheel'].forEach(function(ev){ document.addEventListener(ev,onTouch,{passive:true,capture:true}); });
+  ['touchend','click'].forEach(function(ev){ document.addEventListener(ev,onGesture,{passive:true,capture:true}); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ away = true; clearTimeout(idleTimer); return; }
+    // amerudi kutoka kwenye tangazo: hakuna tangazo jingine hadi akae tena sekunde 30
+    idleReady = false; restart();
+    if(away && pendingGo){ setTimeout(runPending, 300); }
+    away = false;
+  });
+  restart();
+
+  // ---- Kitufe cha Top ----
+  var btn = document.createElement('button');
+  btn.id = 'mgTop'; btn.type = 'button'; btn.setAttribute('aria-label','Top');
+  btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  btn.onclick = function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } };
+  document.body.appendChild(btn);
+  var raf = 0;
+  function upd(){
+    raf = 0;
+    var hv = document.getElementById('homeView');
+    var vis = false;
+    if(hv && hv.style.display !== 'none' && hv.offsetParent !== null){
+      var cards = document.querySelectorAll('#gameList .g-card');
+      if(cards.length > 10){ vis = cards[9].getBoundingClientRect().bottom < 0; }
+    }
+    btn.classList.toggle('show', vis);
+  }
+  window.addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(upd); }, {passive:true});
+  window.addEventListener('resize', upd);
 })();
 </script>
 </body>
