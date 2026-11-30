@@ -1901,6 +1901,15 @@
 .mg-apkbar .ab-x{display:flex !important;width:24px !important;height:24px !important;align-items:center;justify-content:center;color:var(--sub) !important;font-size:12px !important;}
 .mg-apkbar .ab-bar{display:block !important;height:2px !important;background:rgba(212,117,111,.7) !important;}
 html.mg-web{zoom:.92;}
+
+/* MG18: sehemu za matangazo (kadi nadhifu, zinaficha zenyewe zikiwa tupu) */
+.mg-adslot{grid-column:1/-1;width:100%;box-sizing:border-box;margin:8px 0 16px;padding:8px 10px 10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:none}
+.mg-adslot.on{display:block}
+.mg-adslot .ad-l{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:0 2px 6px;font-weight:700}
+.mg-adslot .ad-b{display:block;border-radius:12px;overflow:hidden;background:var(--panel-2);cursor:pointer;text-decoration:none;color:inherit}
+.mg-adslot .ad-b img{display:block;width:100%;max-height:190px;object-fit:cover}
+.mg-adslot .ad-t{padding:8px 10px;font-size:12.5px;font-weight:700;color:var(--text)}
+.mg-adslot iframe{display:block;width:100%;border:0;border-radius:12px;background:transparent}
 </style>
 </head>
 <body>
@@ -1991,7 +2000,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.11.27-c</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.11.30-b</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -3185,7 +3194,7 @@ function render(){
   const q = (document.getElementById('gameSearchInput')?.value || '').trim().toLowerCase();
   if(q) list = list.filter(g=>(g.name||'').toLowerCase().includes(q));
 
-  document.getElementById('gameList').innerHTML = list.length ? list.map((g,gi)=>`
+  document.getElementById('gameList').innerHTML = list.length ? list.map((g,gi)=>(!q && gi===0 ? mgAdSlot('home',0) : '') + `
     <div class="g-card" onclick='handleDownload(${JSON.stringify(g).replace(/'/g,"&#39;")})'>
       <div class="g-thumb"${g.image ? ` style="background:url('${escapeHtml(mgLow(g.image)).replace(/'/g,'%27')}') center/cover no-repeat"` : ''}>
         ${g.image ? `<img class="mgf" onload="this.classList.add('ok')" src="${escapeHtml(mgImg(g.image,1100))}" data-o="${escapeHtml(g.image)}" onerror="this.onerror=null;this.src=this.dataset.o" alt="${escapeHtml(g.name)}" loading="${gi<8?'eager':'lazy'}" ${gi<3?'fetchpriority="high" ':''}decoding="async">` : ''}
@@ -3208,7 +3217,8 @@ function render(){
           <button class="g-action share" onclick='event.stopPropagation();shareGame(${JSON.stringify(g.name).replace(/'/g,"&#39;")}, ${JSON.stringify(g.id).replace(/'/g,"&#39;")}, ${JSON.stringify(g.image||'').replace(/'/g,"&#39;")})'><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span>Share</span></button>
         </div>
       </div>
-    </div>`).join('') : '<div class="empty">Hakuna games kwenye kundi hili bado</div>';
+    </div>`).join('') + (!q ? mgAdSlot('home',1) : '') : '<div class="empty">Hakuna games kwenye kundi hili bado</div>';
+  try{ mgFillAdSlots(); }catch(e){}
 }
 
 function formatGameDate(ts){
@@ -4099,6 +4109,49 @@ function svReset(){
 }
 
 let sponsoredAdsCache = null;
+// ===== Sehemu za matangazo =====
+// Weka code ya Adsterra (Native Banner / Banner 300x250) kwenye kila sehemu hapa chini.
+// Ukiiacha tupu, sehemu hiyo itaonyesha tangazo lako la admin (sponsoredAds) au itajificha.
+const MG_AD_CODES = {
+  home: {code:'', h:260},
+  duka: {code:'', h:260},
+  tv:   {code:'', h:260}
+};
+const mgSlotPick = {};
+function mgAdSlot(name, idx){
+  return '<div class="mg-adslot" data-slot="'+name+'" data-i="'+idx+'"></div>';
+}
+function mgFillAdSlots(){
+  const els = document.querySelectorAll('.mg-adslot:not(.on)');
+  if(!els.length) return;
+  const apply = ()=>{
+    els.forEach(el=>{
+      const name = el.dataset.slot, key = name+el.dataset.i, cfg = MG_AD_CODES[name] || {};
+      if(cfg.code){
+        const doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><style>html,body{margin:0;padding:0;background:transparent}body{display:flex;justify-content:center}</style></head><body>'+cfg.code+'</body></html>';
+        const fr = document.createElement('iframe');
+        fr.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin');
+        fr.style.height = (cfg.h||250)+'px'; fr.srcdoc = doc;
+        el.innerHTML = '<div class="ad-l">'+tvT('Tangazo','Ad')+'</div>'; el.appendChild(fr); el.classList.add('on'); return;
+      }
+      const list = sponsoredAdsCache || [];
+      if(!list.length) return;
+      if(!mgSlotPick[key]) mgSlotPick[key] = pickRandomAd(list);
+      const d = mgSlotPick[key]; if(!d || (d.adType==='video')) return;
+      const a = document.createElement('a'); a.className='ad-b'; a.href = mgAdHref(d); a.target='_blank'; a.rel='noopener sponsored';
+      a.innerHTML = (d.image?'<img loading="lazy" alt="" src="'+escapeHtml(d.image)+'">':'')+(d.title?'<div class="ad-t">'+escapeHtml(d.title)+'</div>':'');
+      el.innerHTML = '<div class="ad-l">'+tvT('Tangazo','Ad')+'</div>'; el.appendChild(a); el.classList.add('on');
+    });
+  };
+  if(sponsoredAdsCache){ apply(); return; }
+  try{
+    db.collection('sponsoredAds').where('enabled','==',true).get().then(snap=>{
+      sponsoredAdsCache = snap.docs.map(d=>d.data()).filter(a=>(a.linkUrl||a.waPhone) && ((a.adType==='video' && a.videoUrl) || (a.adType!=='video' && a.image)));
+      apply();
+    }).catch(()=>{});
+  }catch(e){}
+}
+
 function renderSponsoredAd(){
   const box = document.getElementById('sponsoredAdBox');
   if(!box) return;
@@ -8285,14 +8338,15 @@ function tvRender(){
   if(!items.length){ list.style.display = 'none'; soon.style.display = 'flex'; sub.textContent = ''; const lb0 = document.getElementById('tvLiveBadge'); if(lb0) lb0.style.display = 'none'; return; }
   soon.style.display = 'none'; list.style.display = 'flex';
   sub.textContent = (liveN ? '🔴 ' + liveN + tvT(' live sasa · ',' live now · ') : '') + items.length + tvT(' channel',' channels');
-  list.innerHTML = items.map(c=>{
+  list.innerHTML = items.map((c,ci)=>{
     const col = TV_CAT_COLORS[c.cat] || TV_CAT_COLORS.Nyingine;
     const logo = (c.logo && /^https?:/i.test(c.logo)) ? '<img src="'+escapeHtml(mgImg(c.logo,160))+'" alt="">' : '<span>📺</span>';
     return '<div class="tvc" style="--c1:'+col[0]+';--c2:'+col[1]+'" onclick="openTvChannel(\''+c.id+'\')">'
       + '<div class="tvc-screen"><div class="tvc-live'+(isLive(c)?'':' off')+'"><i></i>LIVE</div><div class="tvc-cat">'+escapeHtml(c.cat||'')+'</div><div class="tvc-logo">'+logo+'</div></div>'
       + '<div class="tvc-body"><div class="tvc-t"><div class="tvc-n">'+escapeHtml(c.name||'')+'</div>'+(c.desc?'<div class="tvc-d">'+escapeHtml(c.desc)+'</div>':'')+'</div><div class="tvc-go">▶</div></div>'
       + '</div>';
-  }).join('');
+  }).join('') + mgAdSlot('tv',1);
+  try{ mgFillAdSlots(); }catch(e){}
 }
 function loadTvChannels(){
   if(tvListening) return;
@@ -8755,13 +8809,13 @@ function renderDukaList(){
   let list=Object.values(dukaListingsCache);
   if(dukaCat!=='all') list=list.filter(l=>(l.category||'other')===dukaCat);
   if(q) list=list.filter(l=>((l.title||'')+' '+(l.brand||'')+' '+(l.tags||[]).join(' ')).toLowerCase().indexOf(q)>=0);
-  box.innerHTML = list.length ? list.map(l=>{
+  box.innerHTML = list.length ? list.map((l,li)=>{
     const stockNum=(l.stock===undefined||l.stock===null||l.stock==='')?null:parseInt(l.stock,10);
     const outOfStock=stockNum!==null&&stockNum<=0;
     const pn=parseFloat(String(l.price).replace(/[^\d.]/g,'')), wn=parseFloat(String(l.wasPrice||'').replace(/[^\d.]/g,''));
     const off=(wn>pn&&pn>0)?Math.round((1-pn/wn)*100):0;
     const fav=favs.indexOf(l.id)>=0;
-    return `
+    return ((!q && li===0) ? mgAdSlot('duka',0) : '') + `
       <div class="d-gcard" onclick="openListingDetail('${l.id}')">
         <div class="d-gthumb"${l.image ? ` style="background:url('${escapeHtml(mgLow(l.image)).replace(/'/g,'%27')}') center/cover no-repeat"` : ''}>
           ${l.image ? `<img class="mgf" onload="this.classList.add('ok')" src="${escapeHtml(mgImg(l.image,1000))}" data-o="${escapeHtml(l.image)}" onerror="this.onerror=null;this.src=this.dataset.o" alt="${escapeHtml(l.title)}" decoding="async">` : ''}
@@ -8777,7 +8831,8 @@ function renderDukaList(){
           ${outOfStock ? '' : `<button type="button" class="mg-wa-card" onclick="event.stopPropagation();buyListing('${l.id}')">💬 WhatsApp</button>`}
         </div>
       </div>`;
-  }).join('') : '<div class="empty">'+tvT('Hakuna bidhaa inayolingana. 🛍️','No matching items. 🛍️')+'</div>';
+  }).join('') + (!q ? mgAdSlot('duka',1) : '') : '<div class="empty">'+tvT('Hakuna bidhaa inayolingana. 🛍️','No matching items. 🛍️')+'</div>';
+  try{ mgFillAdSlots(); }catch(e){}
 }
 function loadListings(){
   db.collection('listings').where('status','==','approved').onSnapshot(snap=>{
