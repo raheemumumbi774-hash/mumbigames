@@ -1913,6 +1913,16 @@ html.mg-web{zoom:.92;}
 .mg-banner.on{display:block}
 .mg-banner .bn-l{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:700;text-align:left;margin:0 2px 4px}
 .mg-banner .bn-f{display:block;width:320px;max-width:100%;height:50px;margin:0 auto;border:0;border-radius:10px;overflow:hidden;background:transparent}
+
+/* MG20: Continue with Google */
+.g-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:12px;padding:9px 14px;border-radius:999px;border:1px solid #dadce0;font-size:13.5px;font-weight:700;font-family:inherit;color:#202124;background:#fff;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
+.g-btn:active{transform:scale(.98);background:#f1f3f4}
+.g-btn svg{flex:none;width:18px;height:18px}
+.g-btn .g-t{position:relative}
+.g-btn[disabled]{opacity:.65;pointer-events:none}
+.g-or{display:flex;align-items:center;gap:10px;margin:12px 0 0;color:var(--sub);font-size:11px}
+.g-or:before,.g-or:after{content:"";flex:1;height:1px;background:var(--line)}
+#gcOverlay .fp-box,#glinkOverlay .fp-box{max-height:92vh;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -2004,7 +2014,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.01-a</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.10-d</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -2026,6 +2036,29 @@ html.mg-web{zoom:.92;}
 </div>
 </div>
 
+<div class="overlay rw-center" id="gcOverlay">
+  <div class="fp-box" style="max-width:360px;">
+    <div class="fp-orb" style="background:#fff;"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div>
+    <h3 class="fp-t" id="gcT">Kamilisha akaunti yako</h3>
+    <p class="fp-p" id="gcP" style="text-align:center;">Hatua moja tu ya mwisho ili uanze.</p>
+    <input type="text" id="gcUser" class="auth-input" placeholder="Jina la mtumiaji (username)" autocomplete="off">
+    <select id="gcNat" class="auth-input"></select>
+    <input type="tel" id="gcPhone" class="auth-input" placeholder="Namba ya simu">
+    <input type="text" id="gcRef" class="auth-input" placeholder="Msimbo wa mwaliko (hiari)">
+    <div id="gcErr" style="color:#ff5c5c;font-size:11px;margin-top:8px;min-height:14px;"></div>
+    <button class="post-btn" id="gcBtn" onclick="mgGcSubmit()" style="margin-top:8px;">Maliza</button>
+    <p style="text-align:center;font-size:11px;color:var(--sub);margin-top:10px;"><span id="gcOut" style="text-decoration:underline;cursor:pointer;" onclick="mgGcCancel()">Toka</span></p>
+  </div>
+</div>
+<div class="overlay rw-center" id="glinkOverlay">
+  <div class="fp-box" style="max-width:360px;text-align:center;">
+    <div class="fp-orb" style="background:#fff;"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div>
+    <h3 class="fp-t" id="glT">Ingia kwa Google</h3>
+    <p class="fp-p" id="glP" style="text-align:center;">Ingia hapa kisha utarudi kwenye app ya mumbigames ukiwa umeingia.</p>
+    <button type="button" class="g-btn" id="glBtn" onclick="mgGlinkGo()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="glBtnTxt" class="g-t">Endelea na Google</span></button>
+    <div id="glMsg" style="font-size:12px;margin-top:12px;min-height:16px;"></div>
+  </div>
+</div>
 <div class="overlay rw-center" id="fpOverlay" onclick="if(event.target===this) closeForgot()">
   <div class="fp-box">
     <div class="fp-x" onclick="closeForgot()">✕</div>
@@ -2604,6 +2637,8 @@ html.mg-web{zoom:.92;}
         <div id="forgotPwLink" style="display:none;text-align:right;margin-top:8px;"><span style="color:var(--lime);font-size:11.5px;cursor:pointer;text-decoration:underline;" onclick="openPwHelp()">Umesahau password?</span></div>
         <div id="authError" style="color:#ff5c5c;font-size:10.5px;margin-top:8px;"></div>
         <button class="post-btn" id="authSubmitBtn" onclick="submitAuth()" style="margin-top:14px;">Unda Akaunti</button>
+        <div class="g-or" style="margin-top:12px;"><span id="gOrTxt">au</span></div>
+        <button type="button" class="g-btn" id="gBtn" onclick="mgGoogleLogin()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="gBtnTxt" class="g-t">Endelea na Google</span></button>
         <p style="text-align:center;font-size:11px;color:var(--sub);margin-top:12px;">
           Tayari una akaunti? <span style="color:var(--lime);cursor:pointer;" onclick="toggleAuthMode()" id="authToggleText">Ingia hapa</span>
         </p>
@@ -12026,6 +12061,209 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
   }
   setInterval(scan, 1500);
   setTimeout(scan, 800);
+})();
+</script>
+
+<script>
+// ===== Continue with Google (website + app) =====
+(function(){
+  var SITE = 'https://raheemumumbi774-hash.github.io/mumbigames/';
+  var T = function(sw,en){ try{ return tvT(sw,en); }catch(e){ return sw; } };
+  function inWebView(){
+    try{ if(window.__mgInApp) return true; }catch(e){}
+    var ua = navigator.userAgent || '';
+    return /; wv\)/.test(ua) || (/Android/.test(ua) && /Version\/\d/.test(ua) && /Chrome\//.test(ua) && !/SamsungBrowser|OPR\/|EdgA|Firefox/.test(ua));
+  }
+  function $(id){ return document.getElementById(id); }
+  function rnd(n){
+    var a = new Uint8Array(n), c = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', o = '';
+    try{ crypto.getRandomValues(a); }catch(e){ for(var i=0;i<n;i++) a[i] = Math.floor(Math.random()*256); }
+    for(var j=0;j<n;j++) o += c[a[j] % c.length];
+    return o;
+  }
+  function errText(e){
+    var c = (e && e.code) || '';
+    if(c === 'auth/operation-not-allowed') return T('Kuingia kwa Google bado hakujawashwa kwenye Firebase. Mwambie admin.','Google sign-in is not enabled in Firebase yet. Tell the admin.');
+    if(c === 'auth/unauthorized-domain') return T('Tovuti hii haijaruhusiwa kwenye Firebase (Authorized domains).','This site is not allowed in Firebase (Authorized domains).');
+    if(c === 'auth/account-exists-with-different-credential') return T('Email hii ina akaunti kwa njia nyingine. Ingia kwa email na password.','This email already has an account another way. Sign in with email and password.');
+    if(c === 'auth/network-request-failed') return T('Hakuna mtandao. Jaribu tena.','No connection. Try again.');
+    if(c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return '';
+    return T('Imeshindikana kuingia kwa Google. Jaribu tena.','Google sign-in failed. Try again.');
+  }
+  function prov(){ var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'}); return p; }
+
+  // ---- Kitufe kikuu ----
+  window.mgGoogleLogin = async function(){
+    var er = $('authError'); if(er) er.textContent = '';
+    if(inWebView()){ return mgGoogleBridge(); }
+    var btn = $('gBtn'); if(btn) btn.setAttribute('disabled','');
+    try{
+      await auth.signInWithPopup(prov());
+    }catch(e){
+      if(e && e.code === 'auth/popup-blocked'){ try{ await auth.signInWithRedirect(prov()); return; }catch(e2){ e = e2; } }
+      var m = errText(e); if(er && m) er.textContent = m;
+    }
+    if(btn) btn.removeAttribute('disabled');
+  };
+
+  // ---- Ndani ya app (WebView): Google inazuia, kwa hiyo tunafungua Chrome na kupokea matokeo ----
+  var bUnsub = null, bTimer = null, bCode = '';
+  function bClean(del){
+    try{ if(bUnsub) bUnsub(); }catch(e){} bUnsub = null;
+    clearTimeout(bTimer); bTimer = null;
+    if(del && bCode){ try{ db.collection('authLinks').doc(bCode).delete(); }catch(e){} }
+    bCode = '';
+    var btn = $('gBtn'); if(btn) btn.removeAttribute('disabled');
+    var tx = $('gBtnTxt'); if(tx) tx.textContent = T('Endelea na Google','Continue with Google');
+  }
+  async function mgGoogleBridge(){
+    var er = $('authError'), btn = $('gBtn');
+    bClean(true);
+    bCode = rnd(28);
+    try{
+      await db.collection('authLinks').doc(bCode).set({status:'wait', createdAt: Date.now()});
+    }catch(e){
+      bCode = ''; if(er) er.textContent = T('Imeshindwa kuanza. Angalia mtandao kisha jaribu tena.','Could not start. Check your connection and try again.'); return;
+    }
+    if(btn) btn.setAttribute('disabled','');
+    var tx = $('gBtnTxt'); if(tx) tx.textContent = T('Subiri… maliza kwenye Chrome kisha rudi hapa','Waiting… finish in Chrome then come back');
+    var code = bCode;
+    bUnsub = db.collection('authLinks').doc(code).onSnapshot(async function(snap){
+      var d = snap.exists ? snap.data() : null;
+      if(!d || d.status !== 'ready' || !d.idToken) return;
+      try{ if(bUnsub) bUnsub(); }catch(e){} bUnsub = null;
+      try{
+        await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(d.idToken));
+      }catch(e){ var m = errText(e); if(er) er.textContent = m || T('Imeshindikana kuingia. Jaribu tena.','Sign-in failed. Try again.'); }
+      bClean(true);
+    }, function(){ });
+    bTimer = setTimeout(function(){ bClean(true); if(er) er.textContent = T('Muda umeisha. Jaribu tena.','Timed out. Try again.'); }, 5*60*1000);
+    escapeToExternalBrowser(SITE + '?glink=' + encodeURIComponent(code));
+  }
+
+  // ---- Upande wa Chrome (ukurasa uliofunguliwa na app) ----
+  var glCode = '';
+  try{
+    var gq = new URLSearchParams(location.search).get('glink');
+    if(gq && /^[A-Za-z0-9]{20,40}$/.test(gq)){ glCode = gq; window.__glinkMode = true; }
+  }catch(e){}
+  function glMsg(t, ok){ var m = $('glMsg'); if(m){ m.style.color = ok ? '#4ade80' : '#ff6b8a'; m.textContent = t; } }
+  async function glWrite(idToken){
+    try{
+      await db.collection('authLinks').doc(glCode).update({status:'ready', idToken: idToken});
+      var b = $('glBtn'); if(b) b.style.display = 'none';
+      $('glT').textContent = T('Umefanikiwa ✓','Success ✓');
+      $('glP').textContent = T('Sasa rudi kwenye app ya mumbigames. Utakuta umeingia.','Now go back to the mumbigames app. You will be signed in.');
+      glMsg('', true);
+    }catch(e){
+      glMsg(T('Kiungo hiki kimeisha muda. Rudi kwenye app ubonyeze Google tena.','This link has expired. Go back to the app and tap Google again.'), false);
+      var bb = $('glBtn'); if(bb) bb.removeAttribute('disabled');
+    }
+  }
+  window.mgGlinkGo = async function(){
+    var b = $('glBtn'); if(b) b.setAttribute('disabled','');
+    glMsg('', true);
+    try{
+      var r = await auth.signInWithPopup(prov());
+      var idt = r && r.credential && r.credential.idToken;
+      if(!idt){ glMsg(T('Imeshindikana kupata kibali. Jaribu tena.','Could not get the token. Try again.'), false); if(b) b.removeAttribute('disabled'); return; }
+      await glWrite(idt);
+    }catch(e){
+      if(e && e.code === 'auth/popup-blocked'){ try{ await auth.signInWithRedirect(prov()); return; }catch(e2){ e = e2; } }
+      var m = errText(e); if(m) glMsg(m, false);
+      if(b) b.removeAttribute('disabled');
+    }
+  };
+  if(glCode){
+    window.addEventListener('load', function(){
+      try{ fixGlSplash(); }catch(e){}
+      $('glinkOverlay').classList.add('show');
+      auth.getRedirectResult().then(function(r){ if(r && r.credential && r.credential.idToken){ glWrite(r.credential.idToken); } }).catch(function(){});
+    });
+  }
+  function fixGlSplash(){ try{ var sp = document.getElementById('splash'); if(sp) sp.style.display = 'none'; }catch(e){} }
+
+  // ---- Mtumiaji mpya wa Google: kamilisha jina, taifa, simu ----
+  var gcUser = null;
+  function gcErr(t){ var e = $('gcErr'); if(e) e.textContent = t || ''; }
+  function gcOpen(u){
+    gcUser = u;
+    var nm = (u.displayName || '').replace(/[^A-Za-z0-9_. ]/g,'').trim().split(' ')[0] || '';
+    $('gcUser').value = nm;
+    try{ fillCountrySelect('gcNat',''); mgPhonePrefix('gcPhone','gcNat'); }catch(e){}
+    try{ var sr = localStorage.getItem('mg_ref'); if(sr) $('gcRef').value = sr; }catch(e){}
+    $('gcT').textContent = T('Kamilisha akaunti yako','Complete your account');
+    $('gcP').textContent = T('Hatua moja tu ya mwisho ili uanze. Utapata token 100 bure!','One last step to get started. You will get 100 free tokens!');
+    $('gcBtn').textContent = T('Maliza','Finish');
+    $('gcOut').textContent = T('Toka','Sign out');
+    $('gcUser').placeholder = T('Jina la mtumiaji (username)','Username');
+    $('gcPhone').placeholder = T('Namba ya simu','Phone number');
+    $('gcRef').placeholder = T('Msimbo wa mwaliko (hiari)','Invite code (optional)');
+    gcErr('');
+    $('gcOverlay').classList.add('show');
+  }
+  window.mgGcCancel = function(){ try{ auth.signOut(); }catch(e){} $('gcOverlay').classList.remove('show'); gcUser = null; };
+  window.mgGcSubmit = async function(){
+    var u = gcUser || auth.currentUser; if(!u) return;
+    var username = $('gcUser').value.trim(), nat = $('gcNat').value.trim(), phone = $('gcPhone').value.trim();
+    if(!username || !nat || !phone){ gcErr(T('Jaza jina la mtumiaji, chagua taifa na uandike namba ya simu.','Fill in username, choose your country and enter your phone number.')); return; }
+    var pf = mgPhoneParse(nat, phone);
+    if(!pf.ok){ gcErr(T('Namba ya simu si sahihi. Maliza namba yako baada ya msimbo wa nchi.','Invalid phone number. Finish your number after the country code.')); return; }
+    var btn = $('gcBtn'); btn.setAttribute('disabled','');
+    try{
+      var dup = await mgCheckUnique(username, pf, u.uid, true, true);
+      if(dup.userTaken){ gcErr(T('Jina hili la mtumiaji tayari limetumika. Chagua jingine.','This username is already taken. Choose another.')); btn.removeAttribute('disabled'); return; }
+      if(dup.phoneTaken){ gcErr(T('Namba hii ya simu tayari imesajiliwa.','This phone number is already registered.')); btn.removeAttribute('disabled'); return; }
+    }catch(e){ console.error(e); gcErr(T('Imeshindwa kuthibitisha taarifa. Angalia mtandao kisha jaribu tena.','Could not verify your details. Check your connection and try again.')); btn.removeAttribute('disabled'); return; }
+    try{
+      var myRefCode = await generateUniqueRefCode();
+      var doc = { username: username, usernameLower: username.toLowerCase(), nationality: nat, phone: pf.full, phoneKey: pf.key, email: u.email || '', createdAt: Date.now(),
+        points: 100, referrals: 0, refCode: myRefCode, signupBonus: true, signupVia: 'google' };
+      if(u.photoURL) doc.photoURL = u.photoURL;
+      await db.collection('users').doc(u.uid).set(doc);
+      await db.collection('referralCodes').doc(myRefCode).set({uid: u.uid});
+      var entered = ($('gcRef').value.trim() || (localStorage.getItem('mg_ref')||'')).toUpperCase();
+      if(entered && entered !== myRefCode){
+        try{
+          var cd = await db.collection('referralCodes').doc(entered).get();
+          if(cd.exists){
+            var refUid = cd.data().uid;
+            if(refUid && refUid !== u.uid){
+              await db.collection('users').doc(u.uid).set({referredBy: refUid}, {merge:true});
+              await creditPointsCapped(refUid, 50);
+              await creditPointsCapped(u.uid, 25);
+              await db.collection('users').doc(refUid).set({referrals: firebase.firestore.FieldValue.increment(1)}, {merge:true});
+            }
+          }
+        }catch(e){ console.error('referral failed', e); }
+      }
+      try{ localStorage.removeItem('mg_ref'); }catch(e){}
+      $('gcOverlay').classList.remove('show');
+      try{ showAppNotification(T('🎁 Karibu mumbigames!','🎁 Welcome to mumbigames!'), T('Umepata token 100 za kujisajili.','You got 100 sign-up tokens.'), '🪙'); }catch(e){}
+      setTimeout(function(){ location.reload(); }, 900);
+    }catch(e){ console.error(e); gcErr(T('Imeshindikana kuhifadhi akaunti. Jaribu tena.','Could not save your account. Try again.')); btn.removeAttribute('disabled'); }
+  };
+  try{
+    auth.onAuthStateChanged(async function(u){
+      if(!u || window.__glinkMode) return;
+      var pd = u.providerData || [];
+      var isG = pd.some(function(p){ return p.providerId === 'google.com'; }) && !pd.some(function(p){ return p.providerId === 'password'; });
+      if(!isG) return;
+      try{
+        var d = await db.collection('users').doc(u.uid).get();
+        if(d.exists && d.data().username) return;
+      }catch(e){ return; }
+      gcOpen(u);
+    });
+  }catch(e){ console.error(e); }
+
+  // ---- Maandishi ya kitufe kwa lugha ----
+  function labels(){
+    var a = $('gBtnTxt'); if(a && !$('gBtn').hasAttribute('disabled')) a.textContent = T('Endelea na Google','Continue with Google');
+    var o = $('gOrTxt'); if(o) o.textContent = T('au','or');
+    var g = $('glBtnTxt'); if(g) g.textContent = T('Endelea na Google','Continue with Google');
+  }
+  labels(); setInterval(labels, 2500);
 })();
 </script>
 </body>
