@@ -469,6 +469,7 @@ function admImg(u,w){ try{ u=String(u||''); if(!/^https?:\/\//i.test(u)||u.index
     <div class="tab" data-view="duka"><i data-ic="store"></i><span>Duka</span></div>
     <div class="tab" data-view="tournaments"><i data-ic="trophy"></i><span>Tournaments</span></div>
     <div class="tab" data-view="tv"><i data-ic="tv"></i><span>TV</span></div>
+    <div class="tab" data-view="play"><i data-ic="gamepad"></i><span>Cheza Online</span></div>
     <div class="tab" data-view="notices"><i data-ic="bell"></i><span>Taarifa</span></div>
     <div class="tab" data-view="banners"><i data-ic="image"></i><span>Banner</span></div>
     <div class="tab" data-view="bettips"><i data-ic="ticket"></i><span>Bet Tips</span></div>
@@ -700,6 +701,37 @@ function admImg(u,w){ try{ u=String(u||''); if(!/^https?:\/\//i.test(u)||u.index
       </div>
       <div class="section-title"><h2>Channel zilizopo</h2></div>
       <div id="tvAdminList"></div>
+    </div>
+
+    <!-- CHEZA ONLINE -->
+    <div class="view" id="view-play">
+      <div class="section-title"><h2 id="pgFormTitle">Ongeza Game ya Online</h2></div>
+      <label>Jina la game</label>
+      <input type="text" id="pgTitle" placeholder="mfano: Subway Runner">
+      <label>Maelezo mafupi</label>
+      <input type="text" id="pgDesc" placeholder="mfano: Kimbia, ruka na kusanya sarafu">
+      <label>Link ya game (lazima ianze na https://)</label>
+      <input type="text" id="pgUrl" placeholder="https://...">
+      <label>Mpangilio (namba ndogo inaanza)</label>
+      <input type="number" id="pgOrder" placeholder="0" value="0">
+      <label>Picha ya game</label>
+      <div id="pgImgPreviewWrap" style="display:none;margin-bottom:10px;">
+        <img id="pgImgPreview" src="" style="width:150px;height:105px;object-fit:cover;border-radius:14px;border:1px solid var(--line);">
+      </div>
+      <input type="file" id="pgImgFile" accept="image/*" onchange="handlePgImgSelect()">
+      <div id="pgImgStatus" style="font-size:12px;color:var(--sub);margin-top:6px;"></div>
+      <input type="hidden" id="pgImg" value="">
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn btn-ghost" style="flex:1" onclick="testPlayGame()">🔍 Jaribu link</button>
+        <button class="btn btn-primary" style="flex:1" onclick="savePlayGame()" id="pgSaveBtn">Hifadhi Game</button>
+        <button class="btn btn-ghost" style="flex:0 0 auto;display:none;" id="pgCancelBtn" onclick="resetPgForm()">Ghairi</button>
+      </div>
+      <div id="pgTestWrap" style="display:none;margin-top:12px;">
+        <div style="font-size:12px;color:var(--sub);margin-bottom:6px;">Kama game inaonekana hapa chini, itafanya kazi kwenye app. Kama ni nyeupe/tupu au inasema "refused to connect", tovuti hiyo haikubali kufunguliwa ndani ya app, tafuta link nyingine.</div>
+        <iframe id="pgTestFrame" style="width:100%;height:300px;border:1px solid var(--line);border-radius:12px;background:#000;" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="section-title"><h2>Game zilizopo</h2></div>
+      <div id="pgAdminList"></div>
     </div>
 
     <div class="view" id="view-banners">
@@ -1141,6 +1173,7 @@ document.querySelectorAll('.tab').forEach(tab=>{
     if(tab.dataset.view==='tournaments'){ loadTournamentsAdmin(); }
     if(tab.dataset.view==='banners') loadBannersAdmin();
     if(tab.dataset.view==='tv') loadTvAdmin();
+    if(tab.dataset.view==='play') loadPlayAdmin();
     if(tab.dataset.view==='notices') loadNoticesAdmin();
     if(tab.dataset.view==='bettips') loadBetTipsAdmin();
     if(tab.dataset.view==='feedback' || tab.dataset.view==='requests' || tab.dataset.view==='academy') loadFeedbackAdmin();
@@ -1465,6 +1498,106 @@ function loadTvAdmin(){
         </div>
       </div>`).join('') : '<div class="empty">Hakuna channel bado. Ongeza moja hapo juu.</div>';
   }, err=>{ console.error(err); tvListening = false; showToast('Imeshindwa kupakia channel za TV.'); });
+}
+
+// ---- Cheza Online (game za online ndani ya app) ----
+let pgEditId = null, pgItems = [], pgListening = false;
+async function handlePgImgSelect(){
+  const file = document.getElementById('pgImgFile').files[0];
+  if(!file) return;
+  const st = document.getElementById('pgImgStatus');
+  st.textContent = 'Inapakia picha...';
+  try{
+    const url = await uploadToImgbb(file);
+    document.getElementById('pgImg').value = url;
+    document.getElementById('pgImgPreview').src = url;
+    document.getElementById('pgImgPreviewWrap').style.display = 'block';
+    st.textContent = 'Picha imepakiwa ✓';
+  }catch(e){ console.error(e); st.textContent = 'Imeshindwa kupakia picha. Jaribu tena.'; }
+}
+function testPlayGame(){
+  const u = document.getElementById('pgUrl').value.trim();
+  if(!/^https:\/\//i.test(u)){ showToast('Weka link inayoanza na https://'); return; }
+  document.getElementById('pgTestWrap').style.display = 'block';
+  document.getElementById('pgTestFrame').src = u;
+}
+function resetPgForm(){
+  pgEditId = null;
+  ['pgTitle','pgDesc','pgUrl','pgImg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pgOrder').value = '0';
+  document.getElementById('pgImgFile').value = '';
+  document.getElementById('pgImgPreviewWrap').style.display = 'none';
+  document.getElementById('pgImgStatus').textContent = '';
+  document.getElementById('pgFormTitle').textContent = 'Ongeza Game ya Online';
+  document.getElementById('pgSaveBtn').textContent = 'Hifadhi Game';
+  document.getElementById('pgCancelBtn').style.display = 'none';
+  document.getElementById('pgTestWrap').style.display = 'none';
+  document.getElementById('pgTestFrame').src = 'about:blank';
+}
+async function savePlayGame(){
+  const title = document.getElementById('pgTitle').value.trim();
+  const desc = document.getElementById('pgDesc').value.trim();
+  const url = document.getElementById('pgUrl').value.trim();
+  const img = document.getElementById('pgImg').value.trim();
+  const order = parseInt(document.getElementById('pgOrder').value) || 0;
+  if(!title){ showToast('Weka jina la game kwanza.'); return; }
+  if(!/^https:\/\//i.test(url)){ showToast('Link lazima ianze na https://'); return; }
+  const data = {title, desc, url, img, order};
+  try{
+    if(pgEditId){
+      await db.collection('playGames').doc(pgEditId).update(data);
+      showToast('Game imesasishwa ✓');
+    } else {
+      await db.collection('playGames').add({...data, active:true, createdAt: Date.now()});
+      showToast('Game imehifadhiwa ✓');
+    }
+    resetPgForm();
+  }catch(e){ console.error(e); showToast('Imeshindwa kuhifadhi. Hakikisha rules za Firebase zimewekwa (playGames).'); }
+}
+function loadPlayAdmin(){
+  if(pgListening) return;
+  pgListening = true;
+  db.collection('playGames').orderBy('order','asc').onSnapshot(snap=>{
+    pgItems = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    document.getElementById('pgAdminList').innerHTML = pgItems.length ? pgItems.map(c=>`
+      <div class="game-card" style="${c.active===false?'opacity:.55;':''}">
+        <div class="thumb" style="${c.img?`background-image:url('${admImg(String(c.img).replace(/'/g,""),200)}');background-size:cover;background-position:center;`:''}"></div>
+        <div class="g-info">
+          <div class="name">${escapeHtmlAdmin(c.title)}</div>
+          <div class="g-tags"><span class="tag">order: ${c.order||0}</span>${c.active===false?'<span class="tag">imefichwa</span>':''}</div>
+          <div style="font-size:11px;color:var(--sub);margin-top:4px;word-break:break-all;">${escapeHtmlAdmin(c.desc||'')}</div>
+        </div>
+        <div class="g-actions">
+          <button class="icon-btn" title="${c.active===false?'Onyesha':'Ficha'}" onclick="togglePlayGame('${c.id}')">${c.active===false?'👁️':'🙈'}</button>
+          <button class="icon-btn" title="Hariri" onclick="editPlayGame('${c.id}')">✏️</button>
+          <button class="icon-btn del" onclick="deletePlayGame('${c.id}')">🗑</button>
+        </div>
+      </div>`).join('') : '<div class="empty">Hakuna game bado. Ongeza moja hapo juu.</div>';
+  }, err=>{ console.error(err); pgListening = false; showToast('Imeshindwa kupakia game. Weka rules za playGames kwenye Firebase.'); });
+}
+function editPlayGame(id){
+  const c = pgItems.find(x=>x.id===id); if(!c) return;
+  pgEditId = id;
+  document.getElementById('pgTitle').value = c.title||'';
+  document.getElementById('pgDesc').value = c.desc||'';
+  document.getElementById('pgUrl').value = c.url||'';
+  document.getElementById('pgImg').value = c.img||'';
+  document.getElementById('pgOrder').value = c.order||0;
+  if(c.img){ document.getElementById('pgImgPreview').src = c.img; document.getElementById('pgImgPreviewWrap').style.display = 'block'; }
+  document.getElementById('pgFormTitle').textContent = 'Hariri Game';
+  document.getElementById('pgSaveBtn').textContent = 'Hifadhi Mabadiliko';
+  document.getElementById('pgCancelBtn').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+async function togglePlayGame(id){
+  const c = pgItems.find(x=>x.id===id); if(!c) return;
+  try{ await db.collection('playGames').doc(id).update({active: c.active===false}); }
+  catch(e){ console.error(e); showToast('Imeshindwa.'); }
+}
+async function deletePlayGame(id){
+  if(!confirm('Futa game hii?')) return;
+  try{ await db.collection('playGames').doc(id).delete(); showToast('Imefutwa.'); }
+  catch(e){ console.error(e); showToast('Imeshindwa kufuta.'); }
 }
 
 // ---- Darasa la Mumbi ----

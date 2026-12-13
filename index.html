@@ -1923,6 +1923,93 @@ html.mg-web{zoom:.92;}
 .g-or{display:flex;align-items:center;gap:10px;margin:12px 0 0;color:var(--sub);font-size:11px}
 .g-or:before,.g-or:after{content:"";flex:1;height:1px;background:var(--line)}
 #gcOverlay .fp-box,#glinkOverlay .fp-box{max-height:92vh;overflow-y:auto}
+
+  /* ===== MG-PLAY: Cheza Online ===== */
+  .qa-btn.qa-play .qa-badge{background:#22c55e;animation:plDot 1.5s ease-in-out infinite;}
+  @keyframes plDot{0%,100%{opacity:.3;box-shadow:0 0 0 0 rgba(34,197,94,.0)}50%{opacity:1;box-shadow:0 0 9px 3px rgba(34,197,94,.7)}}
+  .pl-tt{display:flex;align-items:center;gap:7px;font-size:17px !important;}
+  .pl-tg{background:linear-gradient(90deg,#ffc2b8,#d4756f 55%,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:800;letter-spacing:.2px;}
+  .qa-btn.qa-play{background:linear-gradient(135deg,#7a5ae0,#d4756f);color:#fff;border:none;}
+  .pl-home{display:flex;align-items:center;gap:12px;margin:10px 16px 2px;padding:13px 14px;border-radius:18px;cursor:pointer;position:relative;overflow:hidden;
+    background:linear-gradient(115deg,#d4756f 0%,#7a5a78 55%,#46566e 100%);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent;}
+  .pl-home:active{transform:scale(.985);}
+  .pl-home::after{content:"";position:absolute;right:-30px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);pointer-events:none;}
+  .pl-home-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none;}
+  .pl-home-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .pl-home-t b{font-family:'Baloo 2',sans-serif;font-size:15.5px;font-weight:800;line-height:1.1;}
+  .pl-home-t span{font-size:11.5px;opacity:.9;}
+  .pl-home-go{width:34px;height:34px;border-radius:50%;background:#fff;color:#c4635d;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;padding-left:2px;}
+  .pl-live{position:absolute;top:7px;right:58px;font-size:9px;font-weight:800;letter-spacing:.6px;background:rgba(0,0,0,.28);padding:2px 7px;border-radius:99px;display:flex;align-items:center;gap:4px;}
+  .pl-live i{width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;animation:plBlink 1.4s ease-in-out infinite;}
+  @keyframes plBlink{0%,100%{opacity:.35}50%{opacity:1}}
+
+  #playView{display:none;flex-direction:column;min-height:100vh;position:relative;overflow:hidden;background:var(--bg);}
+  #playView .chat-header{position:relative;z-index:2;background:transparent !important;border:0 !important;box-shadow:none !important;}
+  .pl-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 60% at 50% -10%,rgba(212,117,111,.30),transparent 62%),linear-gradient(180deg,rgba(24,30,46,0) 0%,rgba(70,86,110,.18) 100%);}
+  .pl-bg i{position:absolute;border-radius:50%;opacity:.55;will-change:transform;}
+  .pl-bg i:nth-child(1){width:240px;height:240px;left:-80px;top:80px;background:radial-gradient(circle,rgba(212,117,111,.30),transparent 68%);animation:plF1 16s ease-in-out infinite;}
+  .pl-bg i:nth-child(2){width:280px;height:280px;right:-110px;top:340px;background:radial-gradient(circle,rgba(99,132,255,.24),transparent 68%);animation:plF2 20s ease-in-out infinite;}
+  .pl-bg i:nth-child(3){width:220px;height:220px;left:10%;bottom:40px;background:radial-gradient(circle,rgba(74,222,128,.16),transparent 68%);animation:plF1 24s ease-in-out infinite reverse;}
+  @keyframes plF1{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(40px,34px,0)}}
+  @keyframes plF2{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-46px,-30px,0)}}
+  body.theme-light .pl-bg{background:radial-gradient(120% 60% at 50% -10%,rgba(212,117,111,.20),transparent 62%);}
+  .pl-body{position:relative;z-index:1;padding:4px 14px 110px;}
+
+  .pl-wallet{border-radius:22px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 28px rgba(0,0,0,.22);text-align:center;}
+  body.theme-light .pl-wallet{background:#fff;border-color:rgba(0,0,0,.07);box-shadow:0 8px 22px rgba(20,30,60,.10);}
+  .pl-wl{font-size:11px;color:var(--sub);letter-spacing:.4px;}
+  .pl-time{font-family:'Orbitron','Baloo 2',sans-serif;font-weight:800;font-size:38px;margin:4px 0 2px;color:var(--text);text-shadow:0 0 18px rgba(212,117,111,.45);}
+  .pl-time.zero{color:var(--sub);text-shadow:none;}
+  .pl-tok{font-size:11.5px;color:var(--sub);}
+  .pl-wb{display:flex;gap:8px;margin-top:12px;}
+  .pl-btn{flex:1;border:0;border-radius:14px;padding:12px 8px;font-weight:700;font-size:12.5px;cursor:pointer;color:#fff;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.15;-webkit-tap-highlight-color:transparent;}
+  .pl-btn:active{transform:scale(.97);}
+  .pl-btn.ad{background:linear-gradient(135deg,#d4756f,#a35f5c);}
+  .pl-btn.tk{background:linear-gradient(135deg,#d8a93a,#b9822a);}
+  .pl-btn.gh{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .pl-btn[disabled]{opacity:.5;cursor:default;}
+  .pl-sec{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;margin:18px 2px 10px;display:flex;align-items:center;gap:8px;}
+  .pl-sec small{font-weight:500;font-size:11px;color:var(--sub);}
+  .pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .pl-card{border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .pl-card:active{transform:scale(.985);}
+  .pl-img{position:relative;aspect-ratio:16/11;background:linear-gradient(135deg,#2b3347,#3a2f45);overflow:hidden;}
+  .pl-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .pl-img em{position:absolute;left:7px;top:7px;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:99px;}
+  .pl-inf{padding:9px 10px 11px;display:flex;flex-direction:column;gap:4px;flex:1;}
+  .pl-inf b{font-size:13px;line-height:1.2;font-family:'Baloo 2',sans-serif;}
+  .pl-inf p{margin:0;font-size:11px;color:var(--sub);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .pl-go{margin-top:auto;padding-top:6px;}
+  .pl-go span{display:block;text-align:center;background:linear-gradient(135deg,#d4756f,#a35f5c);color:#fff;font-weight:700;font-size:12px;border-radius:11px;padding:8px 6px;}
+  .pl-empty{grid-column:1/-1;text-align:center;color:var(--sub);font-size:12.5px;padding:30px 10px;}
+
+  #plPlayer{position:fixed;inset:0;z-index:40;background:#05070d;display:none;flex-direction:column;}
+  #plPlayer.on{display:flex;}
+  .pl-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:#0d111c;border-bottom:1px solid rgba(255,255,255,.08);flex:none;}
+  .pl-x,.pl-ic{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;font-family:inherit;}
+  .pl-gt{flex:1;min-width:0;color:#fff;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Baloo 2',sans-serif;}
+  .pl-chip{font-family:'Orbitron',sans-serif;font-weight:700;font-size:12.5px;color:#fff;background:rgba(212,117,111,.25);border:1px solid rgba(212,117,111,.55);padding:6px 10px;border-radius:99px;flex:none;}
+  .pl-chip.low{background:rgba(239,68,68,.3);border-color:#ef4444;animation:plBlink 1s ease-in-out infinite;}
+  .pl-stage{flex:1;position:relative;background:#000;}
+  .pl-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;}
+  .pl-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9aa7bd;font-size:12.5px;background:#05070d;z-index:2;}
+  .pl-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#d4756f;animation:plSpin .9s linear infinite;}
+  @keyframes plSpin{to{transform:rotate(360deg)}}
+
+  .pl-md{text-align:center;}
+  .pl-md h3{margin:0 0 6px;font-family:'Baloo 2',sans-serif;font-size:18px;}
+  .pl-md p{margin:0 0 12px;font-size:12.5px;color:var(--sub);line-height:1.45;}
+  .pl-dots{display:flex;justify-content:center;gap:9px;margin:6px 0 14px;}
+  .pl-dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--sub);transition:all .25s;}
+  .pl-dot.active{border-color:#d4756f;color:#d4756f;animation:plBlink 1s ease-in-out infinite;}
+  .pl-dot.done{background:#22c55e;border-color:#22c55e;color:#fff;}
+  .pl-pk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 14px;margin-bottom:8px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2,rgba(255,255,255,.04));color:var(--text);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+  .pl-pk:active{transform:scale(.98);}
+  .pl-pk span{display:flex;align-items:center;gap:6px;color:#d8a93a;}
+  .pl-pk[disabled]{opacity:.45;}
+  #plToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;background:rgba(20,26,40,.96);color:#fff;border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:14px;font-size:12.5px;font-weight:600;max-width:86vw;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.4);display:none;}
+  #plToast.on{display:block;}
+  @media (prefers-reduced-motion:reduce){.qa-btn.qa-play .qa-badge,.pl-bg i,.pl-live i,.pl-chip.low{animation:none !important;}}
 </style>
 </head>
 <body>
@@ -1967,10 +2054,11 @@ html.mg-web{zoom:.92;}
 </div>
 
 <div class="quick-actions">
-  <a class="qa-btn qa-tiktok" href="https://www.tiktok.com/@iam_mumbi7" target="_blank" onclick="markSocialSeen('tiktok')"><span class="qa-badge" id="qaBadgeTiktok"></span><div class="qa-ic"><svg class="qa-logo qa-logo-tt" viewBox="0 0 24 24" fill="#fff"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></div><span data-i18n="qa_tiktok">TikTok</span></a>
+  <div class="qa-btn qa-play" onclick="showPlay()"><span class="qa-badge" id="qaBadgePlay"></span><div class="qa-ic">🎮</div><span id="qaPlayLbl">Cheza Online</span></div>
   <div class="qa-btn qa-kura" onclick="showTournaments()"><div class="qa-ic">🏆</div><span data-i18n="qa_tourn">Tournament</span></div>
   <a class="qa-btn qa-youtube" href="https://youtube.com/@mumbi_gaming" target="_blank" onclick="markSocialSeen('youtube')"><span class="qa-badge" id="qaBadgeYoutube"></span><div class="qa-ic"><svg class="qa-logo" viewBox="0 0 24 24" fill="#fff"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div><span data-i18n="qa_youtube">YouTube</span></a>
   </div>
+
 
 <div class="overlay" id="earnTokensOverlay" onclick="if(event.target===this) closeEarnTokens()">
   <div class="modal" style="max-width:420px;text-align:center;">
@@ -2014,7 +2102,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.10-d</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.13-c</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -5370,7 +5458,7 @@ let chatName = localStorage.getItem('mg-chat-name') || '';
 let myChatPhotoURL = ''; // picha ya profile ya mtumiaji aliyeingia, inatumwa na kila ujumbe wake
 let chatUnsub = null;
 
-const ALL_VIEWS = ['academyView','homeView','chatView','dukaView','settingsView','profileView','myDownloadsView','aiView','tvView','tournamentView','tournDetailView'];
+const ALL_VIEWS = ['academyView','homeView','chatView','dukaView','settingsView','profileView','myDownloadsView','aiView','tvView','tournamentView','tournDetailView','playView'];
 const ALL_NAVS = ['navHome','navChat','navGames','navTV','navMe'];
 function hideAllViews(){
   if(tournDetailUnsub){ tournDetailUnsub(); tournDetailUnsub = null; }
@@ -11982,6 +12070,7 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
     if(document.hidden || pendingGo) return true;
     try{ if(document.fullscreenElement) return true; }catch(e){}
     try{ if(typeof tvCurId !== 'undefined' && tvCurId) return true; }catch(e){} // anaangalia TV
+    if(window.__mgPlaying) return true; // anacheza game online
     return false;
   }
   function restart(){
@@ -12264,6 +12353,397 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
     var g = $('glBtnTxt'); if(g) g.textContent = T('Endelea na Google','Continue with Google');
   }
   labels(); setInterval(labels, 2500);
+})();
+</script>
+
+<!-- ===== MG-PLAY: Cheza Online ===== -->
+<div id="playView">
+  <div class="pl-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="chat-header">
+    <div class="back" onclick="showHome()">←</div>
+    <div style="flex:1;">
+      <div class="title pl-tt"><span>🎮</span><span id="plTitle" class="pl-tg">Cheza Online</span></div>
+      <div class="sub" id="plSub"></div>
+    </div>
+  </div>
+  <div class="pl-body">
+    <div class="pl-wallet">
+      <div class="pl-wl" id="plWL">Muda wako wa kucheza</div>
+      <div class="pl-time zero" id="plTime">00:00</div>
+      <div class="pl-tok" id="plTok"></div>
+      <div class="pl-wb">
+        <button class="pl-btn ad" id="plBtnAd" onclick="plOpenAds()"></button>
+        <button class="pl-btn tk" id="plBtnBuy" onclick="plOpenBuy()"></button>
+      </div>
+    </div>
+    <div class="pl-sec"><span id="plSecT">Chagua game</span> <small id="plSecS"></small></div>
+    <div class="pl-grid" id="plGrid"></div>
+  </div>
+</div>
+
+<div id="plPlayer">
+  <div class="pl-bar">
+    <button class="pl-x" onclick="plClosePlayer()" aria-label="Funga">✕</button>
+    <div class="pl-gt" id="plGT"></div>
+    <div class="pl-chip" id="plChip">00:00</div>
+    <button class="pl-ic" onclick="plReload()" aria-label="Reload">↻</button>
+    <button class="pl-ic" onclick="plFull()" aria-label="Fullscreen">⛶</button>
+  </div>
+  <div class="pl-stage" id="plStage">
+    <div class="pl-load" id="plLoad"><div class="pl-spin"></div><span id="plLoadT">Inafungua game...</span></div>
+  </div>
+</div>
+
+<div class="overlay" id="plAdsOv" onclick="if(event.target===this) plCloseOv('plAdsOv')">
+  <div class="modal pl-md">
+    <h3 id="plAdsH"></h3>
+    <p id="plAdsP"></p>
+    <div class="pl-dots" id="plDots"></div>
+    <button class="pl-btn ad" id="plAdGo" style="width:100%;padding:14px;font-size:14px;" onclick="plWatchAd()"></button>
+    <div id="plAdsLeft" style="font-size:11px;color:var(--sub);margin-top:10px;"></div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:10px;" id="plAdsX" onclick="plCloseOv('plAdsOv')"></button>
+  </div>
+</div>
+
+<div class="overlay" id="plBuyOv" onclick="if(event.target===this) plCloseOv('plBuyOv')">
+  <div class="modal pl-md">
+    <h3 id="plBuyH"></h3>
+    <p id="plBuyP"></p>
+    <div id="plBuyList"></div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:4px;" id="plBuyX" onclick="plCloseOv('plBuyOv')"></button>
+  </div>
+</div>
+
+<div class="overlay" id="plEndOv" onclick="if(event.target===this) plCloseOv('plEndOv')">
+  <div class="modal pl-md">
+    <h3 id="plEndH"></h3>
+    <p id="plEndP"></p>
+    <button class="pl-btn ad" id="plEndAd" style="width:100%;padding:14px;font-size:13.5px;margin-bottom:8px;" onclick="plCloseOv('plEndOv');plOpenAds()"></button>
+    <button class="pl-btn tk" id="plEndBuy" style="width:100%;padding:14px;font-size:13.5px;margin-bottom:8px;" onclick="plCloseOv('plEndOv');plOpenBuy()"></button>
+    <button class="btn btn-ghost" style="width:100%;" id="plEndX" onclick="plCloseOv('plEndOv')"></button>
+  </div>
+</div>
+<div id="plToast"></div>
+
+<script>
+/* MG-PLAY: Cheza Online — game za online ndani ya app, muda unahesabiwa. Dakika kwa matangazo 5 au kwa token. */
+(function(){
+  var PKGS = [{m:5,t:20},{m:15,t:100},{m:30,t:300}];   // dakika → token (unaweza kubadilisha hapa)
+  var AD_NEED = 5, AD_SEC = 900, AD_DAILY = 10;         // matangazo 5 = dk 15, mizunguko 10 kwa siku
+  var S = {games:[], loaded:false, err:false, unsub:null, sec:0, pts:0, roundsLeft:AD_DAILY,
+           cur:null, timer:null, last:0, unsaved:0, warned:false, adCount:0, adBusy:false, adWait:null, adFallback:null, toastT:null};
+
+  function $(i){ return document.getElementById(i); }
+  function T(a,b){ try{ return tvT(a,b); }catch(e){ return a; } }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function fmt(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    return h ? (h+':'+pad(m)+':'+pad(s)) : (pad(m)+':'+pad(s));
+  }
+  function thumb(u){
+    u = String(u||''); if(!/^https?:\/\//i.test(u)) return '';
+    if(u.indexOf('wsrv.nl')>-1 || /\.gif(\?|$)/i.test(u)) return u;
+    return 'https://wsrv.nl/?url='+encodeURIComponent(u)+'&w=520&q=82&output=webp';
+  }
+  function toast(msg){
+    var t = $('plToast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(S.toastT); S.toastT = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+  }
+  function setPts(n){
+    S.pts = n;
+    try{ var a = $('pointsCount'); if(a) a.textContent = n; var h = $('headerTokenCount'); if(h) h.textContent = n; }catch(e){}
+  }
+
+  /* ---------- Maandishi (Kiswahili / English) ---------- */
+  function labels(){
+    var set = function(id,v){ var e=$(id); if(e && e.textContent!==v) e.textContent = v; };
+    set('plHomeT', T('Cheza Online','Play Online'));
+    set('qaPlayLbl', T('Cheza Online','Play Online'));
+    set('plHomeS', T('Cheza game ndani ya app, bila kupakua','Play games inside the app, no download'));
+    set('plTitle', T('Cheza Online','Play Online'));
+    set('plSub', T('Cheza game bila kupakua • matangazo au token','Play without downloading • ads or tokens'));
+    set('plWL', T('Muda wako wa kucheza','Your play time'));
+    set('plSecT', T('Chagua game','Pick a game'));
+    set('plSecS', T('bonyeza kucheza','tap to play'));
+    set('plBtnAd', T('📺 Matangazo '+AD_NEED+' = dk '+(AD_SEC/60),'📺 '+AD_NEED+' ads = '+(AD_SEC/60)+' min'));
+    set('plBtnBuy', T('🪙 Nunua dakika','🪙 Buy minutes'));
+    set('plLoadT', T('Inafungua game...','Opening game...'));
+    set('plAdsX', T('Funga','Close')); set('plBuyX', T('Funga','Close')); set('plEndX', T('Funga','Close'));
+  }
+
+  /* ---------- Kuonyesha ---------- */
+  function render(){
+    labels();
+    var tm = $('plTime');
+    if(tm){ tm.textContent = fmt(S.sec); tm.classList.toggle('zero', S.sec<=0); }
+    var tk = $('plTok');
+    if(tk){
+      tk.textContent = auth.currentUser
+        ? T('Token zako: ','Your tokens: ') + S.pts + ' 🪙'
+        : T('Ingia kwenye akaunti ili ucheze','Sign in to play');
+    }
+    var g = $('plGrid'); if(!g) return;
+    if(!S.loaded){ g.innerHTML = '<div class="pl-empty">'+T('Inapakia...','Loading...')+'</div>'; return; }
+    if(S.err){ g.innerHTML = '<div class="pl-empty">'+T('Imeshindwa kupakia game. Jaribu tena baadaye.','Could not load games. Try again later.')+'</div>'; return; }
+    if(!S.games.length){ g.innerHTML = '<div class="pl-empty">🎮<br>'+T('Game mpya zinakuja hivi karibuni.','New games are coming soon.')+'</div>'; return; }
+    g.innerHTML = S.games.map(function(x){
+      var im = thumb(x.img);
+      return '<div class="pl-card" onclick="plPlay(\''+esc(x.id)+'\')">'
+        + '<div class="pl-img">'+(im?'<img loading="lazy" decoding="async" alt="" src="'+esc(im)+'">':'')+'<em>ONLINE</em></div>'
+        + '<div class="pl-inf"><b>'+esc(x.title||'Game')+'</b><p>'+esc(x.desc||'')+'</p>'
+        + '<div class="pl-go"><span>▶ '+T('Cheza','Play')+'</span></div></div></div>';
+    }).join('');
+  }
+
+  /* ---------- Data ---------- */
+  function watchGames(){
+    if(S.unsub) return;
+    try{
+      S.unsub = db.collection('playGames').orderBy('order','asc').onSnapshot(function(snap){
+        S.games = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); }).filter(function(x){ return x.active !== false && x.url; });
+        S.loaded = true; S.err = false; render();
+        var pv = $('playView'); if(pv && pv.style.display === 'flex') markSeen(S.games);
+      }, function(e){ console.error(e); S.loaded = true; S.err = true; S.unsub = null; render(); });
+    }catch(e){ console.error(e); S.loaded = true; S.err = true; render(); }
+  }
+  function loadWallet(){
+    var u = auth.currentUser;
+    if(!u){ S.sec = 0; S.pts = 0; render(); return Promise.resolve(); }
+    return db.collection('users').doc(u.uid).get().then(function(d){
+      var x = d.exists ? d.data() : {};
+      S.sec = Math.max(0, x.playSec||0); S.pts = x.points||0;
+      S.roundsLeft = (x.playAdDate === new Date().toDateString()) ? Math.max(0, AD_DAILY - (x.playAdRounds||0)) : AD_DAILY;
+      render();
+    }).catch(function(e){ console.error(e); render(); });
+  }
+  // Badilisha dakika/token kwa usalama (transaction)
+  function adjust(o){
+    var user = auth.currentUser;
+    if(!user) return Promise.reject(new Error('login'));
+    var ref = db.collection('users').doc(user.uid), today = new Date().toDateString(), out = null;
+    return db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        var x = doc.exists ? doc.data() : {}, sec = Math.max(0, x.playSec||0), pts = x.points||0, upd = {};
+        if(o.tokens){ if(pts + o.tokens < 0) throw new Error('no-tokens'); pts += o.tokens; upd.points = pts; }
+        if(o.adRound){
+          var used = (x.playAdDate === today) ? (x.playAdRounds||0) : 0;
+          if(used >= AD_DAILY) throw new Error('daily-cap');
+          upd.playAdDate = today; upd.playAdRounds = used + 1;
+        }
+        sec = Math.max(0, sec + (o.sec||0)); upd.playSec = sec;
+        tx.set(ref, upd, {merge:true});
+        out = {sec:sec, pts:pts, rounds:(upd.playAdRounds!=null ? Math.max(0, AD_DAILY-upd.playAdRounds) : null)};
+      });
+    }).then(function(){ return out; });
+  }
+
+  /* ---------- Kufungua ukurasa ---------- */
+  window.showPlay = function(){
+    hideAllViews();
+    $('playView').style.display = 'flex';
+    try{ window.scrollTo(0,0); }catch(e){}
+    labels(); render(); watchGames(); loadWallet();
+    markSeen(S.games.length ? S.games : null);
+  };
+  window.plCloseOv = function(id){ var o=$(id); if(o) o.classList.remove('show'); };
+  function openOv(id){ var o=$(id); if(o) o.classList.add('show'); }
+
+  /* ---------- Mchezaji ---------- */
+  window.plPlay = function(id){
+    var g = S.games.filter(function(x){ return x.id === id; })[0]; if(!g) return;
+    if(!auth.currentUser){ toast(T('Ingia kwenye akaunti kwanza','Please sign in first')); setTimeout(function(){ try{ showProfile(); }catch(e){} }, 700); return; }
+    if(S.sec <= 0){ endSheet(true); return; }
+    var url = String(g.url||'');
+    if(!/^https:\/\//i.test(url)){ toast(T('Link ya game hii si sahihi','This game link is invalid')); return; }
+    S.cur = g; S.unsaved = 0; S.warned = false; window.__mgPlaying = true;
+    $('plGT').textContent = g.title || 'Game';
+    var st = $('plStage'), old = st.querySelector('iframe'); if(old){ old.src = 'about:blank'; old.remove(); }
+    var ld = $('plLoad'); ld.style.display = 'flex';
+    var f = document.createElement('iframe');
+    f.id = 'plFrame';
+    f.setAttribute('allow','fullscreen; gamepad; autoplay; accelerometer; gyroscope');
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('referrerpolicy','no-referrer');
+    f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals');
+    f.onload = function(){ ld.style.display = 'none'; };
+    st.appendChild(f);
+    f.src = url;
+    setTimeout(function(){ ld.style.display = 'none'; }, 12000);
+    $('plPlayer').classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    S.last = Date.now(); clearInterval(S.timer); S.timer = setInterval(tick, 1000); chip();
+  };
+  function chip(){
+    var c = $('plChip'); if(!c) return;
+    c.textContent = '⏱ ' + fmt(S.sec); c.classList.toggle('low', S.sec <= 60);
+  }
+  function tick(){
+    var now = Date.now(), dt = Math.round((now - S.last)/1000);
+    if(dt < 1) return;
+    S.last = now;
+    if(document.visibilityState !== 'visible') return;   // muda hauhesabiwi app ikiwa nyuma
+    dt = Math.min(dt, 5);
+    S.sec = Math.max(0, S.sec - dt); S.unsaved += dt; chip();
+    if(!S.warned && S.sec <= 60 && S.sec > 0){ S.warned = true; toast(T('⏰ Dakika 1 imebaki','⏰ 1 minute left')); }
+    if(S.unsaved >= 20) save();
+    if(S.sec <= 0) closePlayer(true);
+  }
+  function save(){
+    var n = S.unsaved; if(!n || !auth.currentUser) return;
+    S.unsaved = 0;
+    adjust({sec:-n}).catch(function(){ S.unsaved += n; });
+  }
+  function closePlayer(timeUp){
+    clearInterval(S.timer); S.timer = null;
+    save();
+    var st = $('plStage'), f = st && st.querySelector('iframe'); if(f){ f.src = 'about:blank'; f.remove(); }
+    try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+    $('plPlayer').classList.remove('on');
+    document.documentElement.style.overflow = '';
+    window.__mgPlaying = false; S.cur = null;
+    render();
+    if(timeUp) endSheet(false);
+  }
+  window.plClosePlayer = function(){ closePlayer(false); };
+  window.plReload = function(){
+    var f = $('plFrame'); if(!f || !S.cur) return;
+    $('plLoad').style.display = 'flex';
+    f.src = 'about:blank'; setTimeout(function(){ f.src = S.cur.url; }, 80);
+    setTimeout(function(){ $('plLoad').style.display = 'none'; }, 12000);
+  };
+  window.plFull = function(){
+    var el = $('plPlayer');
+    try{
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else if(el.requestFullscreen){ el.requestFullscreen(); }
+      else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); }
+    }catch(e){}
+  };
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState !== 'visible'){ if(S.cur) save(); } else { S.last = Date.now(); } });
+  window.addEventListener('pagehide', function(){ if(S.cur) save(); });
+
+  /* ---------- Muda umeisha ---------- */
+  function endSheet(never){
+    $('plEndH').textContent = never ? T('Huna dakika za kucheza','No play time left') : T('⏰ Muda umeisha','⏰ Time is up');
+    $('plEndP').textContent = T('Pata dakika zaidi kwa kutazama matangazo '+AD_NEED+' (dk '+(AD_SEC/60)+') au kwa kutumia token.',
+                                'Get more time by watching '+AD_NEED+' ads ('+(AD_SEC/60)+' min) or by using tokens.');
+    $('plEndAd').textContent = T('📺 Tazama matangazo '+AD_NEED+' → dk '+(AD_SEC/60),'📺 Watch '+AD_NEED+' ads → '+(AD_SEC/60)+' min');
+    $('plEndBuy').textContent = T('🪙 Nunua dakika kwa token','🪙 Buy minutes with tokens');
+    openOv('plEndOv');
+  }
+
+  /* ---------- Matangazo 5 = dakika 15 ---------- */
+  function dots(){
+    var h = ''; for(var i=0;i<AD_NEED;i++){ h += '<div class="pl-dot'+(i<S.adCount?' done':'')+'" id="plD'+i+'">'+(i<S.adCount?'✓':(i+1))+'</div>'; }
+    $('plDots').innerHTML = h;
+  }
+  function adBtn(){
+    var b = $('plAdGo'); if(!b) return;
+    if(S.roundsLeft <= 0){ b.disabled = true; b.textContent = T('Rudi kesho upate zaidi','Come back tomorrow for more'); return; }
+    b.disabled = S.adBusy;
+    b.textContent = S.adBusy ? T('⏳ Subiri...','⏳ Please wait...') : T('▶️ Tazama Tangazo','▶️ Watch Ad') + ' ('+S.adCount+'/'+AD_NEED+')';
+  }
+  window.plOpenAds = function(){
+    if(!auth.currentUser){ toast(T('Ingia kwenye akaunti kwanza','Please sign in first')); setTimeout(function(){ try{ showProfile(); }catch(e){} }, 700); return; }
+    S.adCount = 0; S.adBusy = false;
+    $('plAdsH').textContent = T('📺 Pata dakika '+(AD_SEC/60)+' za kucheza','📺 Get '+(AD_SEC/60)+' minutes of play');
+    $('plAdsP').textContent = T('Tazama matangazo '+AD_NEED+', kisha urudi hapa. Kila tangazo likifunguka, subiri kidogo kisha rudi kwenye app.',
+                                'Watch '+AD_NEED+' ads, then come back here. After each ad opens, wait a moment and return to the app.');
+    dots(); adBtn();
+    $('plAdsLeft').textContent = T('Mizunguko iliyobaki leo: ','Rounds left today: ') + S.roundsLeft + '/' + AD_DAILY;
+    openOv('plAdsOv');
+    loadWallet().then(function(){ $('plAdsLeft').textContent = T('Mizunguko iliyobaki leo: ','Rounds left today: ') + S.roundsLeft + '/' + AD_DAILY; adBtn(); });
+  };
+  window.plWatchAd = function(){
+    if(S.adBusy || S.roundsLeft <= 0 || S.adCount >= AD_NEED) return;
+    S.adBusy = true; adBtn();
+    var d = $('plD'+S.adCount); if(d) d.className = 'pl-dot active';
+    try{ logAdImpression(); }catch(e){}
+    try{
+      if(isAndroidUA()){ escapeToExternalBrowser(AD_GATE_DIRECT_LINK); }
+      else { window.open(AD_GATE_DIRECT_LINK, '_blank', 'noopener'); }
+    }catch(e){}
+    S.adWait = {t:Date.now(), hidden:false};
+    clearTimeout(S.adFallback);
+    S.adFallback = setTimeout(function(){ if(S.adWait && !S.adWait.hidden) adDone(); }, 10000);   // dirisha lilizuiwa/popup
+  };
+  document.addEventListener('visibilitychange', function(){
+    var w = S.adWait; if(!w) return;
+    if(document.visibilityState !== 'visible'){ w.hidden = true; return; }
+    if(w.hidden){ if(Date.now() - w.t >= 3000){ adDone(); } else { w.hidden = false; } }   // alirudi mapema sana: asubiri
+  });
+  function adDone(){
+    clearTimeout(S.adFallback); S.adWait = null;
+    S.adCount++; S.adBusy = false;
+    dots();
+    if(S.adCount >= AD_NEED){
+      var b = $('plAdGo'); b.disabled = true; b.textContent = T('⏳ Inaongeza dakika...','⏳ Adding minutes...');
+      adjust({sec:AD_SEC, adRound:true}).then(function(r){
+        S.sec = r.sec; if(r.rounds!=null) S.roundsLeft = r.rounds;
+        render(); toast(T('🎉 Umepata dakika '+(AD_SEC/60)+'!','🎉 You got '+(AD_SEC/60)+' minutes!'));
+        plCloseOv('plAdsOv');
+      }).catch(function(e){
+        console.error(e);
+        toast(e && e.message === 'daily-cap' ? T('Umefikia kikomo cha leo. Rudi kesho.','Daily limit reached. Come back tomorrow.') : T('Imeshindwa kuongeza dakika. Jaribu tena.','Could not add minutes. Try again.'));
+        S.adCount = 0; dots(); adBtn();
+      });
+    } else { adBtn(); }
+  }
+
+  /* ---------- Kununua dakika kwa token ---------- */
+  window.plOpenBuy = function(){
+    if(!auth.currentUser){ toast(T('Ingia kwenye akaunti kwanza','Please sign in first')); setTimeout(function(){ try{ showProfile(); }catch(e){} }, 700); return; }
+    $('plBuyH').textContent = T('🪙 Nunua dakika','🪙 Buy minutes');
+    var draw = function(){
+      $('plBuyP').textContent = T('Token zako: ','Your tokens: ') + S.pts + ' 🪙';
+      $('plBuyList').innerHTML = PKGS.map(function(p,i){
+        return '<button class="pl-pk" '+(S.pts<p.t?'disabled':'')+' onclick="plBuy('+i+')"><b>⏱ '+p.m+' '+T('dakika','min')+'</b><span>'+p.t+' 🪙</span></button>';
+      }).join('');
+    };
+    draw(); openOv('plBuyOv'); loadWallet().then(draw);
+  };
+  window.plBuy = function(i){
+    var p = PKGS[i]; if(!p) return;
+    if(S.pts < p.t){ toast(T('Token hazitoshi. Tazama matangazo upate token.','Not enough tokens. Watch ads to earn tokens.')); return; }
+    var btns = document.querySelectorAll('#plBuyList .pl-pk'); for(var k=0;k<btns.length;k++) btns[k].disabled = true;
+    adjust({sec:p.m*60, tokens:-p.t}).then(function(r){
+      S.sec = r.sec; setPts(r.pts); render();
+      toast(T('✅ Umenunua dakika '+p.m,'✅ You bought '+p.m+' minutes'));
+      plCloseOv('plBuyOv');
+    }).catch(function(e){
+      console.error(e);
+      toast(e && e.message === 'no-tokens' ? T('Token hazitoshi.','Not enough tokens.') : T('Imeshindwa. Jaribu tena.','Failed. Try again.'));
+      plOpenBuy();
+    });
+  };
+
+  /* ---------- Nukta nyekundu: game mpya imeongezwa ---------- */
+  function newest(list){ var m = 0; (list||[]).forEach(function(x){ if(x.active !== false && (x.createdAt||0) > m) m = x.createdAt; }); return m; }
+  function setBadge(on){ ['qaBadgePlay','plBadgeProf'].forEach(function(id){ var e=$(id); if(e) e.style.display = on ? 'block' : 'none'; }); }
+  function markSeen(list){
+    var n = list ? newest(list) : (S.newest||0);
+    if(n){ try{ localStorage.setItem('mg-play-seen', String(n)); }catch(e){} }
+    setBadge(false);
+  }
+  function checkNew(){
+    try{
+      db.collection('playGames').orderBy('createdAt','desc').limit(5).get().then(function(snap){
+        var list = snap.docs.map(function(d){ return d.data(); });
+        S.newest = newest(list);
+        var seen = 0; try{ seen = parseInt(localStorage.getItem('mg-play-seen')||'0',10)||0; }catch(e){}
+        var pv = $('playView');
+        setBadge(S.newest > seen && !(pv && pv.style.display === 'flex'));
+      }).catch(function(){});
+    }catch(e){}
+  }
+  var lastChk = 0;
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible' && Date.now()-lastChk > 120000){ lastChk = Date.now(); checkNew(); } });
+  setTimeout(function(){ lastChk = Date.now(); checkNew(); }, 2500);
+
+  labels(); setInterval(labels, 3000);
 })();
 </script>
 </body>
