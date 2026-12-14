@@ -2102,7 +2102,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.13-c</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.14-a</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -12552,6 +12552,19 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
   function openOv(id){ var o=$(id); if(o) o.classList.add('show'); }
 
   /* ---------- Mchezaji ---------- */
+  // Hesabu ya wachezaji: kila game ikifunguka +1 (michezo), na +1 (wachezaji tofauti) mara ya kwanza kwa kila mtu
+  function countPlay(g){
+    try{
+      var u = auth.currentUser; if(!u || !g || !g.id) return;
+      var ref = db.collection('playGames').doc(g.id), pref = ref.collection('players').doc(u.uid);
+      var inc = firebase.firestore.FieldValue.increment(1);
+      pref.get().then(function(d){
+        var first = !d.exists, upd = {playCount: inc};
+        var p = first ? pref.set({t: Date.now()}) : Promise.resolve();
+        return p.then(function(){ if(first) upd.playerCount = firebase.firestore.FieldValue.increment(1); return ref.update(upd); });
+      }).catch(function(e){ console.warn('countPlay', e); });
+    }catch(e){}
+  }
   window.plPlay = function(id){
     var g = S.games.filter(function(x){ return x.id === id; })[0]; if(!g) return;
     if(!auth.currentUser){ toast(T('Ingia kwenye akaunti kwanza','Please sign in first')); setTimeout(function(){ try{ showProfile(); }catch(e){} }, 700); return; }
@@ -12559,6 +12572,7 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
     var url = String(g.url||'');
     if(!/^https:\/\//i.test(url)){ toast(T('Link ya game hii si sahihi','This game link is invalid')); return; }
     S.cur = g; S.unsaved = 0; S.warned = false; window.__mgPlaying = true;
+    countPlay(g);
     $('plGT').textContent = g.title || 'Game';
     var st = $('plStage'), old = st.querySelector('iframe'); if(old){ old.src = 'about:blank'; old.remove(); }
     var ld = $('plLoad'); ld.style.display = 'flex';
