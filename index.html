@@ -2010,6 +2010,19 @@ html.mg-web{zoom:.92;}
   #plToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;background:rgba(20,26,40,.96);color:#fff;border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:14px;font-size:12.5px;font-weight:600;max-width:86vw;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.4);display:none;}
   #plToast.on{display:block;}
   @media (prefers-reduced-motion:reduce){.qa-btn.qa-play .qa-badge,.pl-bg i,.pl-live i,.pl-chip.low{animation:none !important;}}
+
+  /* Maelekezo ya kuseti (yaliyoandikwa) */
+  .gs-box{margin-top:12px;border:1px solid var(--line);background:var(--panel-2);border-radius:14px;padding:10px 12px 8px;}
+  .gs-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .gs-h .gs-ic{font-size:14px;}
+  .gs-list{list-style:none;margin:0;padding:0;counter-reset:gs;overflow:hidden;position:relative;}
+  .gs-box.gs-collapsed .gs-list{max-height:132px;}
+  .gs-box.gs-collapsed .gs-list::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--panel-2));pointer-events:none;}
+  .gs-list li{counter-increment:gs;position:relative;padding:3px 0 3px 26px;font-size:11.5px;line-height:1.5;color:var(--sub);word-break:break-word;}
+  .gs-list li::before{content:counter(gs);position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(212,117,111,.18);color:#ff9a93;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .gs-list li.gs-note{padding-left:0;}
+  .gs-list li.gs-note::before{display:none;}
+  .gs-more{display:block;width:100%;margin-top:4px;padding:6px;border:0;background:none;color:#9fd3ff;font-size:11px;font-weight:600;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -2102,7 +2115,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.14-a</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.23-a</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -2947,6 +2960,7 @@ html.mg-web{zoom:.92;}
       <div id="modalDownloadsList"></div>
       <div style="font-size:10px;color:var(--sub);text-align:center;margin:4px 0 2px;line-height:1.5;">ℹ️ Ukiona "Could not preview the file" kwenye Chrome baada ya download, si tatizo — faili limeshahifadhiwa salama kwenye Downloads za simu yako. Bonyeza back kurudi mumbigames.</div>
       <div id="modalThanks" style="display:none;font-size:11px;color:var(--lime);font-weight:600;text-align:center;margin:6px 0 4px;">Asante kwa kuchagua mumbigames🥰</div>
+      <div id="modalSetupSteps"></div>
       <div class="sv-box" id="setupVideoBox"><div class="sv-in">
         <div class="sv-lab"><span id="svLab"></span></div>
         <div class="sv-frame" id="svFrame" onclick="svPlay()"><div class="sv-play"></div></div><div class="sv-stand"></div>
@@ -4146,20 +4160,10 @@ function showModalDownloads(g, restoreState){
     perfEl.innerHTML = '';
   }
 
-  // Setup helper
+  // Setup helper (sasa maelekezo yanaonekana moja kwa moja)
   const shEl = document.getElementById('modalSetupHelper');
-  if(g.needsSetup && g.setupSteps){
-    shEl.innerHTML = `
-      <div class="setup-helper" id="setupHelperBox">
-        <div class="sh-q">🤖 Je, unahitaji msaada wa kuseti game hii?</div>
-        <div class="sh-actions">
-          <button class="sh-btn yes" onclick="showSetupSteps(${JSON.stringify(g.setupSteps).replace(/'/g,"&#39;")})">Ndiyo, nisaidie</button>
-          <button class="sh-btn" onclick="document.getElementById('setupHelperBox').innerHTML='<div class=\\'sh-q\\'>👍 Sawa, endelea na download.</div>'">Hapana, ninajua</button>
-        </div>
-      </div>`;
-  } else {
-    shEl.innerHTML = '';
-  }
+  if(shEl) shEl.innerHTML = '';
+  renderSetupGuide(g);
 
   const DL_COLORS = ['#2c3e50','#5b2c29','#1e7d3a','#2563eb','#7c3aed','#b41209'];
   const list = (g.downloads && g.downloads.length) ? g.downloads : (g.download ? [{label:'Download', url:g.download}] : []);
@@ -4429,6 +4433,28 @@ function markDownloaded(i, gameId, gameName){
   }
 }
 
+function renderSetupGuide(g){
+  const box = document.getElementById('modalSetupSteps');
+  if(!box) return;
+  const raw = (g && g.needsSetup && g.setupSteps) ? String(g.setupSteps) : '';
+  const lines = raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length){ box.innerHTML = ''; return; }
+  const items = lines.map(l=>{
+    const t = l.replace(/^(\d+\s*[\.\)\-:]|[-*\u2022])\s*/,'');
+    return '<li>' + escapeHtml(t) + '</li>';
+  }).join('');
+  const long = lines.length > 5;
+  box.innerHTML = '<div class="gs-box' + (long ? ' gs-collapsed' : '') + '" id="gsBox">'
+    + '<div class="gs-h"><span class="gs-ic">\ud83d\udee0\ufe0f</span><span>' + escapeHtml(tvT('Maelekezo ya kuseti game','How to set up this game')) + '</span></div>'
+    + '<ul class="gs-list">' + items + '</ul>'
+    + (long ? '<button type="button" class="gs-more" onclick="gsToggle(this)">' + escapeHtml(tvT('Onyesha yote ▾','Show all ▾')) + '</button>' : '')
+    + '</div>';
+}
+function gsToggle(btn){
+  const b = document.getElementById('gsBox'); if(!b) return;
+  const c = b.classList.toggle('gs-collapsed');
+  btn.textContent = c ? tvT('Onyesha yote ▾','Show all ▾') : tvT('Funga ▴','Collapse ▴');
+}
 function showSetupSteps(steps){
   const box = document.getElementById('setupHelperBox');
   if(!steps || !steps.trim()){
