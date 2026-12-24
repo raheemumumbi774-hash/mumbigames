@@ -2012,17 +2012,24 @@ html.mg-web{zoom:.92;}
   @media (prefers-reduced-motion:reduce){.qa-btn.qa-play .qa-badge,.pl-bg i,.pl-live i,.pl-chip.low{animation:none !important;}}
 
   /* Maelekezo ya kuseti (yaliyoandikwa) */
-  .gs-box{margin-top:12px;border:1px solid var(--line);background:var(--panel-2);border-radius:14px;padding:10px 12px 8px;}
+  .gs-box{margin-top:12px;border:1px solid var(--line);background:var(--panel-2);border-radius:14px;padding:10px 12px 8px;transition:box-shadow .4s,border-color .4s;}
   .gs-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;}
   .gs-h .gs-ic{font-size:14px;}
-  .gs-list{list-style:none;margin:0;padding:0;counter-reset:gs;overflow:hidden;position:relative;}
-  .gs-box.gs-collapsed .gs-list{max-height:132px;}
-  .gs-box.gs-collapsed .gs-list::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--panel-2));pointer-events:none;}
-  .gs-list li{counter-increment:gs;position:relative;padding:3px 0 3px 26px;font-size:11.5px;line-height:1.5;color:var(--sub);word-break:break-word;}
-  .gs-list li::before{content:counter(gs);position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(212,117,111,.18);color:#ff9a93;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
-  .gs-list li.gs-note{padding-left:0;}
-  .gs-list li.gs-note::before{display:none;}
+  .gs-list{list-style:none;margin:0;padding:0;position:relative;}
+  .gs-box.gs-collapsed .gs-list{max-height:140px;overflow:hidden;}
+  .gs-box.gs-collapsed .gs-list::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--panel-2));pointer-events:none;}
+  .gs-list li{display:flex;align-items:flex-start;gap:8px;padding:3px 0;font-size:11.5px;line-height:1.5;color:var(--sub);word-break:break-word;}
+  .gs-list li .gs-n{flex:0 0 18px;width:18px;height:18px;margin-top:1px;border-radius:50%;background:rgba(212,117,111,.2);color:#ff9a93;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .gs-list li .gs-t{flex:1;min-width:0;}
   .gs-more{display:block;width:100%;margin-top:4px;padding:6px;border:0;background:none;color:#9fd3ff;font-size:11px;font-weight:600;cursor:pointer;}
+  .gs-box.gs-attn .gs-h::after{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:auto;animation:gsPulse 1.2s ease-in-out infinite;}
+  .gs-box.gs-flash{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25),0 0 18px rgba(34,197,94,.35);}
+  @keyframes gsPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+  .gs-chip{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;z-index:60;display:none;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(20,26,38,.96);border:1px solid rgba(34,197,94,.55);box-shadow:0 6px 22px rgba(0,0,0,.45);color:#e8eef7;font-size:11.5px;font-weight:600;cursor:pointer;transition:opacity .3s,transform .3s;max-width:92vw;}
+  .gs-chip.on{opacity:1;transform:translate(-50%,0);}
+  .gs-chip{white-space:nowrap;}
+  .gs-chip b{color:#22c55e;font-size:13px;}
+  .gs-chip .gs-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:0 0 8px;animation:gsPulse 1.2s ease-in-out infinite;}
 </style>
 </head>
 <body>
@@ -2115,7 +2122,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.23-a</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.23-b</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -4191,6 +4198,7 @@ function showModalDownloads(g, restoreState){
   }
 
   const svId = g.needsSetup ? mgYtId(g.setupVideo) : '';
+  const gsHas = !!(g.needsSetup && g.setupSteps && String(g.setupSteps).trim());
   if(svId){
     const sb = document.getElementById('setupVideoBox');
     sb.style.display = 'block'; sb.dataset.id = svId;
@@ -4203,10 +4211,16 @@ function showModalDownloads(g, restoreState){
     fr.style.backgroundImage = "url('https://img.youtube.com/vi/" + svId + "/hqdefault.jpg')";
     document.getElementById('sponsoredAdBox').style.display = 'none';
     const af = document.getElementById('adBoxVideoFrame'); if(af) af.removeAttribute('src');
+  } else if(gsHas){
+    svReset();
+    document.getElementById('sponsoredAdBox').style.display = 'none';
+    const af2 = document.getElementById('adBoxVideoFrame'); if(af2) af2.removeAttribute('src');
   } else {
     svReset();
     renderSponsoredAd();
   }
+  // Mtu amerudi kutoka kudownload (app imefunguliwa upya): mkumbushe maelekezo
+  if(restoreState && restoreState.dl && restoreState.dl.length && gsHas){ setTimeout(gsShowChip, 900); }
 }
 function mgYtId(url){
   try{
@@ -4419,6 +4433,7 @@ function startDownloadCountdown(i, url, gameId, gameName){
 }
 function markDownloaded(i, gameId, gameName){
   downloadedSet.add(i);
+  if(document.getElementById('gsBox')) gsPend = true;
   const tick = document.getElementById('dltick-' + i);
   if(tick) tick.style.display = 'inline';
   // Count as ONE download for this game only once ALL required files are done
@@ -4436,12 +4451,13 @@ function markDownloaded(i, gameId, gameName){
 function renderSetupGuide(g){
   const box = document.getElementById('modalSetupSteps');
   if(!box) return;
+  try{ gsHideChip(); }catch(e){}
   const raw = (g && g.needsSetup && g.setupSteps) ? String(g.setupSteps) : '';
-  const lines = raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const lines = raw.split(/\r?\n/).map(x=>x.replace(/[\u200b-\u200f\u2060\ufeff]/g,'').trim()).filter(Boolean);
   if(!lines.length){ box.innerHTML = ''; return; }
-  const items = lines.map(l=>{
-    const t = l.replace(/^(\d+\s*[\.\)\-:]|[-*\u2022])\s*/,'');
-    return '<li>' + escapeHtml(t) + '</li>';
+  const items = lines.map((l,k)=>{
+    const t = l.replace(/^(\(?\d+\s*[\.\)\-:]+|[-*\u2022\u25aa])\s*/,'');
+    return '<li><span class="gs-n">' + (k+1) + '</span><span class="gs-t">' + escapeHtml(t) + '</span></li>';
   }).join('');
   const long = lines.length > 5;
   box.innerHTML = '<div class="gs-box' + (long ? ' gs-collapsed' : '') + '" id="gsBox">'
@@ -4455,6 +4471,45 @@ function gsToggle(btn){
   const c = b.classList.toggle('gs-collapsed');
   btn.textContent = c ? tvT('Onyesha yote ▾','Show all ▾') : tvT('Funga ▴','Collapse ▴');
 }
+// Ukumbusho baada ya kudownload: kidonge kidogo kinachoelekeza kwenye maelekezo
+let gsPend = false, gsIv = null;
+function gsHideChip(){
+  const c = document.getElementById('gsChip');
+  if(c){ c.classList.remove('on'); c.style.display = 'none'; }
+  if(gsIv){ clearInterval(gsIv); gsIv = null; }
+}
+function gsShowChip(){
+  const box = document.getElementById('gsBox'); if(!box) return;
+  const ov = document.getElementById('overlay');
+  if(!ov || getComputedStyle(ov).display === 'none') return;
+  let c = document.getElementById('gsChip');
+  if(!c){ c = document.createElement('div'); c.id = 'gsChip'; c.className = 'gs-chip'; c.onclick = gsGo; document.body.appendChild(c); }
+  c.innerHTML = '<span class="gs-dot"></span><span>\ud83d\udcd6 ' + escapeHtml(tvT('Soma maelekezo ya kuseti','Read the setup guide')) + '</span><b>\u2193</b>';
+  c.style.display = 'flex';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));
+  box.classList.add('gs-attn');
+  if(gsIv) clearInterval(gsIv);
+  const t0 = Date.now();
+  gsIv = setInterval(()=>{
+    const o = document.getElementById('overlay');
+    if(!o || getComputedStyle(o).display === 'none' || Date.now() - t0 > 15000) gsHideChip();
+  }, 700);
+}
+function gsGo(){
+  gsHideChip();
+  const b = document.getElementById('gsBox'); if(!b) return;
+  b.classList.remove('gs-attn');
+  if(b.classList.contains('gs-collapsed')){
+    b.classList.remove('gs-collapsed');
+    const m = b.querySelector('.gs-more'); if(m) m.textContent = tvT('Funga ▴','Collapse ▴');
+  }
+  try{ b.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ b.scrollIntoView(); }
+  b.classList.add('gs-flash');
+  setTimeout(()=>b.classList.remove('gs-flash'), 2600);
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible' && gsPend){ gsPend = false; setTimeout(gsShowChip, 600); }
+});
 function showSetupSteps(steps){
   const box = document.getElementById('setupHelperBox');
   if(!steps || !steps.trim()){
