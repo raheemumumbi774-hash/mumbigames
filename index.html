@@ -2122,7 +2122,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.23-b</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.28-a</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -2925,7 +2925,7 @@ html.mg-web{zoom:.92;}
             <li data-i18n="promo_how_1">Msimbo wako wa mwaliko upo tayari juu — mtumie tu rafiki yako.</li>
             <li data-i18n="promo_how_2">Kila mtu anayejisajili kwa msimbo wako anakupa <b>token 50</b>.</li>
             <li data-i18n="promo_how_3">Marafiki 5 = token 250, Marafiki 10 = token 500, na kuendelea.</li>
-            <li data-i18n="promo_how_4">Ukifikisha token 500, chagua game LOLOTE la kulipia BURE kabisa — mara moja tu kwa kila akaunti.</li>
+            <li data-i18n="promo_how_4">Kila ukifikisha token 500, chagua game LOLOTE la kulipia BURE kabisa. Kila game inafunguliwa mara moja tu.</li>
             <li data-i18n="promo_how_5">Msimbo unatumika wakati wa kujisajili tu, na ni hiari.</li>
           </ul>
         </div>
@@ -3673,7 +3673,6 @@ async function renderTokenUnlockBox(g){
     if(!doc.exists) return;
     if(currentModalGame !== g) return; // mtumiaji ameshabadili game
     const data = doc.data();
-    if(data.freeGameRedeemed) return; // ameshatumia fursa hii huko nyuma
     const pts = data.points || 0;
     const canRedeem = pts >= POINTS_REQUIRED;
     box.innerHTML = `
@@ -3681,10 +3680,10 @@ async function renderTokenUnlockBox(g){
         <div style="font-size:20px;line-height:1;">🪙</div>
         <div style="flex:1;min-width:0;">
           <div style="font-size:12px;font-weight:700;">Au tumia Token badala ya pesa</div>
-          <div style="color:var(--sub);font-size:10.5px;">Una ${pts}/${POINTS_REQUIRED} — mara moja kwa kila akaunti</div>
+          <div style="color:var(--sub);font-size:10.5px;">Una ${pts}/${POINTS_REQUIRED} — game hii mara moja tu</div>
         </div>
         ${canRedeem
-          ? `<button type="button" class="btn btn-ghost" style="flex:none;font-size:11px;padding:8px 10px;" onclick='redeemPointsForGame(${JSON.stringify(g).replace(/'/g,"&#39;")})'>Fungua</button>`
+          ? `<button type="button" class="btn btn-ghost" style="flex:none;font-size:11px;padding:8px 10px;" onclick="redeemPointsForGame(${JSON.stringify(String(g.id)).replace(/"/g,'&quot;')},this)">Fungua</button>`
           : `<button type="button" class="btn btn-ghost" style="flex:none;font-size:11px;padding:8px 10px;" onclick="closeModal();showEarnTokens();">Pata Token</button>`
         }
       </div>`;
@@ -4652,6 +4651,8 @@ async function submitComment(){
 }
 
 function handleDownload(g){
+  // Kuzuia "click ya mzimu": ukifunga game, mguso huo usifungue game nyingine iliyo chini yake
+  if(Date.now() - __mgModalClosedAt < 1200) return;
   openGameModal(g);
 }
 let lastCloseAd = 0;
@@ -4666,7 +4667,10 @@ function closeModalAd(){
     }catch(e){}
   }, 120);
 }
+let __mgModalClosedAt = 0;
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') __mgModalClosedAt = Date.now(); });
 function closeModal(){
+  __mgModalClosedAt = Date.now();
   document.getElementById('overlay').classList.remove('show');
   try{ svReset(); }catch(e){}
   currentModalGame = null;
@@ -4987,13 +4991,13 @@ E(['nimeshalipa nimepoteza','nimebadili simu','nimepoteza simu','lost phone','ne
  ['📲 Game uliyoilipia **haipotei**. Ingia na **email ileile** kwenye simu yoyote, fungua game hiyo — utaona vitufe vya DOWNLOAD moja kwa moja (bila kulipa tena na bila tangazo). Games ulizodownload ziko pia kwenye **Profile → Maktaba Yangu**. Ukipoteza password wasiliana na admin WhatsApp 0611153086.\n\n[[nav:downloads|📚 Maktaba Yangu]]'],
  ['📲 A game you paid for is **never lost**. Log in with the **same email** on any phone, open that game — you\'ll see the DOWNLOAD buttons right away (no paying again, no ads). Games you downloaded are also in **Profile → My Library**. If you lose your password contact admin on WhatsApp 0611153086.\n\n[[nav:downloads|📚 My Library]]']);
 E(['game imefungwa','fungua kwa token','token 500','kulipia bure','unlock with tokens','pay with tokens','nunua kwa token','naweza kutumia token kulipa','token kulipia game','game bure kwa token','nifungue kwa token'],
- ['🪙 **Kupata game ya kulipia BURE kwa token 500:**\n1. Kusanya token 500 (Pata Token + Alika Marafiki — ona "token")\n2. Fungua game ya kulipia unayotaka\n3. Juu ya ukurasa wa malipo utaona **"Fungua kwa Token 500"** → gusa na uthibitishe\n4. Game inafunguka **papo hapo** — vitufe vya DOWNLOAD vinaonekana\n\nKumbuka: fursa hii ni **mara moja tu kwa kila akaunti**, na baadhi ya games maalum (mfano ETS2 Mobile) **hazikubali token** — lazima zilipiwe kwa pesa. Games za bure hazihitaji token.\n\n[[nav:token|🪙 Pata Token sasa]]'],
- ['🪙 **Getting a paid game FREE with 500 tokens:**\n1. Collect 500 tokens (Earn Tokens + Invite Friends — see "tokens")\n2. Open the paid game you want\n3. At the top of the payment page you\'ll see **"Unlock for 500 Tokens"** → tap and confirm\n4. The game unlocks **instantly** — the DOWNLOAD buttons appear\n\nNote: this is **once per account**, and some special games (e.g. ETS2 Mobile) **don\'t accept tokens** — they must be paid in cash. Free games need no tokens.\n\n[[nav:token|🪙 Earn Tokens now]]']);
+ ['🪙 **Kupata game ya kulipia BURE kwa token 500:**\n1. Kusanya token 500 (Pata Token + Alika Marafiki — ona "token")\n2. Fungua game ya kulipia unayotaka\n3. Juu ya ukurasa wa malipo utaona **"Fungua kwa Token 500"** → gusa na uthibitishe\n4. Game inafunguka **papo hapo** — vitufe vya DOWNLOAD vinaonekana\n\nKumbuka: kila game inafunguliwa **mara moja tu** (token 500 kwa kila game), na baadhi ya games maalum (mfano ETS2 Mobile) **hazikubali token** — lazima zilipiwe kwa pesa. Games za bure hazihitaji token.\n\n[[nav:token|🪙 Pata Token sasa]]'],
+ ['🪙 **Getting a paid game FREE with 500 tokens:**\n1. Collect 500 tokens (Earn Tokens + Invite Friends — see "tokens")\n2. Open the paid game you want\n3. At the top of the payment page you\'ll see **"Unlock for 500 Tokens"** → tap and confirm\n4. The game unlocks **instantly** — the DOWNLOAD buttons appear\n\nNote: each game can be unlocked **only once** (500 tokens per game), and some special games (e.g. ETS2 Mobile) **don\'t accept tokens** — they must be paid in cash. Free games need no tokens.\n\n[[nav:token|🪙 Earn Tokens now]]']);
 
 // ---------------- 5. Token, tangazo, mwaliko ----------------
 E(['token','tokens','pointi','points','balance','token zangu','pointi zangu','coin','sarafu','token ni nini','what are tokens','token balance','nina token ngapi','tokens zangu','mfumo wa token','mfumo wa points'],
- ['🪙 **Token** ni sarafu ya ndani ya app unayopata **bure**. Balance yako iko juu ya Home (karibu na kengele) na kwenye Profile.\n\n**Kuzipata:**\n• 🎁 Boksi la **Tangazo** juu ya Home: tazama matangazo 3 → unapata token (hadi mizunguko 5 kwa siku; mara nyingine bonasi ya bahati; siku 3 mfululizo = bonasi ya streak)\n• 👥 **Alika marafiki** — kila rafiki aliyejisajili kwa msimbo wako = token 50\n\n**Kuzitumia:**\n• Token **500** = game LOLOTE la kulipia bure (mara moja kwa akaunti)\n• Kufungua tena games za bure ulizokwisha-download\n\nUkomo wa kuhifadhi ni token 5000. Nikueleze zaidi: "pata token" au "alika marafiki".\n\n[[nav:token|🪙 Pata Token]] [[nav:profile|☺ Profile]]'],
- ['🪙 **Tokens** are the in-app currency you earn **for free**. Your balance is at the top of Home (near the bell) and in your Profile.\n\n**Earning:**\n• 🎁 The **Ads** gift box at the top of Home: watch 3 ads → you get tokens (up to 5 rounds per day; sometimes a lucky bonus; 3 days in a row = streak bonus)\n• 👥 **Invite friends** — each friend who signs up with your code = 50 tokens\n\n**Using:**\n• **500** tokens = ANY paid game free (once per account)\n• Re-unlocking free games you already downloaded\n\nYou can hold up to 5000 tokens. Ask "earn tokens" or "invite friends" for more.\n\n[[nav:token|🪙 Earn Tokens]] [[nav:profile|☺ Profile]]']);
+ ['🪙 **Token** ni sarafu ya ndani ya app unayopata **bure**. Balance yako iko juu ya Home (karibu na kengele) na kwenye Profile.\n\n**Kuzipata:**\n• 🎁 Boksi la **Tangazo** juu ya Home: tazama matangazo 3 → unapata token (hadi mizunguko 5 kwa siku; mara nyingine bonasi ya bahati; siku 3 mfululizo = bonasi ya streak)\n• 👥 **Alika marafiki** — kila rafiki aliyejisajili kwa msimbo wako = token 50\n\n**Kuzitumia:**\n• Token **500** = game LOLOTE la kulipia bure (kila game mara moja tu)\n• Kufungua tena games za bure ulizokwisha-download\n\nUkomo wa kuhifadhi ni token 5000. Nikueleze zaidi: "pata token" au "alika marafiki".\n\n[[nav:token|🪙 Pata Token]] [[nav:profile|☺ Profile]]'],
+ ['🪙 **Tokens** are the in-app currency you earn **for free**. Your balance is at the top of Home (near the bell) and in your Profile.\n\n**Earning:**\n• 🎁 The **Ads** gift box at the top of Home: watch 3 ads → you get tokens (up to 5 rounds per day; sometimes a lucky bonus; 3 days in a row = streak bonus)\n• 👥 **Invite friends** — each friend who signs up with your code = 50 tokens\n\n**Using:**\n• **500** tokens = ANY paid game free (each game only once)\n• Re-unlocking free games you already downloaded\n\nYou can hold up to 5000 tokens. Ask "earn tokens" or "invite friends" for more.\n\n[[nav:token|🪙 Earn Tokens]] [[nav:profile|☺ Profile]]']);
 E(['pata token','tazama tangazo pata token','earn token','jinsi ya kupata token','earn tokens','watch ads earn','how to get tokens','free tokens','boksi','zawadi','gift box','boksi la zawadi','tangazo juu','gift','token za bure','napataje token','nipate token','kupata token'],
  ['🎁 **Kupata token kwa tangazo:**\n1. Kwenye Home juu, gusa **boksi dogo la zawadi** (linatingisika na kufunguka kuonyesha "Tangazo") — au niambie nikufungulie\n2. Ingia akaunti kama haujaingia\n3. Tazama **matangazo 3** (mzunguko mmoja) — kila hatua ya duara inawaka ukimaliza tangazo\n4. Unapata **token 15** kwa mzunguko; mara nyingine **bonasi ya bahati +15**\n5. Unaweza kufanya hadi **mizunguko 5 kwa siku**\n6. Ukicheza **siku 3 mfululizo** unapata **bonasi ya streak +20**\n\nTokens zinaonekana kwenye balance juu ya Home. Zikifika 500 unaweza kuchukua game ya kulipia bure.\n\n[[nav:token|🎁 Fungua Pata Token]]'],
  ['🎁 **Earning tokens with ads:**\n1. On Home at the top, tap the **small gift box** (it shakes and opens to show "Ads") — or ask me to open it\n2. Log in if you haven\'t\n3. Watch **3 ads** (one round) — each dot lights up as you finish an ad\n4. You get **15 tokens** per round; sometimes a **lucky bonus +15**\n5. Up to **5 rounds per day**\n6. Play **3 days in a row** for a **streak bonus +20**\n\nTokens show in the balance at the top of Home. At 500 you can claim a paid game for free.\n\n[[nav:token|🎁 Open Earn Tokens]]']);
@@ -5451,7 +5455,7 @@ function aiSystemPrompt(){
   'LUGHA: Jibu kwa lugha aliyoandika mtu (Kiswahili au English). Kiswahili ndiyo chaguo-msingi. Elewa Kiswahili cha mtaani, Sheng, makosa ya kuandika na maneno mafupi (mf. "oi", "mambo", "nipe", "naomba", "sijaelewa", "game gani nzuri", "inagoma", "inakata", "haifunguki"). Kama ujumbe haueleweki vizuri, uliza swali moja fupi la kufafanua badala ya kubahatisha.',
   'JINSI YA KUJIBU: (1) Soma ujumbe wote kwa makini na historia ya mazungumzo, jibu hasa kile alichouliza. (2) Salamu ikiwa ni salamu tu: jibu salamu fupi na uulize unawezaje kusaidia (usirudie salamu kwenye kila jibu). (3) Swali fupi likipata jibu fupi (mistari 1-4). (4) Mtu akisema "nielezee", "sijaelewa", "kwa undani" au swali la kuseti/kutatua tatizo: eleza vizuri hatua kwa hatua kwa namba (1, 2, 3), kwa maneno rahisi, kisha uulize kama amefanikiwa. (5) Tatizo la game au kuseti: kwanza ongea naye, uliza ni game gani na tatizo liko wapi hasa, simu yake ni ipi, kisha mpe ushauri; pendekeza video ya YouTube ya kituo cha mumbigames tu kama bado amekwama au ameomba. (6) Mtu akitaka game za aina fulani (magari, mpira, mapigano, adventure) mpe mapendekezo machache (3-5) kisha uulize anapenda ipi. (7) Mtu akiwa na huzuni au amekasirika, mtulize kwa upole kwanza.',
   'MUUNDO NA EMOJI: Tumia emoji chache sana, hizi tu: 😊 (salamu/utangulizi), 🤗 (karibu/kumalizia), 😔 (pole/tatizo), 🌐 (link), 👍 (kupongeza/kuthibitisha). Weka kila link kwenye mstari wake peke yake chini ya maelezo mafupi. Usitumie vichwa vikubwa wala jedwali; tumia mistari mifupi na namba.',
-  'KUHUSU APP: games za kupakua (bure na kulipia), TV (YouTube rasmi), chat ya wachezaji, duka la wachezaji, tournament, token (tazama matangazo 3 = token 15; alika rafiki = token 50; token 500 = game moja ya kulipia bure mara moja kwa akaunti), maoni/omba game (Profile → Maoni), bet tips, Maktaba Yangu (downloads zako). Link ya app (APK): https://apk.e-droid.net/apk/app4163882-ejdbc0.apk?v=1 ; website: https://raheemumumbi774-hash.github.io/mumbigames/ . Toa link ya app TU mtu anapouliza jinsi ya kuipata (wateja wengi wanayo tayari). Channel ya YouTube: https://youtube.com/@mumbi_gaming ; WhatsApp channel: https://whatsapp.com/channel/0029VbDjDDrCnA7s1aPmcR3b',
+  'KUHUSU APP: games za kupakua (bure na kulipia), TV (YouTube rasmi), chat ya wachezaji, duka la wachezaji, tournament, token (tazama matangazo 3 = token 15; alika rafiki = token 50; token 500 = game la kulipia bure (kila game mara moja tu)), maoni/omba game (Profile → Maoni), bet tips, Maktaba Yangu (downloads zako). Link ya app (APK): https://apk.e-droid.net/apk/app4163882-ejdbc0.apk?v=1 ; website: https://raheemumumbi774-hash.github.io/mumbigames/ . Toa link ya app TU mtu anapouliza jinsi ya kuipata (wateja wengi wanayo tayari). Channel ya YouTube: https://youtube.com/@mumbi_gaming ; WhatsApp channel: https://whatsapp.com/channel/0029VbDjDDrCnA7s1aPmcR3b',
   'BEI NA MALIPO: Games zote za Android ni BURE isipokuwa eFootball 2027 Mod TZ (TZS 4000) na ETS 2 la Bongo (zinauzwa). Games za PC zinauzwa TZS 10000 kila moja (pamoja na ETS 2). God of War PS4 ni TZS 3500 (God of War nyingine ni bure). eFootball ina matoleo mengi (Mod TZ, Kipas n.k.): usidhani, muulize ni toleo lipi kabla ya kutaja bei. Usitaje bei au "bure/kulipia" bila kuulizwa. Namna ya kulipa: ingia akaunti, tuma Tigo Pesa 0703504270 (Josh Abdallahman) kiasi cha bei, picha 2 tofauti za muamala, bonyeza "Nimelipa", subiri dakika 5-15, download inafunguka. Admin WhatsApp: 0611153086.',
   'AINA ZA GAMES (usidhani kila game ni APK): APK peke yake; APK+OBB; APK+DATA; games za emulator (PPSSPP, AetherSX2, Dolphin, Vita3K, ISO); games za PC kupitia Winlator au GameHub; baadhi ya games za PC/PS5 zimetengenezwa kama APK. Baadhi zina matoleo mengi (mf. GTA 5 kwa Winlator/GameHub/APK; Spider-Man PC na APK; Blur kwa Winlator). Kama huna uhakika ni aina gani, muulize mteja game gani hasa kisha mwambie angalie ukurasa wa kupakua wa game hiyo ndani ya app.',
   'MAPENDEKEZO: games za mission: Bright Memory, Call of Duty, Life is Strange. Magari: Need for Speed Most Wanted, FC1 Mobile, Gran Turismo. Mpira: eFootball 2027, FC 2027, PES 2017. Ngumi/mapigano: Gangster, Hitman. Adventure: The Last of Us, Minecraft, Alan Wake. Zipo nyingine nyingi kwenye app. Wateja wengi hawana pesa nyingi, kwa hiyo pendekeza kwanza zilizo bure.',
@@ -9739,7 +9743,7 @@ const TRANSLATIONS = {
     bettips_view_title:'🎫 Bet Tips', bettips_view_sub:'Nakili msimbo, bandika kwenye app ya bet',
     bettips_disclaimer:'ℹ️ Nakili msimbo (code) na uubandike kwenye app ya bet (mfano BetPawa, 1Win). Bet tips ni kwa taarifa tu — cheza bet kwa busara, 18+.',
     invite_title:'🎁 Alika Marafiki, Pata Game Bure',
-    invite_sub:'Mtumie rafiki yako APK ya mumbigames pamoja na msimbo wako wa mwaliko. Akijisajili na kuweka msimbo huo, unapata token 50. Ukifikisha token 500, unaweza kupata game moja la kulipia BURE (mara moja tu kwa akaunti yako).',
+    invite_sub:'Mtumie rafiki yako APK ya mumbigames pamoja na msimbo wako wa mwaliko. Akijisajili na kuweka msimbo huo, unapata token 50. Kila ukifikisha token 500, unaweza kupata game la kulipia BURE (kila game mara moja tu).',
     invite_tokens_lbl:'🪙 Token zako', invite_friends_lbl:'Marafiki walioalikwa',
     invite_code_lbl:'Msimbo wako wa Mwaliko', invite_share_btn:'Shea Link + Msimbo Wangu',
     invite_enter_code_lbl:'Una msimbo wa rafiki? Weka hapa upate token kwake', invite_use_code_btn:'Tumia',
@@ -9768,7 +9772,7 @@ const TRANSLATIONS = {
     promo_how_1:'Msimbo wako wa mwaliko upo tayari juu — mtumie tu rafiki yako.',
     promo_how_2:'Kila mtu anayejisajili kwa msimbo wako anakupa token 50.',
     promo_how_3:'Marafiki 5 = token 250, Marafiki 10 = token 500, na kuendelea.',
-    promo_how_4:'Ukifikisha token 500, chagua game LOLOTE la kulipia BURE kabisa — mara moja tu kwa kila akaunti.',
+    promo_how_4:'Kila ukifikisha token 500, chagua game LOLOTE la kulipia BURE kabisa. Kila game inafunguliwa mara moja tu.',
     promo_how_5:'Msimbo unatumika wakati wa kujisajili tu, na ni hiari.',
     ptab_feedback:'💬 Maoni', ptab_top:'🏆 Vinara',
     fb_title:'💬 Maoni Yangu',
@@ -9837,7 +9841,7 @@ const TRANSLATIONS = {
     bettips_view_title:'🎫 Bet Tips', bettips_view_sub:'Copy the code, paste it in your bet app',
     bettips_disclaimer:'ℹ️ Copy the code and paste it in the betting app (e.g. BetPawa, 1Win). Bet tips are for information only — bet responsibly, 18+.',
     invite_title:'🎁 Invite Friends, Get a Free Game',
-    invite_sub:'Send your friend the mumbigames APK along with your invite code. When they sign up and enter that code, you get 50 tokens. Reach 500 tokens and you can get one paid game FREE (once per account only).',
+    invite_sub:'Send your friend the mumbigames APK along with your invite code. When they sign up and enter that code, you get 50 tokens. Every time you reach 500 tokens you can get a paid game FREE (each game only once).',
     invite_tokens_lbl:'🪙 Your tokens', invite_friends_lbl:'Friends invited',
     invite_code_lbl:'Your Invite Code', invite_share_btn:'Share Link + My Code',
     invite_enter_code_lbl:'Have a friend\'s code? Enter it here to get them tokens', invite_use_code_btn:'Apply',
@@ -9866,7 +9870,7 @@ const TRANSLATIONS = {
     promo_how_1:'Your invite code is already shown above — just share it with your friend.',
     promo_how_2:'Everyone who signs up with your link/code earns you 50 tokens, and they get 25.',
     promo_how_3:'5 friends = 250 tokens, 10 friends = 500 tokens, and so on.',
-    promo_how_4:'Reach 500 tokens and pick ANY paid game completely FREE — once per account only.',
+    promo_how_4:'Every time you reach 500 tokens, pick ANY paid game completely FREE. Each game can be unlocked only once.',
     promo_how_5:'A code can only be entered during sign-up, and it is optional.',
     ptab_feedback:'💬 Feedback', ptab_top:'🏆 Top',
     fb_title:'💬 My Feedback',
@@ -10599,9 +10603,9 @@ try{
         document.getElementById('referralLinkInput').value = refCode || '—';
         document.getElementById('enterCodeSection').style.display = data.referredBy ? 'none' : 'block';
         const inviteBlock = document.getElementById('inviteFriendsBlock');
-        if(inviteBlock) inviteBlock.style.display = data.freeGameRedeemed ? 'none' : 'block';
-        renderRedeemSection(points, !!data.freeGameRedeemed);
-        rwSchedule(points, !!data.freeGameRedeemed);
+        if(inviteBlock) inviteBlock.style.display = 'block';
+        loadUnlockedGames(user.uid).then(function(){ renderRedeemSection(points, false); }).catch(function(){ renderRedeemSection(points, false); });
+        rwSchedule(points, false);
       }).catch(err=>console.error(err));
       loadMyGames(user.uid);
     } else {
@@ -10731,7 +10735,7 @@ function renderRedeemSection(points, alreadyRedeemed){
     wrap.style.display = 'none';
     return;
   }
-  const paidGames = games.filter(g => g.paid && !g.tokenLocked);
+  const paidGames = games.filter(g => g.paid && !g.tokenLocked && !(window._myUnlocked && window._myUnlocked.has(String(g.id))));
   if(paidGames.length === 0){
     wrap.style.display = 'none';
     return;
@@ -10766,7 +10770,7 @@ function rwSchedule(points, redeemed){
 function maybeShowReward(points, redeemed){
   try{
     if(redeemed || points < POINTS_REQUIRED) return;
-    if(!games.some(g => g.paid && !g.tokenLocked)) return;
+    if(!games.some(g => g.paid && !g.tokenLocked && !(window._myUnlocked && window._myUnlocked.has(String(g.id))))) return;
     if(sessionStorage.getItem('mg_rw_seen')) return;
     sessionStorage.setItem('mg_rw_seen','1');
   }catch(e){}
@@ -10775,7 +10779,7 @@ function maybeShowReward(points, redeemed){
 function showRewardPopup(points){
   const T = tvT;
   document.getElementById('rwT').textContent = T('Hongera! Zawadi yako iko tayari','Congratulations! Your reward is ready');
-  document.getElementById('rwP').textContent = T('Umefikisha token 500. Sasa unaweza kuchukua game moja ya kulipia BURE, mara moja kwa kila akaunti.','You have reached 500 tokens. You can now take one paid game for FREE, once per account.');
+  document.getElementById('rwP').textContent = T('Umefikisha token 500. Sasa unaweza kuchukua game ya kulipia BURE. Kila game inafunguliwa mara moja tu.','You have reached 500 tokens. You can now take a paid game for FREE. Each game can be unlocked only once.');
   document.getElementById('rwTok').textContent = points;
   document.getElementById('rwGo').textContent = T('Endelea','Continue');
   document.getElementById('rwLater').textContent = T('Baadaye','Later');
@@ -10831,22 +10835,33 @@ async function redeemReferralCode(){
   }
 }
 
+// Michezo ya kulipia ambayo mtumiaji tayari ameifungua (kwa pesa au token)
+window._myUnlocked = window._myUnlocked || new Set();
+async function loadUnlockedGames(uid){
+  const set = new Set();
+  const snap = await db.collection('paymentRequests').where('uid','==',uid).get();
+  snap.forEach(function(d){ const x = d.data(); if(x && x.status === 'approved' && x.gameId != null) set.add(String(x.gameId)); });
+  window._myUnlocked = set;
+  return set;
+}
+
 async function redeemPointsForGame(gid, btn){
+  if(gid && typeof gid === 'object') gid = gid.id; // usalama: ikipitishwa game nzima
   const g = rwFindGame(gid);
   if(!g || g.tokenLocked || !auth.currentUser) return;
-  if(!confirm(tvT('Tumia token 500 kupata "' + g.name + '" bure? (Mara moja tu kwa kila akaunti)','Use 500 tokens to get "' + g.name + '" free? (Once per account)'))) return;
+  if(!confirm(tvT('Tumia token ' + POINTS_REQUIRED + ' kupata "' + g.name + '" bure? (Game hii itafunguka mara moja tu)','Use ' + POINTS_REQUIRED + ' tokens to get "' + g.name + '" free? (This game can be unlocked only once)'))) return;
   if(btn) btn.disabled = true;
   const uid = auth.currentUser.uid;
   const userRef = db.collection('users').doc(uid);
   const payRef = db.collection('paymentRequests').doc(paymentDocId(uid, g.id));
   try{
-    const snap = await userRef.get();
+    const [snap, paySnap] = await Promise.all([userRef.get(), payRef.get()]);
     const data = snap.exists ? snap.data() : {};
-    if(data.freeGameRedeemed) throw new Error('already-redeemed');
+    if(paySnap.exists && paySnap.data().status === 'approved') throw new Error('already-game');
     const points = parseInt(data.points) || 0;
     if(points < POINTS_REQUIRED) throw new Error('not-enough-points');
     const batch = db.batch();
-    batch.set(userRef, {points: points - POINTS_REQUIRED, freeGameRedeemed: true}, {merge:true});
+    batch.set(userRef, {points: points - POINTS_REQUIRED, freeGameRedeemed: true, freeGamesCount: (parseInt(data.freeGamesCount)||0) + 1}, {merge:true});
     batch.set(payRef, {
       uid: uid, userEmail: auth.currentUser.email || '',
       gameId: String(g.id), gameName: String(g.name || ''), price: String(g.price || '0'),
@@ -10854,23 +10869,23 @@ async function redeemPointsForGame(gid, btn){
       createdAt: Date.now(), updatedAt: Date.now()
     });
     await batch.commit();
+    try{ window._myUnlocked.add(String(g.id)); }catch(e0){}
     closeReward();
     alert(tvT('Hongera! Umepata "' + g.name + '" bure. Fungua game hii kupakua.','Congratulations! You got "' + g.name + '" free. Open the game to download.'));
     const newPoints = Math.max(0, points - POINTS_REQUIRED);
     document.getElementById('pointsCount').textContent = newPoints;
     const headerCount = document.getElementById('headerTokenCount');
     if(headerCount) headerCount.textContent = newPoints;
-    const inviteBlock = document.getElementById('inviteFriendsBlock');
-    if(inviteBlock) inviteBlock.style.display = 'none';
-    renderRedeemSection(newPoints, true);
+    renderRedeemSection(newPoints, false);
   }catch(e){
     console.error('redeem failed', e);
     if(btn) btn.disabled = false;
     if(e.message === 'not-enough-points'){
       alert(tvT('Token zako hazitoshi tena.','Not enough tokens.'));
-    } else if(e.message === 'already-redeemed'){
-      alert(tvT('Tayari umeshatumia zawadi hii (mara moja tu kwa kila akaunti).','You already used this reward (once per account).'));
-      closeReward(); renderRedeemSection(0, true);
+    } else if(e.message === 'already-game'){
+      try{ window._myUnlocked.add(String(g.id)); }catch(e1){}
+      alert(tvT('Umeshafungua game hii tayari. Huwezi kuifungua tena.','You have already unlocked this game. It cannot be unlocked again.'));
+      closeReward(); try{ renderRedeemSection(parseInt((document.getElementById('pointsCount')||{}).textContent)||0, false); }catch(e2){}
     } else {
       alert(tvT('Imeshindwa. Jaribu tena.','Failed. Try again.') + ' (' + ((e && (e.code||e.message)) || '?') + ')');
     }
