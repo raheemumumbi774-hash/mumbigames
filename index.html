@@ -1903,7 +1903,7 @@
 html.mg-web{zoom:.92;}
 
 /* MG18: kitufe cha Top */
-#mgTop{position:fixed;right:16px;bottom:100px;width:50px;height:50px;border-radius:50%;border:0;z-index:60;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e08a84,#c4635d 55%,#46566e);color:#fff;box-shadow:0 8px 22px rgba(196,99,93,.45),0 0 0 3px rgba(255,255,255,.08);cursor:pointer;opacity:0;transform:translateY(18px) scale(.7);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+#mgTop{position:fixed;right:14px;bottom:96px;width:38px;height:38px;border-radius:50%;border:0;z-index:60;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e08a84,#c4635d 55%,#46566e);color:#fff;box-shadow:0 8px 22px rgba(196,99,93,.45),0 0 0 3px rgba(255,255,255,.08);cursor:pointer;opacity:0;transform:translateY(18px) scale(.7);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
 #mgTop.show{opacity:1;transform:none;pointer-events:auto;animation:mgTopPulse 2.6s ease-in-out infinite}
 #mgTop:active{transform:scale(.92)}
 @keyframes mgTopPulse{0%,100%{box-shadow:0 8px 22px rgba(196,99,93,.45),0 0 0 3px rgba(255,255,255,.08)}50%{box-shadow:0 8px 26px rgba(196,99,93,.65),0 0 0 8px rgba(196,99,93,.12)}}
@@ -2122,7 +2122,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.28-a</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.29-b</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -3343,7 +3343,7 @@ function render(){
   if(q) list = list.filter(g=>(g.name||'').toLowerCase().includes(q));
 
   document.getElementById('gameList').innerHTML = list.length ? list.map((g,gi)=>`
-    <div class="g-card" onclick='handleDownload(${JSON.stringify(g).replace(/'/g,"&#39;")})'>
+    <div class="g-card" data-gid="${escapeHtml(String(g.id))}" onclick='handleDownload(${JSON.stringify(g).replace(/'/g,"&#39;")})'>
       <div class="g-thumb"${g.image ? ` style="background:url('${escapeHtml(mgLow(g.image)).replace(/'/g,'%27')}') center/cover no-repeat"` : ''}>
         ${g.image ? `<img class="mgf" onload="this.classList.add('ok')" src="${escapeHtml(mgImg(g.image,1100))}" data-o="${escapeHtml(g.image)}" onerror="this.onerror=null;this.src=this.dataset.o" alt="${escapeHtml(g.name)}" loading="${gi<8?'eager':'lazy'}" ${gi<3?'fetchpriority="high" ':''}decoding="async">` : ''}
         <span class="g-badge ${g.paid?'paid':''}">${g.paid?'🔒 Kulipia':'Bure'}</span>
@@ -3456,8 +3456,10 @@ async function downloadGameImage(imageUrl, gameName){
 let currentModalGame = null;
 let currentPayUnsub = null;
 
+let __mgReturnGid = null;
 function openGameModal(g, restoreState){
   currentModalGame = g;
+  __mgReturnGid = (g && g.id != null) ? String(g.id) : null;
   downloadedSet = (restoreState && restoreState.dl && restoreState.dl.length) ? new Set(restoreState.dl) : new Set();
   document.getElementById('modalGameName').textContent = g.name;
   document.getElementById('modalDesc').textContent = (currentLang==='en' && g.descEn) ? g.descEn : (g.desc || g.genre || '');
@@ -4676,6 +4678,30 @@ function closeModal(){
   currentModalGame = null;
   if(currentPayUnsub){ currentPayUnsub(); currentPayUnsub = null; }
   clearDeepLinkUrlParams();
+  mgScrollBackToCard(__mgReturnGid);
+}
+// Ukifunga game, orodha ibaki kwenye game ile ile (si kuruka kwenda game nyingine)
+function mgScrollBackToCard(gid){
+  if(!gid) return;
+  let tries = 0;
+  const go = function(){
+    try{
+      const hv = document.getElementById('homeView');
+      if(!hv || hv.style.display === 'none' || hv.offsetParent === null) return;
+      const list = document.getElementById('gameList'); if(!list) return;
+      let card = null;
+      list.querySelectorAll('.g-card').forEach(function(c){ if(c.getAttribute('data-gid') === gid) card = c; });
+      if(!card) return;
+      const r = card.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+      const inView = r.top >= 60 && r.top < vh * 0.6; // juu ya kadi inaonekana vizuri
+      if(!inView){
+        const y = window.pageYOffset + r.top - Math.round(vh * 0.18);
+        window.scrollTo(0, Math.max(0, y));
+      }
+    }catch(e){}
+    if(++tries < 4) setTimeout(go, tries === 1 ? 150 : 450);
+  };
+  go();
 }
 
 // Delegated click handler for the download buttons (instead of inline
@@ -10771,8 +10797,10 @@ function maybeShowReward(points, redeemed){
   try{
     if(redeemed || points < POINTS_REQUIRED) return;
     if(!games.some(g => g.paid && !g.tokenLocked && !(window._myUnlocked && window._myUnlocked.has(String(g.id))))) return;
-    if(sessionStorage.getItem('mg_rw_seen')) return;
-    sessionStorage.setItem('mg_rw_seen','1');
+    // Mara moja tu kwa siku (siku inabadilika saa 6 usiku EAT), si kila app inapofunguliwa
+    const __rwDay = dayKey(0);
+    if(localStorage.getItem('mg_rw_day') === __rwDay) return;
+    localStorage.setItem('mg_rw_day', __rwDay);
   }catch(e){}
   showRewardPopup(points);
 }
@@ -12192,7 +12220,7 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
   // ---- Kitufe cha Top ----
   var btn = document.createElement('button');
   btn.id = 'mgTop'; btn.type = 'button'; btn.setAttribute('aria-label','Top');
-  btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   btn.onclick = function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } };
   document.body.appendChild(btn);
   var raf = 0;
@@ -12200,7 +12228,8 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
     raf = 0;
     var hv = document.getElementById('homeView');
     var vis = false;
-    if(hv && hv.style.display !== 'none' && hv.offsetParent !== null){
+    var anyOv = !!document.querySelector('.overlay.show'); // ndani ya game/dirisha lolote: usionekane
+    if(!anyOv && hv && hv.style.display !== 'none' && hv.offsetParent !== null){
       var cards = document.querySelectorAll('#gameList .g-card');
       if(cards.length > 10){ vis = cards[9].getBoundingClientRect().bottom < 0; }
     }
