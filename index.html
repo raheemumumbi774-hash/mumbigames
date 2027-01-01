@@ -2262,7 +2262,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2027.01.01-g</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2027.01.01-h</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -13105,6 +13105,8 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
     return ({received:T('Imepokelewa','Received'), searching:T('Inatafutwa','Searching'),
              preparing:T('Inaandaliwa','Preparing'), ready:T('Tayari ✓','Ready ✓'), cancelled:T('Imesitishwa','Cancelled')})[s] || s;
   }
+  function isSuper(){ var u = auth.currentUser; return !!(u && ((u.email||'').toLowerCase() === SUPER_ADMIN_EMAIL)); }
+  function applyAdmin(){ if(isSuper()){ var n = Date.now(); S.pass = {plan:'month', tier:'p5000', admin:true, startAt:n, expiresAt:n + 3650*864e5, grantedAt:0}; } }
   function passTier(){ if(!S.pass) return ''; return S.pass.tier || (S.pass.plan==='month' ? 'p5000' : 'p2000'); }
   function canGet(g){ return passActive() && (g.tier !== 'p5000' || passTier() === 'p5000'); }
   function gamesOf(t){ return t === 'p5000' ? S.games : S.games.filter(function(g){ return g.tier !== 'p5000'; }); }
@@ -13136,7 +13138,7 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
     var u = auth.currentUser;
     if(!u){ if(S.uid){ stopAll(); S.uid = null; } return false; }
     if(S.uid === u.uid && S.unsubs.length) return true;
-    stopAll(); S.uid = u.uid;
+    stopAll(); S.uid = u.uid; applyAdmin();
     db.collection('users').doc(u.uid).get().then(function(d){ S.uname = (d.exists && d.data().username) || (u.displayName||''); }).catch(function(){});
     S.unsubs.push(db.collection('orderMeta').doc('counts').onSnapshot(function(d){
       S.meta = d.exists ? d.data() : null; if(isViewOpen()) render();
@@ -13150,7 +13152,7 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
       if(isViewOpen()) render();
     }, function(e){ console.warn('oda got', e); }));
     S.unsubs.push(db.collection('orderPasses').doc(u.uid).onSnapshot(function(d){
-      S.pass = d.exists ? d.data() : null; labels(); recomputeBadge(); if(isViewOpen()){ if(S.pass) markPassSeen(); render(); }
+      S.pass = d.exists ? d.data() : null; applyAdmin(); labels(); recomputeBadge(); if(isViewOpen()){ if(S.pass) markPassSeen(); render(); }
     }, function(e){ console.warn('oda pass', e); }));
     S.unsubs.push(db.collection('passRequests').where('uid','==',u.uid).onSnapshot(function(q){
       S.reqs = q.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
@@ -13283,7 +13285,10 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
   window.odMyPass = function(){
     if(!auth.currentUser){ toast(T('Ingia kwanza.','Log in first.')); return; }
     var box = $('odMyBox'), h = '', on = passActive(), tier = passTier();
-    if(on){
+    if(on && S.pass.admin){
+      h = '<h3>👑 ' + esc(T('Admin — bila kikomo','Admin — unlimited')) + '</h3><div class="od-ring" style="background:conic-gradient(#fbbf24 100%, rgba(255,255,255,.08) 0)"><div><b style="font-size:38px;">∞</b><small>' + esc(T('bila malipo','free')) + '</small></div></div>'
+        + '<div class="od-note" style="text-align:center;">' + esc(T('Akaunti yako ya admin inaona game zote bila kulipia.','Your admin account sees all games without paying.')) + '</div>';
+    } else if(on){
       var p5 = tier === 'p5000', end = S.pass.expiresAt, start = S.pass.startAt || (end - (p5 ? 30 : 7) * 864e5);
       var total = Math.max(1, end - start), ms = end - Date.now(), pct = Math.max(2, Math.min(100, Math.round(ms / total * 100)));
       var col = ms < 864e5 ? '#ef4444' : (p5 ? '#fbbf24' : '#22c55e');
