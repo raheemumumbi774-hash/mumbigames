@@ -467,11 +467,12 @@ function admImg(u,w){ try{ u=String(u||''); if(!/^https?:\/\//i.test(u)||u.index
     <div class="tab" data-view="add"><i data-ic="plus"></i><span>Weka Game</span></div>
     <div class="tab" data-view="payment"><i data-ic="wallet"></i><span>Malipo</span></div>
     <div class="tab" data-view="duka"><i data-ic="store"></i><span>Duka</span></div>
-    <div class="tab" data-view="tournaments"><i data-ic="trophy"></i><span>Tournaments</span></div>
+    <div class="tab" data-view="tournaments" style="display:none"><i data-ic="trophy"></i><span>Tournaments</span></div>
     <div class="tab" data-view="tv"><i data-ic="tv"></i><span>TV</span></div>
     <div class="tab" data-view="play"><i data-ic="gamepad"></i><span>Cheza Online</span></div>
+    <div class="tab" data-view="oda"><i data-ic="inbox"></i><span>Oda</span></div>
     <div class="tab" data-view="notices"><i data-ic="bell"></i><span>Taarifa</span></div>
-    <div class="tab" data-view="banners"><i data-ic="image"></i><span>Banner</span></div>
+    <div class="tab" data-view="banners" style="display:none"><i data-ic="image"></i><span>Banner</span></div>
     <div class="tab" data-view="bettips"><i data-ic="ticket"></i><span>Bet Tips</span></div>
     <div class="tab" data-view="academy"><i data-ic="grad"></i><span>Darasa</span></div>
     <div class="tab" data-view="feedback"><i data-ic="message"></i><span>Maoni</span></div>
@@ -733,6 +734,31 @@ function admImg(u,w){ try{ u=String(u||''); if(!/^https?:\/\//i.test(u)||u.index
       <div class="section-title"><h2>Game zilizopo</h2></div>
       <div id="pgSummary" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:-4px 0 10px;"></div>
       <div id="pgAdminList"></div>
+    </div>
+
+    <!-- OMBI LA Oda (Huduma ya Oda) -->
+    <div class="view" id="view-oda">
+      <div class="section-title"><h2>📦 Huduma ya Oda</h2></div>
+      <div id="odSummary" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:-4px 0 12px;"></div>
+      <div class="section-title"><h2 style="font-size:15px;">📚 Game za vifurushi</h2></div>
+      <div class="game-card" style="flex-direction:column;gap:8px;align-items:stretch;">
+        <input type="text" id="ogTitle" placeholder="Jina la game" maxlength="80">
+        <select id="ogTier"><option value="p2000">Standard (2000) — Premium pia anaiona</option><option value="p5000">Premium (5000) tu</option></select>
+        <input type="text" id="ogLink" placeholder="Link ya kupakua (https://...)">
+        <input type="text" id="ogImg" placeholder="Link ya picha ndogo (si lazima)">
+        <input type="text" id="ogNote" placeholder="Maelezo mafupi (si lazima, mfano: 1.2GB)" maxlength="80">
+        <button class="btn btn-approve" id="ogAdd" onclick="ogAdd()">➕ Weka game</button>
+      </div>
+      <div id="ogFilters" style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px;"></div>
+      <div id="ogList"></div>
+      <div class="section-title" style="margin-top:22px;"><h2 style="font-size:15px;">💳 Maombi ya vifurushi</h2></div>
+      <div id="odReqList"></div>
+      <div class="section-title" style="margin-top:22px;"><h2 style="font-size:15px;">📋 Oda za wateja</h2></div>
+      <div id="odFilters" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
+      <div id="odOrdList"></div>
+    </div>
+    <div id="odmWrap" style="display:none;position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:14px;" onclick="if(event.target===this) odmClose()">
+      <div id="odmBox" style="background:var(--panel);border:1px solid var(--line);border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:16px;"></div>
     </div>
 
     <div class="view" id="view-banners">
@@ -1175,6 +1201,7 @@ document.querySelectorAll('.tab').forEach(tab=>{
     if(tab.dataset.view==='banners') loadBannersAdmin();
     if(tab.dataset.view==='tv') loadTvAdmin();
     if(tab.dataset.view==='play') loadPlayAdmin();
+    if(tab.dataset.view==='oda'){ loadOdaAdmin(); ogListen(); }
     if(tab.dataset.view==='notices') loadNoticesAdmin();
     if(tab.dataset.view==='bettips') loadBetTipsAdmin();
     if(tab.dataset.view==='feedback' || tab.dataset.view==='requests' || tab.dataset.view==='academy') loadFeedbackAdmin();
@@ -1602,6 +1629,238 @@ async function deletePlayGame(id){
   if(!confirm('Futa game hii?')) return;
   try{ await db.collection('playGames').doc(id).delete(); showToast('Imefutwa.'); }
   catch(e){ console.error(e); showToast('Imeshindwa kufuta.'); }
+}
+
+// ---- Huduma ya Oda ----
+const OD_PLANS = {week:{days:7, label:'Standard 2000 (Wiki 1)', tier:'p2000'}, month:{days:30, label:'Premium 5000 (Mwezi 1)', tier:'p5000'}, upgrade:{days:0, label:'Kupandisha Standard → Premium (+3000)', tier:'p5000'}};
+const OD_STATUS = [['received','Imepokelewa'],['searching','Inatafutwa'],['preparing','Inaandaliwa'],['ready','Tayari'],['cancelled','Sitisha']];
+const OD_KIND = {android:'Android', pc:'PC', emu:'Emulator', idk:'Sijui'};
+let odListening = false, odReqs = [], odOrders = [], odFilter = 'open', odCur = null, odMsgUnsub = null, odMsgs = [];
+function odAgo(t){
+  const s = Math.max(0, Math.floor((Date.now()-(t||0))/1000));
+  if(s < 60) return 'sasa hivi'; const m = Math.floor(s/60); if(m < 60) return 'dk '+m+' zilizopita';
+  const h = Math.floor(m/60); if(h < 24) return 'saa '+h+' zilizopita'; return 'siku '+Math.floor(h/24)+' zilizopita';
+}
+function odStLabel(s){ const x = OD_STATUS.find(a=>a[0]===s); return x ? x[1] : s; }
+function odStColor(s){ return ({received:'#9db4ff',searching:'#fbbf24',preparing:'#c4a1ff',ready:'#4ade80',cancelled:'#f87171'})[s] || '#9db4ff'; }
+function loadOdaAdmin(){
+  if(odListening) return;
+  odListening = true;
+  db.collection('passRequests').orderBy('createdAt','desc').limit(40).onSnapshot(snap=>{
+    odReqs = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    renderOdReqs(); renderOdSummary();
+  }, err=>{ console.error(err); odListening = false; showToast('Imeshindwa kupakia maombi. Weka rules mpya za Oda kwenye Firebase.'); });
+  db.collection('serviceOrders').orderBy('createdAt','desc').limit(80).onSnapshot(snap=>{
+    odOrders = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    renderOdOrders(); renderOdSummary();
+    if(odCur){ const o = odOrders.find(x=>x.id===odCur); if(o) odmRender(o, true); }
+  }, err=>{ console.error(err); odListening = false; showToast('Imeshindwa kupakia oda. Weka rules mpya za Oda kwenye Firebase.'); });
+}
+function renderOdSummary(){
+  const pend = odReqs.filter(r=>r.status==='pending').length;
+  const open = odOrders.filter(o=>o.status!=='ready' && o.status!=='cancelled').length;
+  const unread = odOrders.filter(o=>o.unreadAdmin).length;
+  const el = document.getElementById('odSummary');
+  if(el) el.innerHTML = `<span>⏳ Maombi yanayosubiri: <b>${pend}</b></span><span>🎮 Oda zinazoendelea: <b>${open}</b></span><span>💬 Ujumbe mpya: <b>${unread}</b></span>`;
+}
+function renderOdReqs(){
+  const el = document.getElementById('odReqList'); if(!el) return;
+  if(!odReqs.length){ el.innerHTML = '<div class="empty">Hakuna maombi ya vifurushi bado.</div>'; return; }
+  el.innerHTML = odReqs.map(r=>{
+    const p = OD_PLANS[r.plan] || {label:r.plan};
+    const st = r.status==='pending' ? '<span class="tag" style="color:#fbbf24;">⏳ inasubiri</span>' : r.status==='approved' ? '<span class="tag" style="color:#4ade80;">✅ imekubaliwa</span>' : '<span class="tag" style="color:#f87171;">❌ imekataliwa</span>';
+    return `<div class="game-card" style="flex-direction:column;gap:6px;${r.status!=='pending'?'opacity:.7;':''}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><b>${escapeHtmlAdmin(r.username||'(bila jina)')}</b>${st}</div>
+      <div style="font-size:12px;color:var(--sub);line-height:1.6;">Kifurushi: <b style="color:var(--text);">${escapeHtmlAdmin(p.label)}</b> • TZS ${Number(r.price||0).toLocaleString()}<br>
+      Namba: <b style="color:var(--text);">${escapeHtmlAdmin(r.phone||'')}</b><br>Kodi ya muamala: <b style="color:var(--text);user-select:all;">${escapeHtmlAdmin(r.ref||'')}</b><br>${odAgo(r.createdAt)}${r.note?'<br>Sababu: '+escapeHtmlAdmin(r.note):''}</div>
+      ${r.status==='pending' ? `<div style="display:flex;gap:8px;"><button class="btn btn-approve" style="flex:1;padding:9px;" onclick="odApprove('${r.id}')">✅ Kubali</button><button class="btn btn-reject" style="flex:1;padding:9px;" onclick="odReject('${r.id}')">❌ Kataa</button></div>` : ''}
+    </div>`;
+  }).join('');
+}
+async function odApprove(id){
+  const r = odReqs.find(x=>x.id===id); if(!r || r.status!=='pending') return;
+  const p = OD_PLANS[r.plan]; if(!p){ showToast('Kifurushi hakijulikani.'); return; }
+  if(!confirm(`Kubali ${p.label} kwa ${r.username||'mteja'}? Hakikisha umepokea pesa (kodi ${r.ref}).`)) return;
+  try{
+    const passRef = db.collection('orderPasses').doc(r.uid);
+    const cur = await passRef.get();
+    const now = Date.now(), c = cur.exists ? cur.data() : null;
+    const active = !!(c && c.expiresAt > now);
+    let expiresAt, startAt = now;
+    if(r.plan==='upgrade'){
+      if(!active){ showToast('Mteja hana kifurushi kinachofanya kazi — kataa au mwambie alipie kifurushi kamili.'); return; }
+      startAt = c.startAt || (c.expiresAt - 7*86400000);
+      expiresAt = Math.max(c.expiresAt, startAt + 30*86400000);
+    } else {
+      expiresAt = (active ? c.expiresAt : now) + p.days*86400000;
+      if(active && (c.tier||'')===p.tier && c.startAt) startAt = c.startAt;
+    }
+    const batch = db.batch();
+    batch.set(passRef, {uid:r.uid, username:r.username||'', plan: r.plan==='upgrade' ? 'month' : r.plan, tier:p.tier, startAt, expiresAt, grantedAt: now, lastRequest: id});
+    batch.update(db.collection('passRequests').doc(id), {status:'approved', processedAt: now});
+    await batch.commit();
+    showToast('Kifurushi kimeanza ✓');
+  }catch(e){ console.error(e); showToast('Imeshindwa: '+(e.code||e.message)); }
+}
+async function odReject(id){
+  const reason = prompt('Sababu ya kukataa (mteja ataiona):', 'Malipo hayajaonekana. Hakikisha kodi na kiasi ni sahihi.');
+  if(reason === null) return;
+  try{ await db.collection('passRequests').doc(id).update({status:'rejected', note:reason.trim(), processedAt:Date.now()}); showToast('Imekataliwa.'); }
+  catch(e){ console.error(e); showToast('Imeshindwa.'); }
+}
+function renderOdOrders(){
+  const f = document.getElementById('odFilters'), el = document.getElementById('odOrdList'); if(!f || !el) return;
+  const chips = [['open','Zinazoendelea'],['new','Mpya'],['ready','Tayari'],['all','Zote']];
+  f.innerHTML = chips.map(c=>`<button class="btn ${odFilter===c[0]?'btn-approve':'btn-ghost'}" style="padding:6px 12px;font-size:12px;" onclick="odSetFilter('${c[0]}')">${c[1]}</button>`).join('');
+  let list = odOrders;
+  if(odFilter==='open') list = list.filter(o=>o.status!=='ready' && o.status!=='cancelled');
+  else if(odFilter==='new') list = list.filter(o=>o.status==='received');
+  else if(odFilter==='ready') list = list.filter(o=>o.status==='ready');
+  if(!list.length){ el.innerHTML = '<div class="empty">Hakuna oda hapa.</div>'; return; }
+  el.innerHTML = list.map(o=>`<div class="game-card" style="cursor:pointer;align-items:center;" onclick="odmOpen('${o.id}')">
+    <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;">${o.unreadAdmin?'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;"></span>':''}${escapeHtmlAdmin(o.title)}</div>
+    <div style="font-size:11.5px;color:var(--sub);margin-top:3px;">${escapeHtmlAdmin(o.username||'')} • ${OD_KIND[o.kind]||''} • ${odAgo(o.createdAt)}</div></div>
+    <span class="tag" style="color:${odStColor(o.status)};">${odStLabel(o.status)}</span></div>`).join('');
+}
+function odSetFilter(f){ odFilter = f; renderOdOrders(); }
+function odmOpen(id){
+  const o = odOrders.find(x=>x.id===id); if(!o) return;
+  odCur = id; odMsgs = [];
+  odmRender(o, false);
+  document.getElementById('odmWrap').style.display = 'flex';
+  if(o.unreadAdmin) db.collection('serviceOrders').doc(id).update({unreadAdmin:false}).catch(()=>{});
+  if(odMsgUnsub){ try{odMsgUnsub();}catch(e){} odMsgUnsub = null; }
+  odMsgUnsub = db.collection('serviceOrders').doc(id).collection('msgs').orderBy('t','asc').onSnapshot(q=>{
+    odMsgs = q.docs.map(d=>d.data()); odmDrawMsgs();
+  }, e=>console.warn(e));
+}
+function odmClose(){
+  document.getElementById('odmWrap').style.display = 'none'; odCur = null;
+  if(odMsgUnsub){ try{odMsgUnsub();}catch(e){} odMsgUnsub = null; }
+}
+function odmRender(o, keep){
+  const box = document.getElementById('odmBox'); if(!box) return;
+  const keepLink = keep && document.getElementById('odmLink') ? document.getElementById('odmLink').value : (o.link||'');
+  const keepNote = keep && document.getElementById('odmNote') ? document.getElementById('odmNote').value : (o.adminNote||'');
+  const keepMsg = keep && document.getElementById('odmMsg') ? document.getElementById('odmMsg').value : '';
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div><div style="font-size:17px;font-weight:800;">🎮 ${escapeHtmlAdmin(o.title)}</div>
+      <div style="font-size:12px;color:var(--sub);margin-top:3px;">${escapeHtmlAdmin(o.username||'')} • ${OD_KIND[o.kind]||''} • ${odAgo(o.createdAt)}</div></div>
+      <button class="btn btn-ghost" style="padding:6px 12px;" onclick="odmClose()">✕</button></div>
+    ${o.notes ? `<div style="background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:10px;font-size:12.5px;">📝 ${escapeHtmlAdmin(o.notes)}</div>` : ''}
+    <div style="font-size:12px;color:var(--sub);margin:12px 0 6px;">Hatua ya oda (mteja anaiona mara moja):</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">${OD_STATUS.map(s=>`<button class="btn ${o.status===s[0]?'btn-approve':'btn-ghost'}" style="padding:7px 11px;font-size:12px;" onclick="odSetStatus('${s[0]}')">${s[1]}</button>`).join('')}</div>
+    <label style="display:block;font-size:12px;color:var(--sub);margin:12px 0 5px;">Link ya game (lazima ianze na https://)</label>
+    <input type="text" id="odmLink" value="${escapeHtmlAdmin(keepLink)}" placeholder="https://...">
+    <label style="display:block;font-size:12px;color:var(--sub);margin:10px 0 5px;">Ujumbe mfupi kwa mteja (si lazima)</label>
+    <input type="text" id="odmNote" value="${escapeHtmlAdmin(keepNote)}" placeholder="mfano: Fungua na ufuate maelekezo ya kuseti">
+    <button class="btn btn-ghost" style="width:100%;margin-top:8px;" onclick="odSaveLink()">💾 Hifadhi link na ujumbe</button>
+    <div style="font-size:12px;color:var(--sub);margin:14px 0 6px;">💬 Mazungumzo</div>
+    <div id="odmChat" style="background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+    <div style="display:flex;gap:6px;margin-top:8px;"><input type="text" id="odmMsg" maxlength="500" value="${escapeHtmlAdmin(keepMsg)}" placeholder="Jibu mteja..." style="flex:1;" onkeydown="if(event.key==='Enter') odSendMsg()"><button class="btn btn-approve" style="padding:0 16px;" onclick="odSendMsg()">➤</button></div>`;
+  odmDrawMsgs();
+}
+function odmDrawMsgs(){
+  const c = document.getElementById('odmChat'); if(!c) return;
+  if(!odMsgs.length){ c.innerHTML = '<div class="empty" style="padding:10px;">Hakuna ujumbe bado.</div>'; return; }
+  c.innerHTML = odMsgs.map(m=>{
+    const me = m.by==='admin';
+    return `<div style="max-width:82%;padding:7px 10px;border-radius:12px;font-size:12.5px;line-height:1.4;white-space:pre-wrap;word-break:break-word;${me?'align-self:flex-end;background:#b9544e;color:#fff;':'align-self:flex-start;background:var(--panel);border:1px solid var(--line);'}">${escapeHtmlAdmin(m.text||'')}<div style="font-size:9px;opacity:.6;margin-top:2px;">${me?'Wewe':'Mteja'} • ${odAgo(m.t)}</div></div>`;
+  }).join('');
+  c.scrollTop = c.scrollHeight;
+}
+async function odSetStatus(st){
+  const o = odOrders.find(x=>x.id===odCur); if(!o) return;
+  const link = (document.getElementById('odmLink').value||'').trim();
+  if(st==='ready' && !/^https?:\/\//i.test(link)){ showToast('Weka link (https://...) kwanza kisha bonyeza Tayari.'); return; }
+  const upd = {status:st, updatedAt:Date.now(), unreadUser:true};
+  if(st==='ready'){ upd.link = link; upd.adminNote = (document.getElementById('odmNote').value||'').trim(); }
+  try{ await db.collection('serviceOrders').doc(odCur).update(upd); showToast('Hatua imebadilishwa ✓'); }
+  catch(e){ console.error(e); showToast('Imeshindwa: '+(e.code||e.message)); }
+}
+async function odSaveLink(){
+  if(!odCur) return;
+  const link = (document.getElementById('odmLink').value||'').trim();
+  if(link && !/^https?:\/\//i.test(link)){ showToast('Link lazima ianze na https://'); return; }
+  try{
+    await db.collection('serviceOrders').doc(odCur).update({link, adminNote:(document.getElementById('odmNote').value||'').trim(), updatedAt:Date.now(), unreadUser:true});
+    showToast('Imehifadhiwa ✓');
+  }catch(e){ console.error(e); showToast('Imeshindwa: '+(e.code||e.message)); }
+}
+async function odSendMsg(){
+  if(!odCur) return;
+  const inp = document.getElementById('odmMsg'), text = (inp.value||'').trim(); if(!text) return;
+  inp.value = '';
+  const now = Date.now(), ref = db.collection('serviceOrders').doc(odCur);
+  try{
+    const batch = db.batch();
+    batch.set(ref.collection('msgs').doc(), {by:'admin', uid:(adminAuth.currentUser||{}).uid||'', text:text.slice(0,500), t:now});
+    batch.update(ref, {lastMsgAt:now, lastBy:'admin', unreadUser:true, unreadAdmin:false, updatedAt:now});
+    await batch.commit();
+  }catch(e){ console.error(e); inp.value = text; showToast('Imeshindwa kutuma: '+(e.code||e.message)); }
+}
+
+// ---- Game za vifurushi ----
+let ogList = [], ogFilter = 'all', ogListening = false;
+const OG_TIER = {p2000:'Standard + Premium', p5000:'Premium tu', both:'Standard + Premium'};
+let ogLastMeta = '';
+function ogListen(){
+  if(ogListening) return; ogListening = true;
+  db.collection('orderGames').orderBy('createdAt','desc').limit(200).onSnapshot(snap=>{
+    ogList = snap.docs.map(d=>({id:d.id, ...d.data()})); renderOg();
+    const meta = {std: ogList.filter(g=>g.tier!=='p5000').length, total: ogList.length}, key = JSON.stringify(meta);
+    if(key !== ogLastMeta){ ogLastMeta = key; db.collection('orderMeta').doc('counts').set({...meta, t:Date.now()}).catch(e=>console.warn(e)); }
+  }, err=>{ console.error(err); ogListening = false; showToast('Imeshindwa kupakia game za vifurushi. Weka rules mpya kwenye Firebase.'); });
+}
+function renderOg(){
+  const f = document.getElementById('ogFilters'), el = document.getElementById('ogList'); if(!f || !el) return;
+  const chips = [['all','Zote ('+ogList.length+')'],['p2000','Standard ('+ogList.filter(g=>g.tier!=='p5000').length+')'],['p5000','Premium tu ('+ogList.filter(g=>g.tier==='p5000').length+')']];
+  f.innerHTML = chips.map(c=>`<button class="btn ${ogFilter===c[0]?'btn-approve':'btn-ghost'}" style="padding:6px 12px;font-size:12px;" onclick="ogFilter='${c[0]}';renderOg()">${c[1]}</button>`).join('');
+  const list = ogFilter==='all' ? ogList : ogList.filter(g=>ogFilter==='p5000' ? g.tier==='p5000' : g.tier!=='p5000');
+  if(!list.length){ el.innerHTML = '<div class="empty">Hakuna game hapa bado.</div>'; return; }
+  el.innerHTML = list.map(g=>`<div class="game-card" style="align-items:center;gap:8px;">
+    <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:13.5px;">${escapeHtmlAdmin(g.title)}</div>
+    <div style="font-size:11.5px;color:var(--sub);margin-top:3px;">Kifurushi: <b style="color:var(--text);">${OG_TIER[g.tier]||g.tier}</b>${g.note?' • '+escapeHtmlAdmin(g.note):''}</div></div>
+    <button class="btn btn-ghost" style="padding:6px 10px;font-size:11px;" onclick="ogTier('${g.id}')">🔁 Kifurushi</button>
+    <button class="btn btn-ghost" style="padding:6px 10px;font-size:11px;" onclick="ogLinkEdit('${g.id}')">🔗</button>
+    <button class="btn btn-reject" style="padding:6px 10px;font-size:11px;" onclick="ogDel('${g.id}')">🗑</button></div>`).join('');
+}
+async function ogAdd(){
+  const title = document.getElementById('ogTitle').value.trim(), tier = document.getElementById('ogTier').value;
+  const link = document.getElementById('ogLink').value.trim(), image = document.getElementById('ogImg').value.trim(), note = document.getElementById('ogNote').value.trim();
+  if(title.length < 2){ showToast('Andika jina la game.'); return; }
+  if(!/^https?:\/\//i.test(link)){ showToast('Weka link sahihi ya kupakua (https://...).'); return; }
+  if(image && !/^https?:\/\//i.test(image)){ showToast('Link ya picha si sahihi.'); return; }
+  const btn = document.getElementById('ogAdd'); btn.disabled = true;
+  try{
+    const ref = db.collection('orderGames').doc();
+    const batch = db.batch();
+    batch.set(ref, {title, tier, image, note, createdAt: Date.now()});
+    batch.set(db.collection('orderGameLinks').doc(ref.id), {link});
+    await batch.commit();
+    ['ogTitle','ogLink','ogImg','ogNote'].forEach(i=>document.getElementById(i).value='');
+    showToast('Game imewekwa ✓');
+  }catch(e){ console.error(e); showToast('Imeshindwa: '+(e.code||e.message)); }
+  btn.disabled = false;
+}
+async function ogTier(id){
+  const g = ogList.find(x=>x.id===id); if(!g) return;
+  const next = g.tier==='p5000' ? 'p2000' : 'p5000';
+  try{ await db.collection('orderGames').doc(id).update({tier:next}); showToast('Sasa: '+OG_TIER[next]); }catch(e){ console.error(e); showToast('Imeshindwa.'); }
+}
+async function ogLinkEdit(id){
+  try{
+    const d = await db.collection('orderGameLinks').doc(id).get();
+    const v = prompt('Link ya kupakua:', d.exists ? d.data().link : ''); if(v===null) return;
+    if(!/^https?:\/\//i.test(v.trim())){ showToast('Link si sahihi.'); return; }
+    await db.collection('orderGameLinks').doc(id).set({link:v.trim()}); showToast('Link imehifadhiwa ✓');
+  }catch(e){ console.error(e); showToast('Imeshindwa.'); }
+}
+async function ogDel(id){
+  const g = ogList.find(x=>x.id===id); if(!g || !confirm('Futa "'+g.title+'"?')) return;
+  try{ const b = db.batch(); b.delete(db.collection('orderGames').doc(id)); b.delete(db.collection('orderGameLinks').doc(id)); await b.commit(); showToast('Imefutwa.'); }
+  catch(e){ console.error(e); showToast('Imeshindwa.'); }
 }
 
 // ---- Darasa la Mumbi ----

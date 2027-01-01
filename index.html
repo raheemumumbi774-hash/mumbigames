@@ -2030,6 +2030,146 @@ html.mg-web{zoom:.92;}
   .gs-chip{white-space:nowrap;}
   .gs-chip b{color:#22c55e;font-size:13px;}
   .gs-chip .gs-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:0 0 8px;animation:gsPulse 1.2s ease-in-out infinite;}
+
+  .od-navdot{display:none;position:absolute;top:-2px;right:3px;width:9px;height:9px;border-radius:50%;background:#22c55e;border:1.5px solid var(--bg);animation:plDot 1.5s ease-in-out infinite;}
+  .tv-item .si-icon{box-shadow:0 0 10px rgba(255,45,70,.55);animation:tvGlow 1.8s ease-in-out infinite;}
+  .tv-item .nav-live{position:static;display:none;margin-left:7px;vertical-align:middle;}
+  @keyframes tvGlow{0%,100%{box-shadow:0 0 6px rgba(255,45,70,.35);}50%{box-shadow:0 0 18px rgba(255,45,70,.85);}}
+  .od-timepill{flex:none;font-size:11px;font-weight:800;padding:7px 11px;border-radius:14px;background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.4);cursor:pointer;white-space:nowrap;margin-left:8px;}
+  .od-timepill.off{background:rgba(251,191,36,.14);color:#fbbf24;border-color:rgba(251,191,36,.4);}
+  .od-timepill.low{background:rgba(239,68,68,.16);color:#f87171;border-color:rgba(239,68,68,.45);animation:plDot 1.5s ease-in-out infinite;}
+  .od-ring{width:132px;height:132px;border-radius:50%;margin:6px auto 10px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .od-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel);}
+  .od-ring>div{position:relative;text-align:center;line-height:1.15;}
+  .od-ring b{display:block;font-size:26px;font-weight:800;}
+  .od-ring small{font-size:10.5px;color:var(--sub);}
+  .od-dates{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--sub);margin:4px 0 12px;}
+  .od-dates b{display:block;color:var(--text);font-size:12px;margin-top:2px;}
+  .od-mini{display:flex;align-items:center;gap:10px;border-radius:16px;padding:10px 12px;margin-bottom:8px;color:#fff;background:linear-gradient(135deg,#0f766e,#16a34a);}
+  .od-mini.p5{background:linear-gradient(135deg,#7c2d12,#d97706);}
+  .od-mybtn{border:none;background:#fff;color:#14532d;font-weight:800;font-size:11.5px;padding:8px 12px;border-radius:12px;cursor:pointer;}
+  .od-mini.p5 .od-mybtn{color:#92400e;}
+  .od-hero{border-radius:20px;padding:14px 14px 12px;margin-bottom:6px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0f766e,#16a34a 60%,#22c55e);box-shadow:0 8px 24px rgba(22,163,74,.25);}
+  .od-hero.p5{background:linear-gradient(135deg,#7c2d12,#d97706 55%,#fbbf24);box-shadow:0 8px 24px rgba(217,119,6,.3);}
+  .od-hero-top{display:flex;justify-content:space-between;align-items:center;}
+  .od-badge{font-size:11px;font-weight:800;letter-spacing:.6px;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:12px;}
+  .od-hero-more{font-size:11px;opacity:.9;}
+  .od-hero-time{font-size:24px;font-weight:800;margin:10px 0 8px;}
+  .od-hero-time small{font-size:12px;font-weight:600;opacity:.85;}
+  .od-bar{height:7px;border-radius:5px;background:rgba(0,0,0,.28);overflow:hidden;}
+  .od-bar i{display:block;height:100%;border-radius:5px;background:#fff;}
+  .od-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 2px;}
+  .od-stats div{background:rgba(0,0,0,.22);border-radius:12px;padding:7px 4px;text-align:center;font-size:10.5px;}
+  .od-stats b{display:block;font-size:17px;}
+  .od-hero-btns{display:flex;gap:8px;margin-top:10px;}
+  .od-hero-btns .od-btn{flex:1;background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.3);padding:9px;font-size:12px;}
+  .od-hero-btns .od-btn.up{background:#fff;color:#92400e;border:none;}
+  .od-chips{display:flex;gap:7px;margin:0 0 10px;overflow-x:auto;}
+  .od-fc{flex:none;font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--sub);cursor:pointer;}
+  .od-fc.on{background:var(--lime);border-color:transparent;color:#fff;}
+  .od-up{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(239,68,68,.12));border:1px solid rgba(251,191,36,.5);border-radius:16px;padding:12px 14px;margin:6px 0 4px;cursor:pointer;}
+  .od-up b{display:block;font-size:13px;color:#fbbf24;}
+  .od-up span{font-size:11px;color:var(--sub);}
+  .od-up i{font-style:normal;font-size:22px;color:#fbbf24;}
+  .od-paywall{text-align:center;padding:22px 14px 16px;}
+  .od-lockic{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:30px;background:radial-gradient(circle,rgba(251,191,36,.25),transparent 70%);border:1px solid rgba(251,191,36,.4);}
+  .od-plan .od-pn{font-size:14px;font-weight:800;}
+  .od-plan ul{list-style:none;padding:0;margin:8px 0 4px;text-align:left;font-size:11px;color:var(--sub);}
+  .od-plan li:before{content:"✓ ";color:#4ade80;font-weight:800;}
+  .od-plan li{margin:3px 0;}
+  .od-sec small{margin-left:6px;}
+  .od-pass.p5{border-color:rgba(251,191,36,.6);}
+  .od-tier{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:9px;background:rgba(34,197,94,.18);color:#4ade80;margin-left:6px;}
+  .od-tier.p5{background:rgba(251,191,36,.2);color:#fbbf24;}
+  .od-plan .od-cnt{display:block;font-size:10.5px;color:#4ade80;margin-top:3px;font-weight:700;}
+  .od-gm{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px;}
+  .od-gm.lock{opacity:.6;}
+  .od-gm .od-th{width:46px;height:46px;border-radius:10px;background:var(--line);flex:none;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;}
+  .od-gm .od-th img{width:100%;height:100%;object-fit:cover;}
+  .od-gm .od-mid{flex:1;min-width:0;}
+  .od-gm .od-gn{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .od-gm .od-gs{font-size:10.5px;color:var(--sub);margin-top:2px;}
+  .od-gm .od-got{color:#4ade80;font-weight:800;}
+  .od-gm .od-new{background:#ef4444;color:#fff;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:6px;margin-left:5px;vertical-align:middle;}
+  .od-gm .od-btn{padding:7px 11px;font-size:11px;flex:none;}
+  /* ===== MG-ODA: Huduma ya Oda ===== */
+  #odaView{display:none;flex-direction:column;min-height:100vh;position:relative;overflow:hidden;background:var(--bg);}
+  .od-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(110% 55% at 50% -8%,rgba(34,197,94,.16),transparent 62%),radial-gradient(90% 50% at 100% 30%,rgba(212,117,111,.14),transparent 60%);}
+  #odaView>.chat-header,#odaView>.od-body{position:relative;z-index:1;}
+  .od-body{padding:12px 14px 110px;}
+  .od-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:12px;}
+  .od-pass{display:flex;align-items:center;gap:11px;}
+  .od-pass .od-pi{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;background:rgba(255,255,255,.06);}
+  .od-pass.on{border-color:rgba(34,197,94,.45);background:linear-gradient(135deg,rgba(34,197,94,.12),var(--panel));}
+  .od-pass.on .od-pi{background:rgba(34,197,94,.2);}
+  .od-pass.wait{border-color:rgba(245,158,11,.5);background:linear-gradient(135deg,rgba(245,158,11,.12),var(--panel));}
+  .od-pass.bad{border-color:rgba(239,68,68,.5);}
+  .od-pt{font-size:13px;font-weight:800;line-height:1.25;}
+  .od-ps{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4;}
+  .od-sec{font-size:12.5px;font-weight:800;margin:16px 2px 8px;display:flex;align-items:center;gap:6px;}
+  .od-sec small{font-weight:500;color:var(--sub);font-size:10.5px;}
+  .od-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .od-plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;position:relative;transition:transform .15s,border-color .2s;}
+  .od-plan:active{transform:scale(.97);}
+  .od-plan.best{border-color:rgba(212,117,111,.7);background:linear-gradient(160deg,rgba(212,117,111,.16),var(--panel));}
+  .od-plan .od-tag{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#d4756f;color:#fff;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;}
+  .od-plan b{display:block;font-size:13px;}
+  .od-plan .od-pr{font-size:18px;font-weight:800;margin:6px 0 2px;color:#ff9a93;}
+  .od-plan small{font-size:10.5px;color:var(--sub);}
+  .od-btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,#d4756f,#b9544e);}
+  .od-btn.g{background:linear-gradient(135deg,#22c55e,#15803d);}
+  .od-btn.ghost{background:var(--panel-2);color:var(--text);border:1px solid var(--line);}
+  .od-btn[disabled]{opacity:.5;}
+  .od-btn.full{width:100%;}
+  .od-note{font-size:10.5px;color:var(--sub);margin-top:8px;line-height:1.45;}
+  .od-how{display:flex;gap:6px;margin:2px 0 4px;}
+  .od-how div{flex:1;text-align:center;font-size:10px;color:var(--sub);line-height:1.3;}
+  .od-how i{display:block;font-style:normal;font-size:17px;margin-bottom:3px;}
+  .od-ord{display:flex;align-items:center;gap:10px;cursor:pointer;position:relative;}
+  .od-ord .od-oi{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;}
+  .od-ord .od-on{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .od-ord .od-os{font-size:10.5px;color:var(--sub);margin-top:2px;}
+  .od-ord .od-mid{flex:1;min-width:0;}
+  .od-chip{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;background:rgba(99,132,255,.18);color:#9db4ff;}
+  .od-chip.s-searching{background:rgba(245,158,11,.18);color:#fbbf24;}
+  .od-chip.s-preparing{background:rgba(168,85,247,.2);color:#c4a1ff;}
+  .od-chip.s-ready{background:rgba(34,197,94,.2);color:#4ade80;}
+  .od-chip.s-cancelled{background:rgba(239,68,68,.18);color:#f87171;}
+  .od-ud{width:9px;height:9px;border-radius:50%;background:#22c55e;position:absolute;top:10px;right:10px;animation:plDot 1.5s ease-in-out infinite;}
+  .od-empty{text-align:center;color:var(--sub);font-size:11.5px;padding:18px 10px;line-height:1.5;}
+  .od-md{max-width:440px;width:100%;}
+  .od-md h3{margin:0 0 4px;font-size:15px;}
+  .od-md .od-sub{font-size:11px;color:var(--sub);margin-bottom:10px;line-height:1.45;}
+  .od-md label{display:block;font-size:11px;color:var(--sub);margin:10px 0 5px;font-weight:700;}
+  .od-md input,.od-md select,.od-md textarea{width:100%;box-sizing:border-box;background:var(--panel-2);border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:10px;font-size:13px;font-family:inherit;}
+  .od-md textarea{min-height:70px;resize:vertical;}
+  .od-pay{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin:8px 0;}
+  .od-pay div{display:flex;justify-content:space-between;padding:7px 0;font-size:12px;border-bottom:1px solid var(--line);}
+  .od-pay div:last-child{border:0;}
+  .od-pay b{color:var(--text);}
+  .od-steps{display:flex;align-items:flex-start;margin:10px 0 12px;}
+  .od-stp{flex:1;text-align:center;position:relative;font-size:9.5px;color:var(--sub);line-height:1.25;}
+  .od-stp::before{content:"";position:absolute;top:10px;left:-50%;width:100%;height:2px;background:var(--line);z-index:0;}
+  .od-stp:first-child::before{display:none;}
+  .od-stp i{position:relative;z-index:1;display:flex;width:22px;height:22px;margin:0 auto 4px;border-radius:50%;background:var(--panel-2);border:2px solid var(--line);align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:800;}
+  .od-stp.done{color:var(--text);}
+  .od-stp.done i{background:#22c55e;border-color:#22c55e;color:#fff;}
+  .od-stp.done::before{background:#22c55e;}
+  .od-stp.cur i{box-shadow:0 0 0 4px rgba(34,197,94,.22);}
+  .od-ready{background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(34,197,94,.06));border:1px solid rgba(34,197,94,.5);border-radius:14px;padding:11px 12px;margin-bottom:10px;}
+  .od-ready a{display:block;text-align:center;text-decoration:none;margin-top:8px;}
+  .od-chat{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:8px;max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;}
+  .od-m{max-width:82%;padding:7px 10px;border-radius:12px;font-size:12px;line-height:1.4;word-break:break-word;white-space:pre-wrap;}
+  .od-m small{display:block;font-size:9px;opacity:.6;margin-top:2px;}
+  .od-m.me{align-self:flex-end;background:#b9544e;color:#fff;border-bottom-right-radius:4px;}
+  .od-m.ad{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px;}
+  .od-send{display:flex;gap:6px;margin-top:8px;}
+  .od-send input{flex:1;}
+  .od-send button{flex:none;padding:0 16px;}
+  .qa-btn.qa-oda{background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;border:none;}
+  .qa-btn.qa-oda .qa-badge{background:#22c55e;animation:plDot 1.5s ease-in-out infinite;}
+  #odToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);background:rgba(20,26,38,.96);color:#fff;border:1px solid var(--line);padding:9px 15px;border-radius:999px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:400;max-width:90vw;text-align:center;}
+  #odToast.on{opacity:1;transform:translate(-50%,0);}
 </style>
 </head>
 <body>
@@ -2077,7 +2217,7 @@ html.mg-web{zoom:.92;}
   <div class="qa-btn qa-play" onclick="showPlay()"><span class="qa-badge" id="qaBadgePlay"></span><div class="qa-ic">🎮</div><span id="qaPlayLbl">Cheza Online</span></div>
   <div class="qa-btn qa-kura" onclick="showTournaments()"><div class="qa-ic">🏆</div><span data-i18n="qa_tourn">Tournament</span></div>
   <a class="qa-btn qa-youtube" href="https://youtube.com/@mumbi_gaming" target="_blank" onclick="markSocialSeen('youtube')"><span class="qa-badge" id="qaBadgeYoutube"></span><div class="qa-ic"><svg class="qa-logo" viewBox="0 0 24 24" fill="#fff"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div><span data-i18n="qa_youtube">YouTube</span></a>
-  </div>
+    </div>
 
 
 <div class="overlay" id="earnTokensOverlay" onclick="if(event.target===this) closeEarnTokens()">
@@ -2122,7 +2262,7 @@ html.mg-web{zoom:.92;}
   <a class="mf-mail" href="mailto:raheemmumbi374@gmail.com">raheemmumbi374@gmail.com</a>
   <div class="mf-help" id="mfHelp" onclick="toggleHelp()">Help Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="mf-helpbody" id="mfHelpBody"></div>
-  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2026.12.29-b</div></div>
+  <div class="mg-copy"><span class="mg-cp">© <span id="mgCopyYear">2026</span> mumbigames</span><div style="font-size:9px;opacity:.45;margin-top:4px;letter-spacing:.5px;">v2027.01.01-g</div></div>
 </div>
 <div class="overlay" id="legalOverlay" onclick="if(event.target===this) closeLegal()">
   <div class="modal" style="max-width:480px;">
@@ -2692,6 +2832,15 @@ html.mg-web{zoom:.92;}
       <div class="si-arrow">›</div>
     </div>
 
+    <div class="settings-item acad-item tv-item" onclick="mgGoTV()">
+      <div class="si-icon si-tile" style="background:linear-gradient(135deg,#ff2d46,#ff7a45);color:#fff;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5l4 3 4-3"/><rect x="3" y="7" width="18" height="13" rx="4"/></svg></div>
+      <div class="si-text">
+        <div class="si-title"><span data-i18n="nav_tv">TV</span><span class="nav-live" id="tvLiveBadge">LIVE</span></div>
+        <div class="si-sub" data-i18n="tv_menu_sub">Angalia TV na channel za moja kwa moja</div>
+      </div>
+      <div class="si-arrow">›</div>
+    </div>
+
     <div class="settings-item" onclick="clearCache()">
       <div class="si-icon si-tile t-clear"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 4.6l-6.2 6.2"/><path d="M14 10.6l-1.4-1.4c-.8-.8-2-.8-2.8 0L6.5 12.5c-.8.8-.8 2 0 2.8L9 17.8"/><path d="M9 17.8L4 20l1.5-5.2"/><path d="M9.2 17.6l3-3.3M6.6 14.9l3-3.3"/></svg></div>
       <div class="si-text">
@@ -3038,7 +3187,7 @@ html.mg-web{zoom:.92;}
   <div class="nav-item active" id="navHome" onclick="showHome()"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7.5L21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></div><span data-i18n="nav_home">Home</span></div>
   <div class="nav-item" id="navChat" onclick="showChat()"><div class="ic" style="position:relative;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span class="nav-badge" id="chatUnreadBadge">0</span></div><span data-i18n="nav_chat">Chat</span></div>
   <div class="nav-item nav-center" id="navGames" onclick="mgGoDuka()"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5c0-1.2.4-2.3 1-3.3l.6-1c.2-.3.5-.5.9-.5h10c.4 0 .7.2.9.5l.6 1c.6 1 1 2.1 1 3.3"/><path d="M4.5 9.5c1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0 1.1 1 2.9 1 4 0"/><path d="M5.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M9.5 14c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5"/></svg></div><span data-i18n="nav_duka">Duka</span></div>
-  <div class="nav-item" id="navTV" onclick="mgGoTV()"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5l4 3 4-3"/><rect x="3" y="7" width="18" height="13" rx="4"/></svg><span class="nav-live" id="tvLiveBadge">LIVE</span></div><span data-i18n="nav_tv">TV</span></div>
+  <div class="nav-item" id="navOda" onclick="showOda()"><div class="ic" style="position:relative;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M8.5 10.5l1.2 1.2 2-2.2"/><path d="M13.5 11h2.5"/><path d="M8.5 16l1.2 1.2 2-2.2"/><path d="M13.5 16.5H16"/></svg><span class="od-navdot" id="qaBadgeOda"></span></div><span id="qaOdaLbl">Oda</span></div>
   <div class="nav-item" id="navMe" onclick="showProfile()"><div class="ic"><img id="navMeImg" class="nav-av" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><span class="nav-dot" id="navMeDot"></span></div><span data-i18n="nav_me">Me</span></div>
 </div>
 
@@ -4972,8 +5121,8 @@ E(['mumbigames ni nini','app hii','kuhusu app','about app','what is mumbigames',
  ['**mumbigames** ni app ya wachezaji wa Tanzania 🇹🇿 na Afrika Mashariki yenye:\n🎮 Games za kudownload (bure na za kulipia) pamoja na emulator na maelekezo ya kuseti\n🛍️ Duka la vifaa vya games (wachezaji wanauza/kununua)\n🏆 Tournament za kujiunga au kuunda\n📺 TV — channel za YouTube, movie na muziki ndani ya app\n🪙 Token za bure kwa kutazama tangazo\n💬 Chat ya jamii + msaada wa admin\n🤖 Mimi — Mumbigames AI, msaidizi wako\n\nMmiliki ni Mumbi. Niulize sehemu yoyote nikueleze kwa undani!'],
  ['**mumbigames** is an app for gamers in Tanzania 🇹🇿 and East Africa with:\n🎮 Games to download (free and paid) plus emulators and setup guides\n🛍️ A gear shop (players buy/sell)\n🏆 Tournaments to join or create\n📺 TV — YouTube channels, movies and music inside the app\n🪙 Free tokens for watching ads\n💬 Community chat + admin support\n🤖 Me — Mumbigames AI, your assistant\n\nThe owner is Mumbi. Ask me about any section and I\'ll explain in detail!']);
 E(['nawezaje kutumia','jinsi ya kutumia app','how to use the app','how to use this app','mwongozo','tour','sehemu za app','kurasa','sehemu gani','app inavyofanya kazi','how does the app work','menu ya chini','bottom menu','navigation','ramani ya app'],
- ['🗺️ Muundo wa app:\n**Menu ya chini:** 🏠 Home · 💬 Chat · 🛍️ Duka (katikati) · 📺 TV · ☺ Me (Profile)\n**Juu ya Home:** nembo, 🎁 boksi la Tangazo (Pata Token), 🪙 token balance, 🔔 kengele ya mabadiliko, ☰ Settings\n**Chini ya banner:** vitufe vya TikTok, Tournament, YouTube\n**Orodha ya games:** tafuta kwa jina, chuja Zote/Bure/Kulipia/Offline\n🤖 Mimi niko kwenye robot ndogo inayoelea kwenye Home — unaweza kunisogeza popote.\n\nNikueleze sehemu gani kwa undani?'],
- ['🗺️ App layout:\n**Bottom menu:** 🏠 Home · 💬 Chat · 🛍️ Shop (center) · 📺 TV · ☺ Me (Profile)\n**Top of Home:** logo, 🎁 Ads gift box (Earn Tokens), 🪙 token balance, 🔔 updates bell, ☰ Settings\n**Under the banner:** TikTok, Tournament, YouTube buttons\n**Game list:** search by name, filter All/Free/Paid/Offline\n🤖 I\'m the small floating robot on Home — you can drag me anywhere.\n\nWhich section should I explain in detail?']);
+ ['🗺️ Muundo wa app:\n**Menu ya chini:** 🏠 Home · 💬 Chat · 🛍️ Duka (katikati) · 📦 Oda · ☺ Me (Profile)\n**Juu ya Home:** nembo, 🎁 boksi la Tangazo (Pata Token), 🪙 token balance, 🔔 kengele ya mabadiliko, ☰ Settings\n**Chini ya banner:** vitufe vya TikTok, Tournament, YouTube\n**Orodha ya games:** tafuta kwa jina, chuja Zote/Bure/Kulipia/Offline\n🤖 Mimi niko kwenye robot ndogo inayoelea kwenye Home — unaweza kunisogeza popote.\n\nNikueleze sehemu gani kwa undani?'],
+ ['🗺️ App layout:\n**Bottom menu:** 🏠 Home · 💬 Chat · 🛍️ Shop (center) · 📦 Oda · ☺ Me (Profile)\n**Top of Home:** logo, 🎁 Ads gift box (Earn Tokens), 🪙 token balance, 🔔 updates bell, ☰ Settings\n**Under the banner:** TikTok, Tournament, YouTube buttons\n**Game list:** search by name, filter All/Free/Paid/Offline\n🤖 I\'m the small floating robot on Home — you can drag me anywhere.\n\nWhich section should I explain in detail?']);
 E(['tafuta','search','sitaoni game','sipati game','searchbar','kutafuta game','chuja','filter','vichupo','zote bure kulipia','offline games'],
  ['🔍 Kutafuta game: tumia kisanduku cha **"Tafuta games..."** juu ya orodha kwenye Home — andika jina (hata sehemu ya jina). Chini yake kuna vichupo vya kuchuja: **Zote / Bure / Kulipia / Offline**. Au niambie tu jina la game hapa nikutafutie na kukufungulia moja kwa moja!'],
  ['🔍 To find a game: use the **"Search games..."** box above the list on Home — type the name (even part of it). Below it are filter tabs: **All / Free / Paid / Offline**. Or just tell me the game\'s name here and I\'ll find and open it for you!']);
@@ -5569,8 +5718,8 @@ let chatName = localStorage.getItem('mg-chat-name') || '';
 let myChatPhotoURL = ''; // picha ya profile ya mtumiaji aliyeingia, inatumwa na kila ujumbe wake
 let chatUnsub = null;
 
-const ALL_VIEWS = ['academyView','homeView','chatView','dukaView','settingsView','profileView','myDownloadsView','aiView','tvView','tournamentView','tournDetailView','playView'];
-const ALL_NAVS = ['navHome','navChat','navGames','navTV','navMe'];
+const ALL_VIEWS = ['academyView','homeView','chatView','dukaView','settingsView','profileView','myDownloadsView','aiView','tvView','tournamentView','tournDetailView','playView','odaView'];
+const ALL_NAVS = ['navHome','navChat','navGames','navOda','navMe'];
 function hideAllViews(){
   if(tournDetailUnsub){ tournDetailUnsub(); tournDetailUnsub = null; }
   ALL_VIEWS.forEach(id=>{
@@ -8872,7 +9021,6 @@ setInterval(()=>{ try{ tvRender(); }catch(e){} }, 60000);       // alama ya Live
 function showTV(){
   hideAllViews();
   document.getElementById('tvView').style.display = 'flex';
-  document.getElementById('navTV').classList.add('active');
   updateAiFab();
   loadTvChannels();
 }
@@ -9713,7 +9861,7 @@ async function sendMsg(){
 // ---- Settings: Theme + Language ----
 const TRANSLATIONS = {
   sw: {
-    nav_tv:'TV', tvp_bright:'Mwanga', tvp_vol:'Sauti', tvp_full:'Full screen', tvp_refresh:'Refresh', tv_soon:'Karibuni', tv_title:'Mumbigames TV', tv_sub:'Tunaandaa kitu kizuri hapa. Endelea kuwa nasi!',
+    nav_tv:'TV', tv_menu_sub:'Angalia TV na channel za moja kwa moja', tvp_bright:'Mwanga', tvp_vol:'Sauti', tvp_full:'Full screen', tvp_refresh:'Refresh', tv_soon:'Karibuni', tv_title:'Mumbigames TV', tv_sub:'Tunaandaa kitu kizuri hapa. Endelea kuwa nasi!',
     md_title:'Maktaba Yangu', md_sub:'Games ulizodownload', md_games_lbl:'games', md_open_hint:'Gusa kuona ›',
     md_search_ph:'Tafuta game uliyodownload...', md_f_all:'Zote', md_f_week:'Wiki hii', md_f_month:'Mwezi huu', md_f_many:'Zilizorudiwa',
     about_fb:'Facebook', about_support_short:'Msaada / changamoto', about_tap:'', about_title:'Kuhusu Mumbigames',
@@ -9811,7 +9959,7 @@ const TRANSLATIONS = {
     tourn_f_photo:'Picha ya Tournament (hiari)', tourn_f_photo_pick:'Chagua picha kutoka simu yako'
   },
   en: {
-    nav_tv:'TV', tvp_bright:'Brightness', tvp_vol:'Volume', tvp_full:'Full screen', tvp_refresh:'Refresh', tv_soon:'Coming Soon', tv_title:'Mumbigames TV', tv_sub:"We're cooking up something great here. Stay tuned!",
+    nav_tv:'TV', tv_menu_sub:'Watch TV and live channels', tvp_bright:'Brightness', tvp_vol:'Volume', tvp_full:'Full screen', tvp_refresh:'Refresh', tv_soon:'Coming Soon', tv_title:'Mumbigames TV', tv_sub:"We're cooking up something great here. Stay tuned!",
     md_title:'My Library', md_sub:'Games you downloaded', md_games_lbl:'games', md_open_hint:'Tap to view ›',
     md_search_ph:'Search your downloaded games...', md_f_all:'All', md_f_week:'This week', md_f_month:'This month', md_f_many:'Re-downloaded',
     about_fb:'Facebook', about_support_short:'Help / issues', about_tap:'', about_title:'About Mumbigames',
@@ -12883,6 +13031,478 @@ if(window.__mgDeepLinkTournId){ window.__tnInvite = true; setTimeout(function(){
   setTimeout(function(){ lastChk = Date.now(); checkNew(); }, 2500);
 
   labels(); setInterval(labels, 3000);
+})();
+</script>
+
+<!-- ===== MG-ODA: Huduma ya Oda ===== -->
+<div id="odaView">
+  <div class="od-bg" aria-hidden="true"></div>
+  <div class="chat-header">
+    <div class="back" onclick="showHome()">←</div>
+    <div style="flex:1;">
+      <div class="title" id="odTitle">📦 Huduma ya Oda</div>
+      <div class="sub" id="odSub"></div>
+    </div>
+    <div class="od-timepill" id="odTimePill" onclick="odMyPass()"></div>
+  </div>
+  <div class="od-body" id="odBody"></div>
+</div>
+
+<div class="overlay" id="odMyOv" onclick="if(event.target===this) odClose('odMyOv')">
+  <div class="modal od-md" id="odMyBox"></div>
+</div>
+<div class="overlay" id="odPayOv" onclick="if(event.target===this) odClose('odPayOv')">
+  <div class="modal od-md" id="odPayBox"></div>
+</div>
+<div class="overlay" id="odNewOv" onclick="if(event.target===this) odClose('odNewOv')">
+  <div class="modal od-md" id="odNewBox"></div>
+</div>
+<div class="overlay" id="odOrdOv" onclick="if(event.target===this) odCloseOrder()">
+  <div class="modal od-md" id="odOrdBox"></div>
+</div>
+<div id="odToast"></div>
+
+<script>
+/* MG-ODA: Huduma ya Oda — kifurushi (wiki/mwezi) + kuagiza game mpya + mazungumzo na admin. */
+(function(){
+  var PLANS = {
+    week:    {days:7,  price:2000, tier:'p2000', sw:'Standard (Wiki 1)',  en:'Standard (1 Week)'},
+    month:   {days:30, price:5000, tier:'p5000', sw:'Premium (Mwezi 1)',  en:'Premium (1 Month)'},
+    upgrade: {days:0,  price:3000, tier:'p5000', sw:'Kupandisha kwenda Premium', en:'Upgrade to Premium'}
+  };
+  var PAY = {net:'Tigo Pesa', num:'0703504270', shown:'0703 504 270', name:'Josh Abdallahman'};
+  var MAX_OPEN = 3;
+  var STEPS = ['received','searching','preparing','ready'];
+  var KINDS = [
+    {v:'android', sw:'Android (APK / OBB / DATA)', en:'Android (APK / OBB / DATA)'},
+    {v:'pc',      sw:'PC (Winlator / GameHub)',     en:'PC (Winlator / GameHub)'},
+    {v:'emu',     sw:'Emulator (PS2, PSP, n.k.)',   en:'Emulator (PS2, PSP, etc.)'},
+    {v:'idk',     sw:'Sijui / yoyote',              en:'Not sure / any'}
+  ];
+  var S = {uid:null, uname:'', pass:null, reqs:[], orders:[], ready:{pass:false,reqs:false,ord:false},
+           unsubs:[], meta:null, games:[], got:{}, prevSeen:0, cur:null, msgUnsub:null, msgs:[], tick:null, toastT:null, busy:false};
+
+  function $(i){ return document.getElementById(i); }
+  function T(a,b){ try{ return tvT(a,b); }catch(e){ return a; } }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function toast(m){ var t=$('odToast'); if(!t) return; t.textContent=m; t.classList.add('on'); clearTimeout(S.toastT); S.toastT=setTimeout(function(){ t.classList.remove('on'); },3000); }
+  function money(n){ return 'TZS ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function ago(t){
+    var s = Math.max(0, Math.floor((Date.now()-(t||0))/1000));
+    if(s < 60) return T('sasa hivi','just now');
+    var m = Math.floor(s/60); if(m < 60) return T('dk '+m+' zilizopita', m+' min ago');
+    var h = Math.floor(m/60); if(h < 24) return T('saa '+h+' zilizopita', h+' h ago');
+    var d = Math.floor(h/24); return T('siku '+d+' zilizopita', d+' d ago');
+  }
+  function left(ms){
+    var m = Math.max(0, Math.floor(ms/60000)), d = Math.floor(m/1440), h = Math.floor((m%1440)/60), mm = m%60;
+    if(d > 0) return T('siku '+d+' saa '+h, d+' d '+h+' h');
+    if(h > 0) return T('saa '+h+' dk '+mm, h+' h '+mm+' m');
+    return T('dk '+mm, mm+' min');
+  }
+  function planName(p){ var x = PLANS[p]; return x ? T(x.sw, x.en) : String(p||''); }
+  function stLabel(s){
+    return ({received:T('Imepokelewa','Received'), searching:T('Inatafutwa','Searching'),
+             preparing:T('Inaandaliwa','Preparing'), ready:T('Tayari ✓','Ready ✓'), cancelled:T('Imesitishwa','Cancelled')})[s] || s;
+  }
+  function passTier(){ if(!S.pass) return ''; return S.pass.tier || (S.pass.plan==='month' ? 'p5000' : 'p2000'); }
+  function canGet(g){ return passActive() && (g.tier !== 'p5000' || passTier() === 'p5000'); }
+  function gamesOf(t){ return t === 'p5000' ? S.games : S.games.filter(function(g){ return g.tier !== 'p5000'; }); }
+  function cnt(t){ if(passActive()) return gamesOf(t).length; var m = S.meta; return m ? (t === 'p5000' ? (m.total||0) : (m.std||0)) : 0; }
+  function tierName(t){ return t === 'p5000' ? 'Premium' : 'Standard'; }
+  function premOnly(){ return S.games.filter(function(g){ return g.tier === 'p5000'; }); }
+  function passActive(){ return !!(S.pass && S.pass.expiresAt > Date.now()); }
+  function openCount(){ return S.orders.filter(function(o){ return o.status !== 'ready' && o.status !== 'cancelled'; }).length; }
+  function lastReq(){ return S.reqs.length ? S.reqs[0] : null; }
+  function isViewOpen(){ var v=$('odaView'); return !!(v && v.style.display === 'flex'); }
+
+  /* ---------- Kitone (dot) kwenye kitufe cha Home ---------- */
+  function setBadge(on){ var e=$('qaBadgeOda'); if(e) e.style.display = on ? 'block' : 'none'; }
+  function passSeenKey(){ return 'mg-oda-pass-' + (S.uid||''); }
+  function recomputeBadge(){
+    var un = S.orders.some(function(o){ return o.unreadUser; });
+    var ps = false;
+    try{ ps = !!(S.pass && S.pass.grantedAt && String(S.pass.grantedAt) !== localStorage.getItem(passSeenKey())); }catch(e){}
+    setBadge(un || ps);
+  }
+  function markPassSeen(){ try{ if(S.pass && S.pass.grantedAt) localStorage.setItem(passSeenKey(), String(S.pass.grantedAt)); }catch(e){} recomputeBadge(); }
+
+  /* ---------- Kusikiliza data ---------- */
+  function stopAll(){
+    S.unsubs.forEach(function(u){ try{u();}catch(e){} }); S.unsubs = [];
+    S.pass = null; S.reqs = []; S.orders = []; S.got = {}; S.games = [];
+  }
+  function startListen(){
+    var u = auth.currentUser;
+    if(!u){ if(S.uid){ stopAll(); S.uid = null; } return false; }
+    if(S.uid === u.uid && S.unsubs.length) return true;
+    stopAll(); S.uid = u.uid;
+    db.collection('users').doc(u.uid).get().then(function(d){ S.uname = (d.exists && d.data().username) || (u.displayName||''); }).catch(function(){});
+    S.unsubs.push(db.collection('orderMeta').doc('counts').onSnapshot(function(d){
+      S.meta = d.exists ? d.data() : null; if(isViewOpen()) render();
+    }, function(e){ console.warn('oda meta', e); }));
+    S.unsubs.push(db.collection('orderGames').orderBy('createdAt','desc').limit(150).onSnapshot(function(q){
+      S.games = q.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; });
+      if(isViewOpen()) render();
+    }, function(e){ console.warn('oda games', e); }));
+    S.unsubs.push(db.collection('orderGot').where('uid','==',u.uid).onSnapshot(function(q){
+      var m = {}; q.docs.forEach(function(d){ var x=d.data(); m[x.gid] = x.t||1; }); S.got = m;
+      if(isViewOpen()) render();
+    }, function(e){ console.warn('oda got', e); }));
+    S.unsubs.push(db.collection('orderPasses').doc(u.uid).onSnapshot(function(d){
+      S.pass = d.exists ? d.data() : null; labels(); recomputeBadge(); if(isViewOpen()){ if(S.pass) markPassSeen(); render(); }
+    }, function(e){ console.warn('oda pass', e); }));
+    S.unsubs.push(db.collection('passRequests').where('uid','==',u.uid).onSnapshot(function(q){
+      S.reqs = q.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
+      if(isViewOpen()) render();
+    }, function(e){ console.warn('oda reqs', e); }));
+    S.unsubs.push(db.collection('serviceOrders').where('uid','==',u.uid).onSnapshot(function(q){
+      S.orders = q.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
+      recomputeBadge(); if(isViewOpen()) render();
+      if(S.cur){ var o = S.orders.filter(function(x){ return x.id===S.cur; })[0]; if(o) renderOrder(o); }
+    }, function(e){ console.warn('oda orders', e); }));
+    return true;
+  }
+
+  /* ---------- Maandishi ya juu ---------- */
+  function labels(){
+    var set = function(id,v){ var e=$(id); if(e && e.textContent!==v) e.textContent = v; };
+    set('odTitle', '📦 ' + T('Huduma ya Oda','Order Service'));
+    set('odSub', T('Game za kifurushi chako • agiza game mpya','Your pass games • order new games'));
+    set('qaOdaLbl', T('Oda','Order'));
+    var pl = $('odTimePill');
+    if(pl){
+      if(!auth.currentUser){ pl.style.display = 'none'; }
+      else {
+        pl.style.display = '';
+        var on = passActive(), ms = on ? S.pass.expiresAt - Date.now() : 0;
+        var t = on ? '⏳ ' + T('Muda wangu','My time') : (S.pass ? '🔒 ' + T('Kimeisha','Expired') : '🛒 ' + T('Kifurushi','Pass'));
+        if(pl.textContent !== t) pl.textContent = t;
+        pl.className = 'od-timepill' + (on ? (ms < 864e5 ? ' low' : '') : ' off');
+      }
+    }
+  }
+
+  /* ---------- Ukurasa mkuu ---------- */
+  function gameRow(g, allowed){
+    var got = !!S.got[g.id];
+    var isNew = !got && allowed && S.prevSeen && (g.createdAt||0) > S.prevSeen;
+    var th = g.image ? '<div class="od-th"><img src="' + esc(g.image) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'🎮\'"></div>' : '<div class="od-th">🎮</div>';
+    var sub = got ? '<span class="od-got">✓ ' + esc(T('Umeshapakua','Downloaded')) + '</span>' : esc(g.note || (allowed ? T('Bonyeza kupakua','Tap to download') : T('Imefungwa','Locked')));
+    var btn = allowed
+      ? '<button class="od-btn ' + (got ? 'ghost' : 'g') + '" onclick="odGet(\'' + esc(g.id) + '\',this)">' + (got ? '⬇️ ' + esc(T('Tena','Again')) : '⬇️ ' + esc(T('Pakua','Get'))) + '</button>'
+      : '<span style="font-size:18px;">🔒</span>';
+    return '<div class="od-gm' + (allowed ? '' : ' lock') + '">' + th + '<div class="od-mid"><div class="od-gn">' + esc(g.title) + (isNew ? '<span class="od-new">' + esc(T('MPYA','NEW')) + '</span>' : '') + '</div><div class="od-gs">' + sub + '</div></div>' + btn + '</div>';
+  }
+  function render(){
+    var b = $('odBody'); if(!b) return;
+    if(!auth.currentUser){
+      b.innerHTML = '<div class="od-card od-empty">' + esc(T('Ingia kwanza kwenye akaunti yako ili kutumia Huduma ya Oda.','Please log in first to use the Order Service.'))
+        + '<br><br><button class="od-btn full" onclick="showProfile()">' + esc(T('Ingia / Jisajili','Log in / Sign up')) + '</button></div>';
+      return;
+    }
+    var h = '', lr = lastReq(), active = passActive(), tier = passTier(), pending = lr && lr.status === 'pending';
+    if(pending){
+      h += '<div class="od-card od-pass wait"><div class="od-pi">⏳</div><div><div class="od-pt">' + esc(T('Ombi lako linasubiri uthibitisho','Your request is awaiting approval')) + '</div>'
+         + '<div class="od-ps">' + esc(planName(lr.plan)) + ' • ' + esc(money(lr.price)) + ' • ' + esc(ago(lr.createdAt)) + '<br>'
+         + esc(T('Admin anaangalia malipo yako. Kwa kawaida ni dakika chache.','Admin is checking your payment. Usually a few minutes.')) + '</div></div></div>';
+    } else if(lr && lr.status === 'rejected' && !active){
+      h += '<div class="od-card od-pass bad"><div class="od-pi">⚠️</div><div><div class="od-pt">' + esc(T('Ombi lililopita halikukubaliwa','Your last request was not accepted')) + '</div>'
+         + '<div class="od-ps">' + esc(lr.note || T('Hakikisha namba na kodi ya muamala ni sahihi, kisha jaribu tena.','Check your number and transaction code, then try again.')) + '</div></div></div>';
+    }
+    if(active){
+      var p5 = tier === 'p5000', end = S.pass.expiresAt, start = S.pass.startAt || (end - (p5 ? 30 : 7) * 864e5);
+      var total = Math.max(1, end - start), ms = end - Date.now(), pct = Math.max(3, Math.min(100, Math.round(ms / total * 100)));
+      var mine = S.games.filter(canGet), gotN = mine.filter(function(g){ return S.got[g.id]; }).length;
+      var newN = mine.filter(function(g){ return !S.got[g.id] && S.prevSeen && (g.createdAt||0) > S.prevSeen; }).length;
+      h += '<div class="od-mini' + (p5 ? ' p5' : '') + '"><span class="od-badge">' + (p5 ? '👑 PREMIUM' : '⭐ STANDARD') + '</span>'
+        + '<span style="flex:1;font-size:11.5px;opacity:.95;">' + esc(T('Kifurushi kinafanya kazi','Pass active')) + '</span>'
+        + '<button class="od-mybtn" onclick="odMyPass()">⏳ ' + esc(T('Muda wangu','My time')) + '</button></div>';
+      var flt = S.flt || 'all';
+      var list = mine.filter(function(g){ return flt==='all' || (flt==='got' ? !!S.got[g.id] : !S.got[g.id]); });
+      h += '<div class="od-sec">📚 ' + esc(T('Game zako','Your games')) + '<small>' + mine.length + '</small></div>'
+        + '<div class="od-chips">' + [['all',T('Zote','All')],['new',T('Bado','Not yet')],['got',T('Nimepakua ✓','Downloaded ✓')]].map(function(c){ return '<span class="od-fc' + (flt===c[0]?' on':'') + '" onclick="odFlt(\'' + c[0] + '\')">' + esc(c[1]) + '</span>'; }).join('') + '</div>';
+      if(!mine.length) h += '<div class="od-card od-empty">' + esc(T('Bado hakuna game kwenye kifurushi hiki. Angalia tena baadaye — admin anaziongeza.','No games in this pass yet. Check back later — admin adds them.')) + '</div>';
+      else if(!list.length) h += '<div class="od-card od-empty">' + esc(T('Hakuna game hapa.','No games here.')) + '</div>';
+      else h += list.map(function(g){ return gameRow(g, true); }).join('');
+      if(!p5){
+        var more = premOnly().length;
+        if(more) h += '<div class="od-up" onclick="odOpenPay(\'upgrade\')"><div style="font-size:26px;">👑</div><div style="flex:1;"><b>' + esc(T('Game ' + more + ' zaidi za Premium','' + more + ' more Premium games')) + '</b><span>' + esc(T('Ongeza TZS 3,000 ufungue zote.','Add TZS 3,000 to unlock them all.')) + '</span></div><i>›</i></div>';
+      }
+      var full = openCount() >= MAX_OPEN;
+      h += '<div class="od-sec">📝 ' + esc(T('Game haipo? Agiza','Game not here? Order it')) + '</div>'
+        + '<button class="od-btn ghost full" ' + (full?'disabled':'') + ' onclick="odOpenNew()">➕ ' + esc(T('Agiza game mpya','Order a new game')) + '</button>';
+      if(full) h += '<div class="od-note">' + esc(T('Una oda ' + MAX_OPEN + ' zinazoendelea. Subiri moja ikamilike kisha uagize nyingine.','You have ' + MAX_OPEN + ' orders in progress. Wait for one to finish, then order again.')) + '</div>';
+      if(S.orders.length){
+        h += '<div class="od-sec">📋 ' + esc(T('Oda zangu','My orders')) + '<small>' + S.orders.length + '</small></div>'
+          + S.orders.map(function(o){
+            return '<div class="od-card od-ord" onclick="odOpenOrder(\'' + esc(o.id) + '\')">' + (o.unreadUser ? '<span class="od-ud"></span>' : '')
+              + '<div class="od-oi">' + (o.status==='ready' ? '✅' : o.status==='cancelled' ? '✖️' : '🎮') + '</div>'
+              + '<div class="od-mid"><div class="od-on">' + esc(o.title) + '</div><div class="od-os">' + esc(ago(o.createdAt)) + '</div></div>'
+              + '<span class="od-chip s-' + esc(o.status) + '">' + esc(stLabel(o.status)) + '</span></div>';
+          }).join('');
+      }
+    } else if(!pending){
+      // Hakuna kifurushi: ukurasa wa malipo tu — game hazionekani
+      h += '<div class="od-paywall"><div class="od-lockic">🔒</div><div class="od-pt" style="font-size:16px;">' + esc(S.pass ? T('Kifurushi chako kimeisha','Your pass has expired') : T('Fungua game kwa kifurushi','Unlock games with a pass')) + '</div>'
+        + '<div class="od-ps" style="margin-top:4px;">' + esc(S.pass ? T('Lipia tena uendelee — game ulizopakua zinabaki na ✓.','Pay again to continue — your downloaded games keep their ✓.') : T('Chagua kifurushi, lipia, na game zinafunguka hapa hapa. Muda ukiisha zinajifunga.','Pick a pass, pay, and the games unlock right here. They lock when time is up.')) + '</div></div>';
+      h += '<div class="od-plans">' + planCard('week', false) + planCard('month', true) + '</div>';
+      h += '<div class="od-how"><div><i>💳</i>' + esc(T('Chagua na lipia','Pick & pay')) + '</div><div><i>📥</i>' + esc(T('Pakua game zako','Download games')) + '</div><div><i>🔁</i>' + esc(T('Lipia tena ukitaka','Renew anytime')) + '</div></div>';
+    }
+    b.innerHTML = h;
+  }
+  window.odFlt = function(f){ S.flt = f; render(); };
+  function planCard(p, best){
+    var x = PLANS[p], prem = x.tier === 'p5000', n = cnt(x.tier), none = n === 0;
+    var feats = prem ? [T('Game ZOTE','ALL games'), T('Siku 30','30 days'), T('Game mpya zote','All new games')] : [T('Game za Standard','Standard games'), T('Siku 7','7 days'), T('Lipia tena ukitaka','Renew anytime')];
+    return '<div class="od-plan' + (best?' best':'') + '" style="' + (none ? 'opacity:.55;' : '') + '" onclick="odOpenPay(\'' + p + '\')">' + (best ? '<span class="od-tag">' + esc(T('BORA ZAIDI','BEST')) + '</span>' : '')
+      + '<div class="od-pn">' + (prem ? '👑 Premium' : '⭐ Standard') + '</div><div class="od-pr">' + esc(money(x.price)) + '</div>'
+      + '<ul>' + feats.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
+      + (none ? '<span class="od-cnt" style="color:#fbbf24;">' + esc(T('Game zinakuja hivi karibuni','Games coming soon')) + '</span>' : '<span class="od-cnt">' + esc(T('Game ' + n, n + ' games')) + '</span>') + '</div>';
+  }
+
+  /* ---------- Kufungua ukurasa ---------- */
+  window.showOda = function(){
+    hideAllViews();
+    $('odaView').style.display = 'flex';
+    try{ $('navOda').classList.add('active'); }catch(e){}
+    try{
+      var uid0 = auth.currentUser && auth.currentUser.uid, k0 = 'mg-oda-seen-' + uid0, v0 = Number(localStorage.getItem(k0)||0);
+      if(uid0){ S.prevSeen = v0 || 0; localStorage.setItem(k0, String(Date.now())); }
+    }catch(e){}
+    try{ window.scrollTo(0,0); }catch(e){}
+    labels(); startListen(); render(); setTimeout(labels, 800);
+    if(S.pass) markPassSeen();
+    clearInterval(S.tick);
+    S.tick = setInterval(function(){ if(isViewOpen()) render(); else clearInterval(S.tick); }, 60000);
+  };
+  window.odClose = function(id){ var o=$(id); if(o) o.classList.remove('show'); };
+
+  /* ---------- Kifurushi changu (muda uliobaki) ---------- */
+  function dstr(t){ try{ return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) + ' ' + new Date(t).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+  window.odMyPass = function(){
+    if(!auth.currentUser){ toast(T('Ingia kwanza.','Log in first.')); return; }
+    var box = $('odMyBox'), h = '', on = passActive(), tier = passTier();
+    if(on){
+      var p5 = tier === 'p5000', end = S.pass.expiresAt, start = S.pass.startAt || (end - (p5 ? 30 : 7) * 864e5);
+      var total = Math.max(1, end - start), ms = end - Date.now(), pct = Math.max(2, Math.min(100, Math.round(ms / total * 100)));
+      var col = ms < 864e5 ? '#ef4444' : (p5 ? '#fbbf24' : '#22c55e');
+      var d = Math.floor(ms / 864e5), hh = Math.floor((ms % 864e5) / 36e5), mm = Math.floor((ms % 36e5) / 6e4);
+      var mine = S.games.filter(canGet), gotN = mine.filter(function(g){ return S.got[g.id]; }).length;
+      h = '<h3>' + (p5 ? '👑 ' : '⭐ ') + esc(T('Kifurushi cha ','Pass: ')) + (p5 ? 'Premium' : 'Standard') + '</h3>'
+        + '<div class="od-ring" style="background:conic-gradient(' + col + ' ' + pct + '%, rgba(255,255,255,.08) 0)"><div>'
+        + (d > 0 ? '<b>' + d + '</b><small>' + esc(T('siku','days')) + ' • ' + hh + esc(T(' saa',' h')) + '</small>' : '<b>' + hh + ':' + (mm<10?'0':'') + mm + '</b><small>' + esc(T('saa zimebaki','hours left')) + '</small>')
+        + '</div></div>'
+        + '<div class="od-dates"><div>' + esc(T('Kilianza','Started')) + '<b>' + esc(dstr(start)) + '</b></div><div style="text-align:right;">' + esc(T('Kinaisha','Ends')) + '<b>' + esc(dstr(end)) + '</b></div></div>'
+        + '<div class="od-note" style="text-align:center;margin:0 0 10px;">🎮 ' + esc(T('Umepakua ' + gotN + ' kati ya ' + mine.length + ' za kifurushi hiki','You downloaded ' + gotN + ' of ' + mine.length + ' games in this pass')) + '</div>'
+        + (ms < 864e5 ? '<div class="od-note" style="text-align:center;color:#f87171;">⚠️ ' + esc(T('Kinakaribia kuisha. Ongeza muda ili game zisijifunge.','Ending soon. Renew so games do not lock.')) + '</div>' : '')
+        + '<button class="od-btn g full" onclick="odClose(\'odMyOv\');odOpenPay(\'' + (p5 ? 'month' : 'week') + '\')">🔁 ' + esc(T('Ongeza muda','Renew')) + ' (' + esc(money(PLANS[p5 ? 'month' : 'week'].price)) + ')</button>'
+        + (p5 ? '' : '<button class="od-btn full" style="margin-top:8px;background:linear-gradient(135deg,#f59e0b,#ef4444);" onclick="odClose(\'odMyOv\');odOpenPay(\'upgrade\')">⬆️ ' + esc(T('Pandisha kwenda Premium (+3,000)','Upgrade to Premium (+3,000)')) + '</button>')
+        + '<button class="od-btn ghost full" style="margin-top:8px;" onclick="odClose(\'odMyOv\');odOpenPay()">' + esc(T('Chagua kifurushi kingine','Choose another pass')) + '</button>';
+    } else {
+      h = '<h3>' + (S.pass ? '🔒 ' + esc(T('Kifurushi kimeisha','Pass expired')) : '🛒 ' + esc(T('Huna kifurushi','No pass'))) + '</h3>'
+        + '<div class="od-sub">' + esc(S.pass ? T('Kiliisha ' + dstr(S.pass.expiresAt) + '. Lipia tena uendelee — game ulizopakua zinabaki na ✓.','Ended ' + dstr(S.pass.expiresAt) + '. Pay again to continue — your ✓ games stay marked.') : T('Lipia kifurushi kufungua game.','Pay for a pass to unlock games.')) + '</div>'
+        + '<div class="od-plans">' + planCard('week', false) + planCard('month', true) + '</div>';
+    }
+    h += '<button class="od-btn ghost full" style="margin-top:8px;" onclick="odClose(\'odMyOv\')">' + esc(T('Funga','Close')) + '</button>';
+    box.innerHTML = h; $('odMyOv').classList.add('show');
+  };
+
+  /* ---------- Kupakua game ya kifurushi ---------- */
+  window.odGet = function(gid, btn){
+    var u = auth.currentUser; if(!u) return;
+    var g = S.games.filter(function(x){ return x.id===gid; })[0];
+    if(!g || !canGet(g)){ toast(T('Game hii imefungwa. Lipia kifurushi.','This game is locked. Pay for a pass.')); return; }
+    if(btn){ btn.disabled = true; }
+    db.collection('orderGameLinks').doc(gid).get().then(function(d){
+      if(btn) btn.disabled = false;
+      var link = d.exists ? (d.data().link||'') : '';
+      if(!/^https?:\/\//i.test(link)){ toast(T('Link bado haijawekwa. Jaribu baadaye.','Link not set yet. Try later.')); return; }
+      var w = null; try{ w = window.open(link, '_blank'); }catch(e){}
+      if(!w){ try{ location.href = link; }catch(e){} }
+      if(!S.got[gid]){
+        S.got[gid] = Date.now();
+        db.collection('orderGot').doc(u.uid + '_' + gid).set({uid:u.uid, gid:gid, t:Date.now()}).catch(function(e){ console.warn(e); });
+        render();
+      }
+    }).catch(function(e){
+      if(btn) btn.disabled = false; console.error(e);
+      toast(T('Imeshindwa. Kifurushi kinaweza kuwa kimeisha.','Failed. Your pass may have expired.'));
+    });
+  };
+
+  /* ---------- Kulipia kifurushi ---------- */
+  window.odOpenPay = function(plan){
+    if(!auth.currentUser){ toast(T('Ingia kwanza.','Log in first.')); return; }
+    var box = $('odPayBox'), h = '';
+    if(plan && PLANS[plan] && plan !== 'upgrade' && cnt(PLANS[plan].tier) === 0){ toast(T('Kifurushi hiki bado hakina game. Jaribu tena baadaye.','This pass has no games yet. Try again later.')); return; }
+    if(plan === 'upgrade' && premOnly().length === 0){ toast(T('Premium bado haina game za ziada.','Premium has no extra games yet.')); return; }
+    if(plan === 'upgrade' && !(passActive() && passTier() === 'p2000')){ toast(T('Huna kifurushi cha Standard kinachofanya kazi.','You have no active Standard pass.')); return; }
+    if(!plan){
+      h = '<h3>' + esc(T('Chagua kifurushi','Choose a pass')) + '</h3><div class="od-sub">' + esc(T('Kila kifurushi kina game zake. Ukilipia, game zake zinafunguka kwa muda uliochagua.','Each pass has its own games. Pay and they unlock for the chosen period.')) + '</div>'
+        + '<div class="od-plans">' + planCard('week', false) + planCard('month', true) + '</div>'
+        + '<button class="od-btn ghost full" style="margin-top:12px;" onclick="odClose(\'odPayOv\')">' + esc(T('Funga','Close')) + '</button>';
+    } else {
+      var x = PLANS[plan];
+      h = '<h3>' + esc(plan==='upgrade' ? T('Pandisha kifurushi','Upgrade pass') : T('Lipia: ','Pay: ') + T(x.sw,x.en)) + '</h3>'
+        + '<div class="od-sub">' + esc(T('Tuma pesa kwa maelezo haya, kisha andika namba na kodi ya muamala hapa chini.','Send the money using these details, then enter your number and transaction code below.')) + '</div>'
+        + '<div class="od-pay"><div><span>' + esc(T('Mtandao','Network')) + '</span><b>' + esc(PAY.net) + '</b></div>'
+        + '<div><span>' + esc(T('Namba','Number')) + '</span><b>' + esc(PAY.shown) + '</b></div>'
+        + '<div><span>' + esc(T('Jina','Name')) + '</span><b>' + esc(PAY.name) + '</b></div>'
+        + '<div><span>' + esc(T('Kiasi','Amount')) + '</span><b>' + esc(money(x.price)) + '</b></div></div>'
+        + '<label>' + esc(T('Namba uliyotumia kutuma pesa','Number you sent money from')) + '</label>'
+        + '<input type="tel" id="odPayPhone" maxlength="16" placeholder="07XXXXXXXX">'
+        + '<label>' + esc(T('Kodi ya muamala (Transaction ID)','Transaction code (ID)')) + '</label>'
+        + '<input type="text" id="odPayRef" maxlength="40" placeholder="' + esc(T('mfano: CI12ABC3XYZ','e.g. CI12ABC3XYZ')) + '">'
+        + '<div class="od-note">' + esc(T('Kodi hii inapatikana kwenye ujumbe wa Tigo Pesa uliopokea baada ya kulipa.','You find this code in the Tigo Pesa message you received after paying.')) + '</div>'
+        + '<button class="od-btn g full" style="margin-top:12px;" id="odPayGo" onclick="odSubmitPay(\'' + plan + '\')">' + esc(T('Nimelipa ✓','I have paid ✓')) + '</button>'
+        + '<button class="od-btn ghost full" style="margin-top:8px;" onclick="odClose(\'odPayOv\')">' + esc(T('Funga','Close')) + '</button>';
+    }
+    box.innerHTML = h;
+    $('odPayOv').classList.add('show');
+  };
+  window.odSubmitPay = function(plan){
+    var u = auth.currentUser; if(!u || S.busy) return;
+    var x = PLANS[plan]; if(!x) return;
+    if(plan !== 'upgrade' && cnt(x.tier) === 0){ toast(T('Kifurushi hiki bado hakina game.','This pass has no games yet.')); return; }
+    var phone = ($('odPayPhone').value||'').replace(/\s+/g,'').trim();
+    var ref = ($('odPayRef').value||'').trim();
+    if(!/^\+?\d{9,14}$/.test(phone)){ toast(T('Weka namba sahihi ya simu.','Enter a valid phone number.')); return; }
+    if(ref.length < 4){ toast(T('Weka kodi ya muamala.','Enter the transaction code.')); return; }
+    S.busy = true; var btn = $('odPayGo'); if(btn) btn.disabled = true;
+    db.collection('passRequests').add({
+      uid:u.uid, username:S.uname||'', plan:plan, price:x.price, phone:phone, ref:ref,
+      status:'pending', createdAt:Date.now()
+    }).then(function(){
+      S.busy = false; odClose('odPayOv');
+      toast(T('Ombi limetumwa. Subiri admin athibitishe.','Request sent. Wait for admin approval.'));
+    }).catch(function(e){
+      S.busy = false; if(btn) btn.disabled = false; console.error(e);
+      toast(T('Imeshindwa kutuma. Jaribu tena.','Failed to send. Try again.'));
+    });
+  };
+
+  /* ---------- Kuagiza game ---------- */
+  window.odOpenNew = function(){
+    if(!passActive()){ toast(T('Hauna kifurushi kinachofanya kazi.','You have no active pass.')); return; }
+    if(openCount() >= MAX_OPEN){ toast(T('Umefikia kikomo cha oda zinazoendelea.','You reached the open-order limit.')); return; }
+    var opts = KINDS.map(function(k){ return '<option value="' + k.v + '">' + esc(T(k.sw,k.en)) + '</option>'; }).join('');
+    $('odNewBox').innerHTML = '<h3>➕ ' + esc(T('Agiza game mpya','Order a new game')) + '</h3>'
+      + '<div class="od-sub">' + esc(T('Andika game unayotaka. Admin atakutafutia na kukutumia link hapa hapa.','Write the game you want. Admin will find it and send you the link right here.')) + '</div>'
+      + '<label>' + esc(T('Jina la game','Game name')) + '</label><input type="text" id="odNTitle" maxlength="80" placeholder="' + esc(T('mfano: GTA Vice City','e.g. GTA Vice City')) + '">'
+      + '<label>' + esc(T('Aina','Type')) + '</label><select id="odNKind">' + opts + '</select>'
+      + '<label>' + esc(T('Maelezo (si lazima)','Notes (optional)')) + '</label><textarea id="odNNotes" maxlength="400" placeholder="' + esc(T('mfano: toleo la mod, RAM ya simu yangu ni 4GB','e.g. mod version, my phone has 4GB RAM')) + '"></textarea>'
+      + '<button class="od-btn g full" style="margin-top:12px;" id="odNGo" onclick="odSubmitNew()">' + esc(T('Tuma oda','Send order')) + '</button>'
+      + '<button class="od-btn ghost full" style="margin-top:8px;" onclick="odClose(\'odNewOv\')">' + esc(T('Funga','Close')) + '</button>';
+    $('odNewOv').classList.add('show');
+  };
+  window.odSubmitNew = function(){
+    var u = auth.currentUser; if(!u || S.busy) return;
+    var title = ($('odNTitle').value||'').trim(), kind = $('odNKind').value, notes = ($('odNNotes').value||'').trim();
+    if(title.length < 2){ toast(T('Andika jina la game.','Enter the game name.')); return; }
+    S.busy = true; var btn = $('odNGo'); if(btn) btn.disabled = true;
+    var now = Date.now();
+    db.collection('serviceOrders').add({
+      uid:u.uid, username:S.uname||'', title:title, kind:kind, notes:notes,
+      status:'received', link:'', adminNote:'', createdAt:now, updatedAt:now, lastMsgAt:now, lastBy:'user',
+      unreadAdmin:true, unreadUser:false
+    }).then(function(){
+      S.busy = false; odClose('odNewOv');
+      toast(T('Oda imetumwa ✓','Order sent ✓'));
+    }).catch(function(e){
+      S.busy = false; if(btn) btn.disabled = false; console.error(e);
+      toast(T('Imeshindwa. Hakikisha kifurushi bado kinafanya kazi.','Failed. Make sure your pass is still active.'));
+    });
+  };
+
+  /* ---------- Oda moja + mazungumzo ---------- */
+  window.odOpenOrder = function(id){
+    var o = S.orders.filter(function(x){ return x.id===id; })[0]; if(!o) return;
+    S.cur = id; S.msgs = [];
+    renderOrder(o);
+    $('odOrdOv').classList.add('show');
+    if(o.unreadUser){ db.collection('serviceOrders').doc(id).update({unreadUser:false}).catch(function(){}); }
+    if(S.msgUnsub){ try{S.msgUnsub();}catch(e){} S.msgUnsub = null; }
+    S.msgUnsub = db.collection('serviceOrders').doc(id).collection('msgs').orderBy('t','asc').onSnapshot(function(q){
+      S.msgs = q.docs.map(function(d){ return d.data(); });
+      drawMsgs();
+    }, function(e){ console.warn('oda msgs', e); });
+  };
+  window.odCloseOrder = function(){
+    $('odOrdOv').classList.remove('show'); S.cur = null;
+    if(S.msgUnsub){ try{S.msgUnsub();}catch(e){} S.msgUnsub = null; }
+  };
+  function renderOrder(o){
+    var box = $('odOrdBox'); if(!box) return;
+    var keepTxt = ($('odMsgIn') && $('odMsgIn').value) || '';
+    var idx = STEPS.indexOf(o.status), cancelled = o.status === 'cancelled';
+    var stp = STEPS.map(function(s,i){
+      var cls = 'od-stp' + (!cancelled && i <= idx ? ' done' : '') + (!cancelled && i === idx ? ' cur' : '');
+      return '<div class="' + cls + '"><i>' + (!cancelled && i <= idx ? '✓' : (i+1)) + '</i>' + esc(stLabel(s).replace(' ✓','')) + '</div>';
+    }).join('');
+    var kind = KINDS.filter(function(k){ return k.v === o.kind; })[0];
+    var h = '<h3>🎮 ' + esc(o.title) + '</h3><div class="od-sub">' + esc(kind ? T(kind.sw,kind.en) : '') + ' • ' + esc(ago(o.createdAt)) + '</div>';
+    if(cancelled) h += '<div class="od-chip s-cancelled" style="display:inline-block;margin-bottom:8px;">' + esc(stLabel('cancelled')) + '</div>';
+    else h += '<div class="od-steps">' + stp + '</div>';
+    if(o.status === 'ready' && /^https?:\/\//i.test(o.link||'')){
+      h += '<div class="od-ready"><b style="font-size:12.5px;">✅ ' + esc(T('Game yako iko tayari!','Your game is ready!')) + '</b>'
+        + (o.adminNote ? '<div class="od-ps" style="margin-top:4px;">' + esc(o.adminNote) + '</div>' : '')
+        + '<a class="od-btn g" href="' + esc(o.link) + '" target="_blank" rel="noopener">⬇️ ' + esc(T('Fungua link ya game','Open game link')) + '</a></div>';
+    } else if(o.adminNote){
+      h += '<div class="od-card" style="padding:9px 12px;"><div class="od-ps">💬 ' + esc(o.adminNote) + '</div></div>';
+    }
+    h += '<div class="od-sec" style="margin-top:6px;">💬 ' + esc(T('Mazungumzo','Chat')) + '</div>'
+      + '<div class="od-chat" id="odChat"></div>'
+      + '<div class="od-send"><input type="text" id="odMsgIn" maxlength="500" placeholder="' + esc(T('Andika ujumbe...','Type a message...')) + '" onkeydown="if(event.key===\'Enter\') odSendMsg()">'
+      + '<button class="od-btn g" onclick="odSendMsg()">➤</button></div>'
+      + '<button class="od-btn ghost full" style="margin-top:10px;" onclick="odCloseOrder()">' + esc(T('Funga','Close')) + '</button>';
+    box.innerHTML = h;
+    if(keepTxt){ var inp = $('odMsgIn'); if(inp) inp.value = keepTxt; }
+    drawMsgs();
+  }
+  function drawMsgs(){
+    var c = $('odChat'); if(!c) return;
+    if(!S.msgs.length){ c.innerHTML = '<div class="od-empty" style="padding:10px;">' + esc(T('Hakuna ujumbe bado. Andika hapa kama una swali kuhusu oda yako.','No messages yet. Write here if you have a question about your order.')) + '</div>'; return; }
+    c.innerHTML = S.msgs.map(function(m){
+      var me = m.by === 'user';
+      return '<div class="od-m ' + (me?'me':'ad') + '">' + esc(m.text) + '<small>' + esc(me ? T('Wewe','You') : 'Admin') + ' • ' + esc(ago(m.t)) + '</small></div>';
+    }).join('');
+    c.scrollTop = c.scrollHeight;
+  }
+  window.odSendMsg = function(){
+    var u = auth.currentUser, id = S.cur; if(!u || !id) return;
+    var inp = $('odMsgIn'), text = (inp.value||'').trim(); if(!text) return;
+    inp.value = '';
+    var now = Date.now(), ref = db.collection('serviceOrders').doc(id);
+    var batch = db.batch();
+    batch.set(ref.collection('msgs').doc(), {by:'user', uid:u.uid, text:text.slice(0,500), t:now});
+    batch.update(ref, {lastMsgAt:now, lastBy:'user', unreadAdmin:true, updatedAt:now});
+    batch.commit().catch(function(e){ console.error(e); inp.value = text; toast(T('Imeshindwa kutuma.','Failed to send.')); });
+  };
+
+  /* ---------- Kitone cha Home: angalia mara moja mtumiaji akiingia ---------- */
+  function checkBadge(u){
+    if(!u) { setBadge(false); return; }
+    S.uid = S.uid || null;
+    var uid = u.uid;
+    Promise.all([
+      db.collection('orderPasses').doc(uid).get(),
+      db.collection('serviceOrders').where('uid','==',uid).where('unreadUser','==',true).limit(1).get()
+    ]).then(function(r){
+      var ps = false;
+      if(r[0].exists){ var g = r[0].data().grantedAt; try{ ps = !!g && String(g) !== localStorage.getItem('mg-oda-pass-' + uid); }catch(e){} }
+      if(!isViewOpen()) setBadge(ps || !r[1].empty);
+    }).catch(function(){});
+  }
+  try{
+    auth.onAuthStateChanged(function(u){
+      if(!u && S.uid){ stopAll(); S.uid = null; }
+      labels(); checkBadge(u);
+    });
+  }catch(e){}
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && auth.currentUser && !isViewOpen()) checkBadge(auth.currentUser); });
+  setInterval(labels, 3000);
+  setBadge(false);
 })();
 </script>
 </body>
